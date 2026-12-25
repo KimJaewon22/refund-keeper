@@ -1,0 +1,599 @@
+{
+ "csv_sha256": "be5ad6ab3e2d6becbf6a32fe8f432c7bb2f575af10c017a42ce5e89bbffdf9d8",
+ "selected": 33,
+ "no_source": 22,
+ "by_industry": {
+  "gym": 31,
+  "academy": 2
+ },
+ "summary": {
+  "기존": {
+   "hit1": [
+    0,
+    11
+   ],
+   "hit3": [
+    0,
+    11
+   ],
+   "mrr": 0.0,
+   "refused_unanswerable": [
+    8,
+    22
+   ],
+   "refused_answerable": [
+    1,
+    11
+   ]
+  },
+  "BM25": {
+   "hit1": [
+    2,
+    11
+   ],
+   "hit3": [
+    6,
+    11
+   ],
+   "mrr": 0.364,
+   "refused_unanswerable": [
+    1,
+    22
+   ],
+   "refused_answerable": [
+    0,
+    11
+   ]
+  },
+  "결합": {
+   "hit1": [
+    0,
+    11
+   ],
+   "hit3": [
+    5,
+    11
+   ],
+   "mrr": 0.276,
+   "refused_unanswerable": [
+    0,
+    22
+   ],
+   "refused_answerable": [
+    0,
+    11
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "450",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "door_to_door_sales_act:art32",
+    "consumer_framework_act:art58"
+   ]
+  },
+  {
+   "id": "451",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "door_to_door_sales_act:art32",
+    "consumer_framework_act:art58"
+   ]
+  },
+  {
+   "id": "492",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제2조"
+    },
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art31",
+    "gym_annex3_2:note2",
+    "continued_transaction_notice:art5",
+    "continued_transaction_notice:art6"
+   ]
+  },
+  {
+   "id": "495",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "continued_transaction_notice:art3",
+    "continued_transaction_notice:art2",
+    "door_to_door_sales_act:art32",
+    "installment_transactions_act:art16",
+    "consumer_framework_act:art67"
+   ]
+  },
+  {
+   "id": "682",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art32",
+    "continued_transaction_notice:art4",
+    "consumer_framework_act:art16",
+    "continued_transaction_notice:art6"
+   ]
+  },
+  {
+   "id": "817",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "door_to_door_sales_act:art32",
+    "gym_annex3_2:conditions"
+   ]
+  },
+  {
+   "id": "850",
+   "industry": "academy",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "hagwon_decree_annex4:item3-ga",
+    "hagwon_decree_annex4:item3-na",
+    "door_to_door_sales_act:art31",
+    "hagwon_decree_annex4:note2",
+    "installment_transactions_act:art16"
+   ]
+  },
+  {
+   "id": "857",
+   "industry": "academy",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "hagwon_decree_annex4:note2",
+    "consumer_framework_act:art55",
+    "installment_transactions_decree:art11",
+    "door_to_door_sales_act:art32",
+    "installment_transactions_act:art16"
+   ]
+  },
+  {
+   "id": "1186",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "gym_annex3_2:conditions",
+    "door_to_door_sales_act:art32"
+   ]
+  },
+  {
+   "id": "1197",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "door_to_door_sales_act:art31",
+    "door_to_door_sales_act:art2"
+   ]
+  },
+  {
+   "id": "1202",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "gym_annex3_2:conditions",
+    "continued_transaction_notice:art2"
+   ]
+  },
+  {
+   "id": "1205",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "continued_transaction_notice:art1",
+    "door_to_door_sales_act:art31"
+   ]
+  },
+  {
+   "id": "1206",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "gym_annex3_2:conditions",
+    "door_to_door_sales_act:art2"
+   ]
+  },
+  {
+   "id": "1207",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "door_to_door_sales_act:art32",
+    "continued_transaction_notice:art2",
+    "continued_transaction_notice:art5"
+   ]
+  },
+  {
+   "id": "1208",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "continued_transaction_notice:art6",
+    "continued_transaction_notice:art5"
+   ]
+  },
+  {
+   "id": "1214",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "door_to_door_sales_act:art2",
+    "sports_facility_act:art29"
+   ]
+  },
+  {
+   "id": "1269",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 2,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art32",
+    "continued_transaction_notice:art4",
+    "door_to_door_sales_act:art31",
+    "continued_transaction_notice:art5"
+   ]
+  },
+  {
+   "id": "1270",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 2,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art32",
+    "continued_transaction_notice:art4",
+    "door_to_door_sales_act:art31",
+    "continued_transaction_notice:art5"
+   ]
+  },
+  {
+   "id": "1271",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 3,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "continued_transaction_notice:art4",
+    "door_to_door_sales_act:art32",
+    "gym_annex3_2:note2",
+    "door_to_door_sales_act:art31"
+   ]
+  },
+  {
+   "id": "1272",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 2,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art32",
+    "continued_transaction_notice:art4",
+    "gym_annex3_2:note2",
+    "door_to_door_sales_act:art31"
+   ]
+  },
+  {
+   "id": "1273",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 4,
+   "refused": false,
+   "found": [
+    "door_to_door_sales_act:art31",
+    "gym_annex3_2:ga",
+    "continued_transaction_notice:art5",
+    "door_to_door_sales_act:art32",
+    "installment_transactions_act:art16"
+   ]
+  },
+  {
+   "id": "1274",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 4,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art31",
+    "continued_transaction_notice:art5",
+    "door_to_door_sales_act:art32",
+    "installment_transactions_act:art16"
+   ]
+  },
+  {
+   "id": "1275",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제31조"
+    },
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 2,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art31",
+    "continued_transaction_notice:art5",
+    "continued_transaction_notice:art2",
+    "door_to_door_sales_act:art32"
+   ]
+  },
+  {
+   "id": "1276",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "sports_facility_act:art29",
+    "gym_annex3_2:na",
+    "door_to_door_sales_act:art31",
+    "continued_transaction_notice:art2",
+    "gym_annex3_2:conditions"
+   ]
+  },
+  {
+   "id": "1277",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "sports_facility_act:art29",
+    "gym_annex3_2:na",
+    "gym_annex3_2:conditions",
+    "continued_transaction_notice:art2",
+    "continued_transaction_notice:art5"
+   ]
+  },
+  {
+   "id": "1278",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "sports_facility_act:art22",
+    "consumer_framework_act:art16",
+    "continued_transaction_notice:art3",
+    "consumer_framework_act:art55",
+    "installment_transactions_act:art16"
+   ]
+  },
+  {
+   "id": "1279",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "installment_transactions_act:art16",
+    "installment_transactions_decree:art11",
+    "continued_transaction_notice:art3",
+    "door_to_door_sales_act:art32",
+    "sports_facility_act:art22"
+   ]
+  },
+  {
+   "id": "1280",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:na",
+    "sports_facility_act:art29",
+    "consumer_framework_act:art16",
+    "sports_facility_act:art22",
+    "continued_transaction_notice:art3"
+   ]
+  },
+  {
+   "id": "1281",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제2조"
+    },
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": 5,
+   "refused": false,
+   "found": [
+    "door_to_door_sales_act:art31",
+    "gym_annex3_2:ga",
+    "continued_transaction_notice:art5",
+    "continued_transaction_notice:art6",
+    "door_to_door_sales_act:art32"
+   ]
+  },
+  {
+   "id": "1282",
+   "industry": "gym",
+   "gold": [
+    {
+     "rule_id": "door_to_door_sales_act",
+     "section_contains": "제32조"
+    }
+   ],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art31",
+    "continued_transaction_notice:art6",
+    "consumer_framework_act:art58",
+    "gym_annex3_2:na"
+   ]
+  },
+  {
+   "id": "1283",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "consumer_framework_act:art55",
+    "consumer_framework_act:art16",
+    "sports_facility_act:art22",
+    "continued_transaction_notice:art5",
+    "continued_transaction_notice:art3"
+   ]
+  },
+  {
+   "id": "1284",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "consumer_framework_act:art55",
+    "continued_transaction_notice:art5",
+    "consumer_framework_act:art16",
+    "sports_facility_act:art22",
+    "continued_transaction_notice:art6"
+   ]
+  },
+  {
+   "id": "1285",
+   "industry": "gym",
+   "gold": [],
+   "rank": null,
+   "refused": false,
+   "found": [
+    "gym_annex3_2:ga",
+    "door_to_door_sales_act:art31",
+    "continued_transaction_notice:art2",
+    "installment_transactions_act:art16",
+    "sports_facility_act:art2"
+   ]
+  }
+ ]
+}
