@@ -88,11 +88,11 @@ def check_files() -> None:
     if env_file.exists():
         add("OK", ".env", "있음 (값은 읽지 않습니다)")
     else:
-        add("선택", ".env", "없음. 필요하면 `.env.example`을 복사해 채우세요(가상 대역 시연에는 불필요).")
+        add("선택", ".env", "없음. 필요하면 `.env.example`을 복사해 채우세요(연습용(AI 없음) 시연에는 불필요).")
 
 
 def check_ocr() -> None:
-    """OCR은 실제 AI 체험(내 자료로 시작하기)에만 필요하다. 가상 대역 시연에는 필요 없다."""
+    """OCR은 실제 AI 체험(내 자료로 시작하기)에만 필요하다. 연습용(AI 없음) 시연에는 필요 없다."""
     if sys.platform == "win32":
         if has_module("winrt.windows.media.ocr"):
             add("OK", "Windows OCR 패키지", "winrt 설치됨 (한국어 언어팩은 Windows 설정에서 따로 확인)")
@@ -140,7 +140,7 @@ def check_other_tools() -> None:
     # 선택 기능: 설치 여부만 보고 실행하지 않는다(모델·구독 호출 없음).
     for exe, label in (("codex", "Codex CLI(구독 AI 추출)"), ("claude", "Claude Code CLI(구독 AI 추출)")):
         path = shutil.which(exe)
-        add("OK" if path else "선택", label, path or "설치되지 않음 (가상 대역 시연에는 불필요)")
+        add("OK" if path else "선택", label, path or "설치되지 않음 (연습용(AI 없음) 시연에는 불필요)")
 
 
 def check_port() -> None:
