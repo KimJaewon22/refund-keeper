@@ -286,7 +286,8 @@ class Supervisor:
         """원문 문장은 코드가 꺼내고, 쉬운 설명은 검사를 통과한 때만 붙인다."""
         chosen = rag.with_requirements(chosen, state["version"], state["industry"])
         lines = [*self._amount_lines(state), "등록된 법령 원문에서 확인한 문장입니다.", rag.quote_block(chosen)]
-        if any(hit.rule_id.startswith("installment_transactions") for hit, _ in chosen):
+        installment = any(hit.rule_id.startswith("installment_transactions") for hit, _ in chosen)
+        if installment:
             lines.append(rag.INSTALLMENT_NOTICE)
         sources = list({hit.source_id: hit for hit, _ in chosen}.values())
         started = perf_counter()
@@ -298,9 +299,10 @@ class Supervisor:
             return text
 
         # 설명이 검사에서 걸리면 버리고 원문만 보여 준다. 다른 제공자로 다시 부르지 않는다.
-        plain, trace = model_task(state["budget"], "worker", "plain", rag.PLAIN,
-                                  {"sentences": [sentence for _, sentence in chosen]}, verify,
-                                  routes=state["budget"].available("worker")[:1])
+        # 할부 항변권은 간접할부, 금액 기준, 사유를 함께 봐야 한다. 줄여 쓴 설명은 요건을 빠뜨릴 수 있어 붙이지 않는다.
+        plain, trace = ("", []) if installment else model_task(
+            state["budget"], "worker", "plain", rag.PLAIN, {"sentences": [sentence for _, sentence in chosen]},
+            verify, routes=state["budget"].available("worker")[:1])
         answer = WorkerAnswer(worker="rules", status="answered", detail="\n".join(lines), sources=sources,
                               plain=plain or "", explanation_mode="subscription")
         steps = _model_steps(trace, started)

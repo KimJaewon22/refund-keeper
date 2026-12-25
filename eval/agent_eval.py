@@ -108,6 +108,7 @@ def checks(snapshot):
     yield "근거 부족 뒤 다시 검색해 답변", (cli.kinds().count("judge") == 2 and "근거 부족, 다시 검색" in names
                                     and law(r).status == "answered" and "지급을 거절" in law(r).detail)
     yield "할부 항변권은 요건을 함께 표시", "간접할부" in law(r).detail and "10만원" in law(r).detail
+    yield "할부 항변권에는 줄인 설명을 붙이지 않음", not law(r).plain and "plain" not in cli.kinds()
 
     r, cli = run(snapshot, question="카드값이 계속 나가는데 멈출 방법 있나요", routing=plan("rules"),
                  judge=never(["분쟁조정", "수락"]))

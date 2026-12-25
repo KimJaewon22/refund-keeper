@@ -1,0 +1,106 @@
+{"event": "start", "n": 1, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:21:25"}
+{"event": "end", "n": 1, "outcome": "replied", "seconds": 5.9}
+{"event": "start", "n": 2, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:21:31"}
+{"event": "end", "n": 2, "outcome": "replied", "seconds": 4.4}
+{"event": "start", "n": 3, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:21:36"}
+{"event": "end", "n": 3, "outcome": "replied", "seconds": 10.6}
+{"event": "start", "n": 4, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:21:47"}
+{"event": "end", "n": 4, "outcome": "replied", "seconds": 5.3}
+{"event": "start", "n": 5, "label": "questions", "stage": "synthesis", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:21:52"}
+{"event": "end", "n": 5, "outcome": "replied", "seconds": 5.1}
+{"event": "start", "n": 6, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:21:57"}
+{"event": "end", "n": 6, "outcome": "replied", "seconds": 2.8}
+{"event": "start", "n": 7, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:22:00"}
+{"event": "end", "n": 7, "outcome": "replied", "seconds": 7.7}
+{"event": "start", "n": 8, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:22:09"}
+{"event": "end", "n": 8, "outcome": "replied", "seconds": 4.8}
+{"event": "start", "n": 9, "label": "pt", "stage": "extraction", "provider": "claude", "model": "claude-sonnet-5-5", "at": "2026-12-25T19:23:01"}
+{"event": "end", "n": 9, "outcome": "replied", "seconds": 5.8}
+{"event": "start", "n": 10, "label": "pt", "stage": "extraction", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:23:07"}
+{"event": "end", "n": 10, "outcome": "replied", "seconds": 14.2}
+{"event": "start", "n": 11, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:24:30"}
+{"event": "end", "n": 11, "outcome": "replied", "seconds": 5.4}
+{"event": "start", "n": 12, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:24:35"}
+{"event": "end", "n": 12, "outcome": "replied", "seconds": 5.1}
+{"event": "start", "n": 13, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:24:40"}
+{"event": "end", "n": 13, "outcome": "replied", "seconds": 10.1}
+{"event": "start", "n": 14, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:24:51"}
+{"event": "end", "n": 14, "outcome": "replied", "seconds": 6.4}
+{"event": "start", "n": 15, "label": "questions", "stage": "synthesis", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:24:57"}
+{"event": "end", "n": 15, "outcome": "replied", "seconds": 5.7}
+{"event": "start", "n": 16, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:25:03"}
+{"event": "end", "n": 16, "outcome": "replied", "seconds": 5.4}
+{"event": "start", "n": 17, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:25:09"}
+{"event": "end", "n": 17, "outcome": "replied", "seconds": 2.7}
+{"event": "start", "n": 18, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:25:12"}
+{"event": "end", "n": 18, "outcome": "replied", "seconds": 10.2}
+{"event": "start", "n": 19, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:25:22"}
+{"event": "end", "n": 19, "outcome": "replied", "seconds": 7.1}
+{"event": "start", "n": 20, "label": "questions", "stage": "synthesis", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:25:29"}
+{"event": "end", "n": 20, "outcome": "replied", "seconds": 6.6}
+{"event": "start", "n": 21, "label": "questions", "stage": "synthesis", "provider": "codex", "model": "gpt-6.2-astra", "at": "2026-12-25T19:25:36"}
+{"event": "end", "n": 21, "outcome": "replied", "seconds": 7.6}
+{"event": "start", "n": 22, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:25:44"}
+{"event": "end", "n": 22, "outcome": "replied", "seconds": 6.2}
+{"event": "start", "n": 23, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:25:50"}
+{"event": "end", "n": 23, "outcome": "replied", "seconds": 5.2}
+{"event": "start", "n": 24, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:25:55"}
+{"event": "end", "n": 24, "outcome": "replied", "seconds": 4.8}
+{"event": "start", "n": 25, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:26:00"}
+{"event": "end", "n": 25, "outcome": "replied", "seconds": 4.3}
+{"event": "start", "n": 26, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:26:05"}
+{"event": "end", "n": 26, "outcome": "replied", "seconds": 7.3}
+{"event": "start", "n": 27, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:26:13"}
+{"event": "end", "n": 27, "outcome": "replied", "seconds": 5.1}
+{"event": "start", "n": 28, "label": "questions", "stage": "synthesis", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:26:18"}
+{"event": "end", "n": 28, "outcome": "replied", "seconds": 3.7}
+{"event": "start", "n": 29, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:26:21"}
+{"event": "end", "n": 29, "outcome": "replied", "seconds": 3.7}
+{"event": "start", "n": 30, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:26:26"}
+{"event": "end", "n": 30, "outcome": "replied", "seconds": 2.7}
+{"event": "start", "n": 31, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:26:28"}
+{"event": "end", "n": 31, "outcome": "replied", "seconds": 7.4}
+{"event": "start", "n": 32, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:26:36"}
+{"event": "end", "n": 32, "outcome": "replied", "seconds": 5.5}
+{"event": "start", "n": 33, "label": "questions", "stage": "synthesis", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:26:41"}
+{"event": "end", "n": 33, "outcome": "replied", "seconds": 4.1}
+{"event": "start", "n": 34, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:26:46"}
+{"event": "end", "n": 34, "outcome": "replied", "seconds": 3.9}
+{"event": "start", "n": 35, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:26:50"}
+{"event": "end", "n": 35, "outcome": "replied", "seconds": 2.9}
+{"event": "start", "n": 36, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:26:53"}
+{"event": "end", "n": 36, "outcome": "replied", "seconds": 7.8}
+{"event": "start", "n": 37, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:27:01"}
+{"event": "end", "n": 37, "outcome": "replied", "seconds": 4.8}
+{"event": "start", "n": 38, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:27:05"}
+{"event": "end", "n": 38, "outcome": "replied", "seconds": 4.0}
+{"event": "start", "n": 39, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:27:10"}
+{"event": "end", "n": 39, "outcome": "replied", "seconds": 8.9}
+{"event": "start", "n": 40, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:27:19"}
+{"event": "end", "n": 40, "outcome": "replied", "seconds": 5.8}
+{"event": "start", "n": 41, "label": "questions", "stage": "synthesis", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:27:25"}
+{"event": "end", "n": 41, "outcome": "replied", "seconds": 5.2}
+{"event": "start", "n": 42, "label": "questions", "stage": "synthesis", "provider": "codex", "model": "gpt-6.2-astra", "at": "2026-12-25T19:27:30"}
+{"event": "end", "n": 42, "outcome": "replied", "seconds": 6.0}
+{"event": "start", "n": 43, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:27:36"}
+{"event": "end", "n": 43, "outcome": "replied", "seconds": 7.3}
+{"event": "start", "n": 44, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:27:44"}
+{"event": "end", "n": 44, "outcome": "replied", "seconds": 3.7}
+{"event": "start", "n": 45, "label": "questions", "stage": "plain", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:27:48"}
+{"event": "end", "n": 45, "outcome": "replied", "seconds": 6.8}
+{"event": "start", "n": 46, "label": "questions", "stage": "explanation", "provider": "codex", "model": "gpt-6.2-sol", "at": "2026-12-25T19:27:55"}
+{"event": "end", "n": 46, "outcome": "replied", "seconds": 5.0}
+{"event": "start", "n": 47, "label": "questions", "stage": "synthesis", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:28:00"}
+{"event": "end", "n": 47, "outcome": "replied", "seconds": 3.4}
+{"event": "start", "n": 48, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:28:03"}
+{"event": "end", "n": 48, "outcome": "replied", "seconds": 4.0}
+{"event": "start", "n": 49, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:28:08"}
+{"event": "end", "n": 49, "outcome": "replied", "seconds": 3.7}
+{"event": "start", "n": 50, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:28:11"}
+{"event": "end", "n": 50, "outcome": "replied", "seconds": 4.0}
+{"event": "start", "n": 51, "label": "questions", "stage": "routing", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:28:15"}
+{"event": "end", "n": 51, "outcome": "replied", "seconds": 3.8}
+{"event": "start", "n": 52, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:28:19"}
+{"event": "end", "n": 52, "outcome": "replied", "seconds": 4.7}
+{"event": "start", "n": 53, "label": "questions", "stage": "judge", "provider": "claude", "model": "claude-opus-5-5", "at": "2026-12-25T19:28:24"}
+{"event": "end", "n": 53, "outcome": "replied", "seconds": 5.6}
