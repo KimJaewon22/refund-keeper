@@ -19,7 +19,7 @@ def test_new_law_sources_are_registered_with_hash_and_limits(rule_id):
     source = get_registry().latest(rule_id)
     data = (SOURCES_DIR / source.original_text_file).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(data).hexdigest() == source.original_sha256
-    assert source.effective_from and source.retrieved_on == "2026-12-25" and "law.go.kr" in source.source_url
+    assert source.effective_from and source.retrieved_on == ("2026-12-26" if rule_id.startswith("installment_") else "2026-12-25") and "law.go.kr" in source.source_url
     assert "확인하지 못한 것" in source.verification
     hits = [hit for hit in corpus("2024-08-27") if hit.rule_id == rule_id]
     assert hits and all(hit.excerpt in data.decode("utf-8") for hit in hits)

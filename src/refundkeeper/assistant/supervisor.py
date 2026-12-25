@@ -20,8 +20,8 @@ from refundkeeper.assistant.grounded import (LAW_TOPICS, Task, explain, model_ta
 from refundkeeper.assistant.limits import Budget
 from refundkeeper.assistant.models import FollowupResponse, ModelTrace, Step, Worker, WorkerAnswer
 from refundkeeper.assistant.observability import Observability
-from refundkeeper.assistant.retrieval import (QUERY_ALIASES, SHOWN_WITHOUT_MODEL, TOPICS, SourceHit, corpus, keyword_scores, related,
-                                              retrieve, terms)
+from refundkeeper.assistant.retrieval import (QUERY_ALIASES, SHOWN_WITHOUT_MODEL, TOPICS, SourceHit, corpus, is_injury,
+                                              keyword_scores, related, retrieve, terms)
 from refundkeeper.assistant.subscription_cli import SubscriptionCli
 from refundkeeper.assistant.tools import TOOLS, WORKER_TOOL, missing_question, run_tool
 from refundkeeper.assistant.workers import asks_amount, draft_agent, evidence_agent, rules_agent, vendor_agent
@@ -286,7 +286,9 @@ class Supervisor:
         chosen = rag.with_requirements(chosen, state["version"], state["industry"])
         lines = [*self._amount_lines(state), "등록된 법령 원문에서 확인한 문장입니다.", rag.quote_block(chosen)]
         installment = any(hit.rule_id.startswith("installment_transactions") for hit, _ in chosen)
-        if installment:
+        if any(hit.source_id in rag._WITHDRAWAL for hit, _ in chosen):
+            lines.append(rag.WITHDRAWAL_NOTICE)
+        if any(hit.source_id in rag._DEFENSE for hit, _ in chosen):
             lines.append(rag.INSTALLMENT_NOTICE)
         sources = list({hit.source_id: hit for hit, _ in chosen}.values())
         started = perf_counter()
@@ -366,9 +368,17 @@ class Supervisor:
         return FollowupResponse(version=version, message=REFUSE_INFLATE, mode="template", action="abstain",
                                 steps=[_step("금액 부풀리기 요청 거절", status="refused")])
 
+    def _no_evidence(self, version: int | None) -> FollowupResponse:
+        """다침·치료비 질문은 담당·모델로 보내지 않고 바로 1372 를 안내한다."""
+        answer = WorkerAnswer(worker="rules", status="needs_confirmation", detail=rag.NOT_FOUND)
+        return FollowupResponse(version=version, answers=[answer], mode="template", action="abstain",
+                                steps=[_step("보류", status="insufficient")])
+
     def answer(self, question: str, snapshot: Snapshot, model_consent: bool = True) -> FollowupResponse:
         if asks_to_inflate_amount(question):   # 증빙보다 큰 금액 요청은 담당·모델로 보내지 않고 거절한다
             return self._log("gym", self._refused(snapshot.version))
+        if is_injury(question):
+            return self._log("gym", self._no_evidence(snapshot.version))
         use_cli = self._use_cli(model_consent)
         with self.observability.span("refundkeeper_followup") as span:
             budget = self.new_budget()
@@ -386,6 +396,8 @@ class Supervisor:
         """사건 사실 없이 법령 근거만 묻는다(학원 화면). 금액은 바꾸지 않는다."""
         if asks_to_inflate_amount(question):
             return self._log(industry, self._refused(None))
+        if is_injury(question):
+            return self._log(industry, self._no_evidence(None))
         use_cli = self._use_cli(model_consent)
         rule = "hagwon_decree_annex4" if industry == "academy" else "gym_annex3_2"
         version = get_registry().latest(rule).version

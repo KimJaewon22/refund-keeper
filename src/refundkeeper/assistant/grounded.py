@@ -33,9 +33,10 @@ DOMAIN_WORDS = frozenset("""
 카카오톡 보증 급행 동의 배상 물품 휴대폰 고장 수리 인증 세액공제 계좌 메일 양식 진단서 치료 계정 개인정보
 항변 할부금 지급거절 할부거래 카드값 피해구제 소비자원 조정 합의 권고 처리 분쟁해결 수락 효력 서면 편지 발송 연체
 학원 교습소 교습비 독서실 원격 인터넷 강의 온라인 절반 중간 그만두 환불규정 규정 알려줘야 미리 의무 사은품 경품
-문닫으면 계약해지 해지하 계약 신청 결과 답 나간 나가 듣 들었 넘게 넘 일부 자리 포기 많이 한꺼번에 몇 빼고 정확히 갑자기 대상 조건 격리 등록말소 교습정지 총교습시간 시간 몇시간 시작전 연장 지급 늦게 이자 기한
+일주일 문닫으면 계약해지 해지하 계약 신청 결과 답 나간 나가 듣 들었 넘게 넘 일부 자리 포기 많이 한꺼번에 몇 빼고 정확히 갑자기 대상 조건 격리 등록말소 교습정지 총교습시간 시간 몇시간 시작전 연장 지급 늦게 이자 기한
 """.split())
-TOKEN = re.compile(r"[가-힣]+|(?<![a-zA-Z])pt(?![a-zA-Z])|1372|[?？!！]+", re.IGNORECASE)
+# 숫자는 보내지 않는다. 청약 철회 기간을 가리키는 '7일'만 고정 단서로 둔다.
+TOKEN = re.compile(r"(?<![\d,.])7\s?일(?![\d])|[가-힣]+|(?<![a-zA-Z])pt(?![a-zA-Z])|1372|[?？!！]+", re.IGNORECASE)
 PRIVATE_SEGMENT = re.compile(r"(?:https?://|www\.)\S+|[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|\d[\d\s-]{5,}\d",
                              re.IGNORECASE)
 STEMS = re.compile("|".join(map(re.escape, sorted(DOMAIN_WORDS, key=lambda word: (-len(word), word)))))
@@ -48,6 +49,8 @@ def question_cues(question: str) -> list[str]:
             cues.append("상담요약")
         elif token.casefold() == "pt":
             cues.append("피티")
+        elif token[0] == "7":
+            cues.append("7일")
         elif token[0] in "?？!！":
             cues.append("?")
         else:

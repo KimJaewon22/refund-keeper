@@ -15,6 +15,12 @@ NOT_FOUND = "등록된 근거에서 찾지 못했습니다. 한국소비자원 1
 INSTALLMENT_NOTICE = ("할부 항변권은 간접할부(카드사 등 신용제공자)인지, 할부가격이 기준 금액 이상인지, 법이 정한 사유가 있는지를 "
                       "모두 확인해야 합니다. 이 사건이 해당하는지는 판단하지 않았습니다.")
 
+WITHDRAWAL_NOTICE = ("할부 청약 철회는 기간 안에 서면을 보내야 합니다(카드 할부 같은 간접할부는 카드사 등 신용제공자에게도). "
+                     "철회할 수 없는 예외도 함께 확인해야 합니다. 이 사건이 해당하는지는 판단하지 않았습니다.")
+# 철회(제8·9조, 시행령 제6조)와 항변권(제16조, 시행령 제11조)은 서로 다른 제도라 섞어 붙이지 않는다.
+_WITHDRAWAL = {"installment_transactions_act:art8", "installment_transactions_act:art9", "installment_transactions_decree:art6"}
+_DEFENSE = {"installment_transactions_act:art16", "installment_transactions_decree:art11"}
+
 # 문장 끝: '다.'·'요.' 뒤 공백. 단서('다만', '이 경우')는 앞 문장과 함께 둔다. 조문 번호·개정 날짜의 점에서는 자르지 않는다.
 _END = re.compile(r"(?<=[다요]\.)\s+(?!다만|이 경우|<)")
 _CIRCLED = re.compile(r"(?<=[.>])\s*(?=[①-⑮])")
@@ -76,17 +82,24 @@ def clean_terms(values: list[str]) -> list[str]:
 
 
 def with_requirements(chosen: list[tuple[SourceHit, str]], version: str, industry: str) -> list[tuple[SourceHit, str]]:
-    """할부 항변권은 사유, 간접할부 요건, 금액 기준 문장을 함께 보여 준다."""
-    if not any(hit.rule_id.startswith("installment_transactions") for hit, _ in chosen):
+    """할부 항변권은 사유·간접할부 요건·금액 기준을, 청약 철회는 기간·서면·예외를 함께 보여 준다."""
+    picked = {hit.source_id for hit, _ in chosen}
+    wanted = (_WITHDRAWAL if picked & _WITHDRAWAL else set()) | (_DEFENSE if picked & _DEFENSE else set())
+    if not wanted:
         return chosen
+    found = {hit.source_id: hit for hit in corpus(version, industry) if hit.source_id in wanted}
+    order = ("installment_transactions_act:art8", "installment_transactions_act:art9",
+             "installment_transactions_decree:art6", "installment_transactions_act:art16",
+             "installment_transactions_decree:art11")
     required: list[tuple[SourceHit, str]] = []
-    for hit in corpus(version, industry):
-        if hit.rule_id == "installment_transactions_act":
-            found = sentences(hit)
-            stop = next((i for i, s in enumerate(found) if s.startswith("③")), len(found))
-            required.extend((hit, s) for s in found[:stop])
-        elif hit.rule_id == "installment_transactions_decree":
-            required.extend((hit, s) for s in sentences(hit))
+    for source_id in order:
+        if source_id not in found:
+            continue
+        lines = sentences(found[source_id])
+        # 제8조는 ④(효력)까지, 제16조는 ②(간접할부 요건)까지가 요건이다.
+        cut = {"installment_transactions_act:art8": "⑤", "installment_transactions_act:art16": "③"}.get(source_id)
+        stop = next((i for i, s in enumerate(lines) if cut and s.startswith(cut)), len(lines))
+        required.extend((found[source_id], s) for s in lines[:stop])
     shown = {s for _, s in required}
     return required + [pair for pair in chosen if pair[1] not in shown]
 

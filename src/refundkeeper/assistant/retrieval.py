@@ -83,6 +83,9 @@ TOPICS.update({
     "별표 4 제3호 나목 본인 포기·1개월 초과": ("1개월초과", "여러달", "나머지월"),
     "별표 4 비고 1 교습시간 기준": ("총교습시간", "경과된교습시간"),
     "별표 4 비고 2 원격교습": ("원격교습", "인터넷강의", "온라인강의"),
+    "할부거래법 제8조(청약의 철회)": ("청약의철회", "할부철회", "할부계약철회"),
+    "할부거래법 제9조(간접할부계약에서의 청약의 철회 통보)": ("철회통보", "철회서면"),
+    "할부거래법 시행령 제6조(소비자가 청약의 철회를 할 수 없는 경우)": ("철회할수없", "철회못", "철회불가", "철회제외"),
 })
 
 # 구어체를 검색 후보에 추가한다. 증빙의 원문이나 사실 필드는 이 사전으로 수정하지 않는다.
@@ -163,7 +166,9 @@ def _law_hits(registry) -> list[SourceHit]:
     for rule_id, prefix in LAW_PREFIX:
         source = registry.latest(rule_id)
         blocks = read_blocks((SOURCES_DIR / source.original_text_file).read_text(encoding="utf-8"))
-        hits.extend(_hit(f"{prefix} {head}", rule_id, source.version, source.source_url, body, "original")
+        # 한 파일에 여러 조를 담으면 조마다 자기 조문 주소를 건다.
+        hits.extend(_hit(f"{prefix} {head}", rule_id, source.version,
+                         re.sub(r"/제\d+조(?:의\d+)?$", "/" + head.split("(")[0], source.source_url), body, "original")
                     for head, body in blocks.items())
     return hits
 
@@ -347,6 +352,10 @@ _A2, _A3, _A3L = "hagwon_decree_annex4:item2", "hagwon_decree_annex4:item3-ga", 
 _ACT31, _ACT32 = "door_to_door_sales_act:art31", "door_to_door_sales_act:art32"
 # (질문 꼴, 헬스장·PT 근거 순서, 학원 근거 순서). 학원 칸이 None 이면 같은 근거를 쓴다. 위에서부터 처음 맞는 쟁점 하나만 쓴다.
 ISSUES = (
+    # 할부 청약 철회(7일 안의 취소). 폐업·남은 할부금·지급 거절을 묻는 말이 있으면 아래 항변권 쟁점으로 간다.
+    (r"^(?!.*(?:폐업|폐점|남은할부|지급거절|지급을거절|항변))(?=.*할부)"
+     r"(?=.*(?:철회|(?:(?<!\d)7일|일주일|칠일).*(?:취소|해지|환불|무를|무르|물러)|(?:취소|해지|환불).*(?:(?<!\d)7일|일주일|칠일)))",
+     ("installment_transactions_act:art8", "installment_transactions_decree:art6", "installment_transactions_act:art9"), None),
     (r"(?:할부|카드|거절).*얼마이상|얼마이상.*(?:할부|카드|거절)",
      ("installment_transactions_decree:art11", "installment_transactions_act:art16"), None),
     (r"항변|할부|카드.{0,4}(?:대금|값).{0,6}(?:정지|거절|안)",
@@ -369,6 +378,13 @@ ISSUES = (
 OUTSIDE = re.compile(r"다쳤|다친|부상|상해|사고|분실|도난|현금영수증|세금|착오|잘못결제|전형료|유학원|어학연수|"
                      r"운전(?:면허)?학원|사물함사용료지급")
 ISSUE_WEIGHT = 3
+# 다침·치료비 질문. 등록한 법령에 근거가 없으므로 환급 조문을 내지 않고 1372 로 안내한다.
+# 띄어쓰기를 지우기 전의 원문에서 찾는다("한다 치면"이 '다치'가 되지 않게).
+INJURY = re.compile(r"다[치쳐쳤친]|찔[려렸린리]|치료비|병원")
+
+
+def is_injury(question: str) -> bool:
+    return bool(INJURY.search(question))
 
 
 def issue_ranking(question: str, hits: tuple[SourceHit, ...]) -> list[int]:
@@ -387,6 +403,8 @@ def issue_ranking(question: str, hits: tuple[SourceHit, ...]) -> list[int]:
 def retrieve(question: str, version: str, *, expand: bool = True, industry: str = "gym",
              top: int = TOP) -> list[SourceHit]:
     """업종·판본으로 거른 뒤 BM25 순위와 낱말 순위를 결합해 상위 top 개를 돌려준다. 같은 입력이면 같은 순서다."""
+    if is_injury(question):
+        return []
     hits = corpus(version, industry)
     order = fuse(*[issue_ranking(question, hits)] * ISSUE_WEIGHT,
                  _ranking(keyword_scores(question, hits, expand=expand)), _ranking(bm25_scores(question, hits)))
@@ -395,6 +413,8 @@ def retrieve(question: str, version: str, *, expand: bool = True, industry: str 
 
 def related(question: str, version: str, *, industry: str = "gym") -> list[SourceHit]:
     """모델 판정 없이 보여 줄 '관련 가능성이 있는 근거'. 낱말 목록에 걸리거나 BM25 점수가 최소치 이상인 후보만."""
+    if is_injury(question):
+        return []
     hits = corpus(version, industry)
     keywords, scores = keyword_scores(question, hits), bm25_scores(question, hits)
     issues = issue_ranking(question, hits)

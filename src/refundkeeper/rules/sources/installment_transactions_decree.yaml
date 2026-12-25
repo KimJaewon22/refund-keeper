@@ -6,14 +6,14 @@ name: 할부거래에 관한 법률 시행령(발췌)
 versions:
   - version: "2026-07-01"
     status: current
-    article: "제11조(소비자의 항변권 제한)"
+    article: "제6조(소비자가 청약의 철회를 할 수 없는 경우), 제11조(소비자의 항변권 제한)"
     decree: "대통령령 제36416호(2026-06-16, 타법개정)"
     effective_from: "2026-07-01"    # 조문 화면의 [시행] 표기
     source_url: "https://www.law.go.kr/법령/할부거래에관한법률시행령/제11조"
     original_text_file: originals/installment_transactions_decree_2026-07-01.txt
-    original_sha256: e184f06b80dfe1a14233f6c0baafe53b6e0123706085d76aa32f96f8d36b2713   # 줄바꿈을 LF 로 통일한 파일의 sha256
-    retrieved_on: "2026-12-25"
+    original_sha256: 83e62e29b869c19a33c4ebdcdb2863dd29f2e7caedf35d8e4627aa06e7b90527   # 줄바꿈을 LF 로 통일한 파일의 sha256
+    retrieved_on: "2026-12-26"
     verification: >-
-      2026-12-25 조문 화면 본문을 옮겼다. 링크 때문에 끊긴 글자만 이어 붙였다. 확인하지 못한 것: 부칙과 적용례,
+      2026-12-25 제11조를 옮겼고, 2026-12-26 국가법령정보센터 본문(lsiSeq=287001, 시행 2026. 7. 1.)에서 제6조를 더하며 제11조가 그대로인지 확인했다. 링크 때문에 끊긴 글자만 이어 붙였다. 확인하지 못한 것: 부칙과 적용례,
       위임된 하위 법령의 내용. 과거에 맺은 계약에 이 조문이 적용되는지는 판단하지 않는다. 검토자 확인이 필요하다.
     conditions: []
