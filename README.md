@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run_demo.ps1
 
 ## Claude Code와 OpenAI Codex CLI
 
-Windows에서 직접 업로드하려면 한국어 OCR 언어팩을 확인하고 `uv sync --locked --python 3.12 --extra ocr-windows`로 OCR 의존성을 설치하세요. [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki)와 한국어 데이터를 설치한 PC에서는 `--extra ocr-tesseract`를 함께 붙이면 두 OCR로 항목 이름을 대조합니다. 하나만 쓰면 글자를 잘못 읽은 항목을 확정하지 않고 다시 묻는 일이 늘어납니다. 본인 PC에서 사용할 CLI에 구독 계정으로 로그인합니다.
+Windows에서 직접 업로드하려면 한국어 OCR 언어팩을 확인하고 `uv sync --locked --python 3.12 --extra ocr-windows`로 OCR 의존성을 설치하세요. [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki)와 한국어 데이터를 설치한 PC에서는 `--extra ocr-tesseract`를 함께 붙이면 두 OCR로 항목 이름을 대조합니다. 한국어 데이터(`kor.traineddata`)가 Tesseract 기본 폴더에 없으면 `$env:RK_TESSDATA`에 그 폴더를 지정하세요. 지정하지 않으면 OCR 하나로 동작하며, `uv run python scripts/check_env.py`에서 확인할 수 있습니다. 하나만 쓰면 글자를 잘못 읽은 항목을 확정하지 않고 다시 묻는 일이 늘어납니다. 본인 PC에서 사용할 CLI에 구독 계정으로 로그인합니다.
 
 - 실행 스크립트가 로컬 CLI 연결 상태를 확인합니다. 직접 실행할 때는 `$env:CLI_ENABLED="true"`를 지정합니다. 연결 확인도 원하지 않으면 실행 전에 `$env:CLI_ENABLED="false"`로 설정합니다.
 - 화면 하단에서 연결 상태와 모델 사용 가능 여부를 확인하세요. 자동 추출에는 클라우드 전송 동의와 문서별 가리기 승인이 필요합니다. 질의와 모델 점검에도 구독 한도가 사용될 수 있습니다.
