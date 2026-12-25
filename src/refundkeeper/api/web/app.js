@@ -952,6 +952,11 @@ async function uploadDocument(batch, kind, files) {
 
 $('#upload-mode').addEventListener('change', renderUploadMode);
 $('#fact-industry').addEventListener('change', renderIndustryNotice);
+// 보조 OCR 이 없으면 올리기 전에 한 줄로 알린다. 확인에 실패해도 업로드는 그대로 둔다.
+fetch('/api/industry/ocr').then((response) => (response.ok ? response.json() : null)).then((status) => {
+  $('#ocr-notice').textContent = status?.notice ?? '';
+  $('#ocr-notice').hidden = !status?.notice;
+}).catch(() => {});
 renderIndustryNotice();
 $('#upload-add').addEventListener('click', () => {
   if (uploadNeedsReset) return;

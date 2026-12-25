@@ -98,3 +98,21 @@ def test_replacing_same_length_document_discards_old_guess(client):
                       headers={"Content-Type": "application/octet-stream"})
     assert new.status_code == 200
     assert client.post(endpoint, json=payload).json()["candidates"] == []
+
+
+def test_ocr_status_tells_when_there_is_only_one_engine(monkeypatch):
+    from refundkeeper.api import industry
+    from refundkeeper.extract.ocr import EnsembleOcr, OcrUnavailable
+
+    class One:
+        name = "one"
+
+    def missing():
+        raise OcrUnavailable("none")
+
+    monkeypatch.setattr(industry, "get_default_ocr", One)
+    assert industry.ocr_status() == {"notice": industry.ONE_OCR}
+    monkeypatch.setattr(industry, "get_default_ocr", lambda: EnsembleOcr(One(), One()))
+    assert industry.ocr_status() == {"notice": ""}
+    monkeypatch.setattr(industry, "get_default_ocr", missing)
+    assert industry.ocr_status() == {"notice": industry.NO_OCR}

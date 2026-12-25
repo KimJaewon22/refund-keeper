@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from refundkeeper.api.uploads import UploadError
 from refundkeeper.extract.industry_guess import INDUSTRIES, guess_industry
 from refundkeeper.extract.masking import MaskingReport
-from refundkeeper.extract.ocr import get_default_ocr
+from refundkeeper.extract.ocr import EnsembleOcr, OcrUnavailable, get_default_ocr
 from refundkeeper.extract.pipeline import ocr_and_mask_docs
 
 MAX_PAGES = 20
@@ -27,6 +27,20 @@ router = APIRouter(prefix="/api/industry", tags=["industry"])
 class GuessBody(BaseModel):
     upload_id: str = Field(min_length=1, max_length=64)
     selected_industry: str | None = Field(default=None, max_length=20)
+
+
+ONE_OCR = "보조 OCR이 없어 글자를 더 많이 확인해야 할 수 있어요. 설치 방법은 README의 '내 자료를 넣으려면'에 있어요."
+NO_OCR = "이 PC에 문서를 읽는 OCR이 없어요. README의 '내 자료를 넣으려면'을 따라 설치해 주세요."
+
+
+@router.get("/ocr")
+def ocr_status() -> dict:
+    """내 자료로 시작하기 화면에 보일 한 줄. 두 OCR로 대조할 수 있으면 빈 문자열."""
+    try:
+        engine = get_default_ocr()
+    except OcrUnavailable:
+        return {"notice": NO_OCR}
+    return {"notice": "" if isinstance(engine, EnsembleOcr) else ONE_OCR}
 
 
 @router.post("/guess")

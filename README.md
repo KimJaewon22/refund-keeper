@@ -18,6 +18,28 @@ powershell -ExecutionPolicy Bypass -File scripts/run_demo.ps1
 
 로그인이 없으면 가상 사례는 **연습용(AI 없음)**으로만 돌아갑니다. 준비된 추출 결과를 쓰므로 AI의 성능을 보여 주지 않습니다.
 
+## 내 자료를 넣으려면(OCR 설치)
+
+위 3분 확인에는 OCR이 필요 없습니다. 직접 찍은 증빙을 올릴 때만 설치합니다.
+
+1. Windows 설정에서 한국어 언어팩(광학 문자 인식 포함)을 확인합니다.
+2. (권장) [Tesseract 설치 파일](https://github.com/UB-Mannheim/tesseract/wiki)을 받아 기본 폴더에 설치합니다. 확인한 판본은 5.4.0입니다.
+3. (권장) 저장소 폴더에서 한국어 데이터를 받습니다.
+
+```powershell
+New-Item -ItemType Directory -Force .refundkeeper\tessdata
+curl.exe -L -o .refundkeeper\tessdata\kor.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/kor.traineddata
+```
+
+4. OCR 패키지를 설치하고 확인합니다. Tesseract를 건너뛰었다면 `--extra ocr-tesseract`는 빼도 됩니다.
+
+```powershell
+uv sync --locked --python 3.12 --extra ocr-windows --extra ocr-tesseract
+uv run --no-sync python -X utf8 scripts/check_env.py
+```
+
+`--extra` 없이 `uv sync`를 다시 실행하면 OCR 패키지가 지워집니다. Tesseract가 없어도 앱은 실행되지만, 내 자료를 넣을 때 확정하지 않고 되묻는 값이 더 많아집니다.
+
 ## AI가 하는 일과 코드가 하는 일
 
 | 단계 | AI가 하는 일 | 코드가 하는 일 |
@@ -74,6 +96,8 @@ powershell -ExecutionPolicy Bypass -File scripts/run_demo.ps1
 3. 부족하면 한 번 다시 검색합니다. 그래도 없으면 답하지 않고 1372 상담을 안내합니다. 금액을 확정할 사실이 빠졌으면 그 한 가지를 묻습니다.
 4. 답은 등록된 원문 문장을 그대로 인용합니다. 쉬운 설명은 원문에 없는 숫자나 법 이름, 이 사건에 대한 결론이 없을 때만 붙입니다. 할부 항변권에는 붙이지 않습니다.
 
+`다쳐, 다치, 찔려, 치료비, 병원` 같은 말이 든 질문은 등록한 조문에 근거가 없어, 모델을 부르지 않고 바로 1372 상담을 안내합니다. "다쳐서 환불"처럼 해지와 함께 물어도 같습니다. 할부 계약을 7일 안에 취소하는 질문에는 할부거래법 제8조·제9조와 철회할 수 없는 예외를 함께 보여 줍니다.
+
 금액, 날짜, 기한은 코드가 계산합니다. 질문 한 건의 상한은 추가 행동 2회, 모델 호출 6회, 90초입니다. 동의를 켜지 않으면 모델을 부르지 않고 "관련 가능성이 있는 근거"만 보여 줍니다. 모델에는 질문에서 고른 단어와 공개 법령 문장, 담당 설명에 필요한 고정 표지만 보내며 질문 원문, 증빙, 금액, 이름은 보내지 않습니다. 사건 처리와 후속 질문의 실행 기록은 로컬 `.refundkeeper/run_log.jsonl` 에 단계 이름, 상태, 근거 ID, 제공자, 시간만 남습니다.
 
 검색은 질문의 쟁점을 먼저 가려 업종 기준을 일반 규정보다 앞에 두고, 표준 라이브러리로 만든 BM25(한글 2글자 단위)와 동의어 순위를 합칩니다. 임베딩이나 벡터 DB는 쓰지 않습니다. 검색 대상은 환급 기준, 계속거래 고시, 할부거래법과 시행령, 소비자기본법, 방문판매법, 학원 반환 기준과 반환 기한(시행령 제18조) 가운데 등록해 둔 조문입니다.
@@ -100,7 +124,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run_demo.ps1
 
 ## Claude Code와 OpenAI Codex CLI
 
-Windows에서 직접 업로드하려면 한국어 OCR 언어팩을 확인하고 `uv sync --locked --python 3.12 --extra ocr-windows`로 OCR 의존성을 설치하세요. [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki)와 한국어 데이터를 설치한 PC에서는 `--extra ocr-tesseract`를 함께 붙이면 두 OCR로 항목 이름을 대조합니다. 한국어 데이터(`kor.traineddata`)가 Tesseract 기본 폴더에 없으면 `$env:RK_TESSDATA`에 그 폴더를 지정하세요. 지정하지 않으면 OCR 하나로 동작하며, `uv run python scripts/check_env.py`에서 확인할 수 있습니다. 하나만 쓰면 글자를 잘못 읽은 항목을 확정하지 않고 다시 묻는 일이 늘어납니다. 본인 PC에서 사용할 CLI에 구독 계정으로 로그인합니다.
+OCR 설치는 위의 [내 자료를 넣으려면](#내-자료를-넣으려면ocr-설치)을 따릅니다. 한국어 데이터를 다른 곳에 두었다면 `$env:RK_TESSDATA`에 그 폴더를 지정합니다. 본인 PC에서 사용할 CLI에 구독 계정으로 로그인합니다.
 
 - 실행 스크립트가 로컬 CLI 연결 상태를 확인합니다. 직접 실행할 때는 `$env:CLI_ENABLED="true"`를 지정합니다. 연결 확인도 원하지 않으면 실행 전에 `$env:CLI_ENABLED="false"`로 설정합니다.
 - 화면 하단에서 연결 상태와 모델 사용 가능 여부를 확인하세요. 자동 추출에는 클라우드 전송 동의와 문서별 가리기 승인이 필요합니다. 질의와 모델 점검에도 구독 한도가 사용될 수 있습니다.
