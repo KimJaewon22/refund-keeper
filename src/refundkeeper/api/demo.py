@@ -415,11 +415,15 @@ class DemoService:
         """처리 요청의 화면 응답을 만들고 단계 기록을 남긴다. 금액, 증빙 본문, 이름은 쓰지 않는다."""
         case = self.view(case_id, scenario, out)
         choice, snapshot = case.extraction, case.snapshot
-        model = choice.mode != "demo"
         waiting = out.interrupt.get("kind", "") if out.interrupt else ""
-        steps = [{"name": "증빙 읽기", "actor": "model" if model else "code", "provider": choice.cli if model else None,
-                  "model": choice.cli_model if model else None,
-                  "status": "failed" if case.extraction_error else "needs_user" if waiting else "found"}]
+        if waiting in ("masking_review", "cli_import"):   # 아직 모델이 읽지 않았다
+            steps = [{"name": "가리기 승인 대기" if waiting == "masking_review" else "결과 가져오기 대기",
+                      "actor": "user", "status": "needs_user"}]
+        else:
+            model = choice.mode != "demo"
+            steps = [{"name": "증빙 읽기", "actor": "model" if model else "code",
+                      "provider": choice.cli if model else None, "model": choice.cli_model if model else None,
+                      "status": "failed" if case.extraction_error else "needs_user" if waiting else "found"}]
         hold = sorted({issue.field for issue in case.issues if issue.field})
         if snapshot:
             hold = sorted({*hold, *(issue.field for issue in snapshot.issues if issue.field),

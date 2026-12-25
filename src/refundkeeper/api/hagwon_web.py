@@ -76,8 +76,11 @@ def make_web_router(settings: Settings) -> APIRouter:
         started = perf_counter()
         view = guard(call)
         report = view.get("report")
-        steps = [{"name": "증빙 읽기", "actor": "code" if view["scenario"] != "upload" else "model",
-                  "status": "found" if report else "needs_user"}]
+        if view["status"] == "masking_review":   # 아직 모델이 읽지 않았다
+            steps = [{"name": "가리기 승인 대기", "actor": "user", "status": "needs_user"}]
+        else:
+            steps = [{"name": "증빙 읽기", "actor": "code" if view["scenario"] != "upload" else "model",
+                      "status": "found" if report else "needs_user"}]
         if report:
             steps.append({"name": "환급액 계산", "actor": "code",
                           "status": "found" if report["amount"] is not None else "insufficient",

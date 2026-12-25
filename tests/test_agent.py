@@ -115,3 +115,26 @@ def test_case_processing_is_logged_without_amounts_or_names(tmp_path):
     assert len(text.splitlines()) == 3 and '"industry": "academy"' in text   # 조회는 기록하지 않는다
     for private in ("195000", "195,000", "300,000", "248000", "248,000", "홍길동", "010-"):
         assert private not in text
+
+
+def test_log_has_no_model_step_before_masking_approval(tmp_path):
+    from fastapi.testclient import TestClient
+
+    from refundkeeper.api.main import create_app
+    from refundkeeper.runlog import FILE_NAME
+
+    settings = Settings(_env_file=None, cli_enabled=True, database_url=f"sqlite:///{tmp_path.as_posix()}/app.db")
+    with TestClient(create_app(tmp_path, settings), base_url="http://localhost", client=("127.0.0.1", 50000)) as client:
+        cli = client.app.state.demo.cli
+        cli.available = lambda role: [Route("claude", "fake")]
+
+        def forbidden(*_, **__):
+            raise AssertionError("승인 전 모델 호출")
+
+        cli.call = forbidden
+        started = client.post("/demo/cases/pt", json={"mode": "cli_auto"}, headers={"x-model-consent": "1"})
+        if started.status_code == 409 and "폰트" in started.text:
+            pytest.skip("한글 폰트 없음")
+        started.raise_for_status()
+    text = (tmp_path / FILE_NAME).read_text(encoding="utf-8")
+    assert "가리기 승인 대기" in text and '"actor": "model"' not in text and "claude" not in text
