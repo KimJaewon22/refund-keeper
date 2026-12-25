@@ -209,7 +209,8 @@ class Supervisor:
                 return {"failed_workers": [name],
                         "steps": [_step(TOOLS[tool][1], started=started, tool=tool, status="failed")]}
             return {"answers": [result.answer], "steps": [
-                _step(TOOLS[tool][1], started=started, tool=tool, status=result.status,
+                _step("저장된 적용 기준 확인" if name == "rules" else TOOLS[tool][1], started=started, tool=tool,
+                      status=result.status,
                       evidence_ids=[hit.source_id for hit in result.answer.sources])]}
         return run
 
