@@ -1,5 +1,6 @@
 // 환불지기 웹 화면. 서버가 준 값만 보여 주고, 금액·날짜 계산은 하지 않는다(계산은 서버 코드).
 // 모든 문자열은 textContent 로만 넣는다(HTML 삽입 없음).
+import {processView} from './process.js';
 import {setupHagwonFlow, startUpload as startHagwonUpload} from './hagwon.js';
 const $ = (selector) => document.querySelector(selector);
 const start = $('#start');
@@ -37,7 +38,8 @@ const CLI_STATE = {connected: '구독 로그인 확인', missing: 'CLI 설치 �
   ready: '모델 사용 가능', model_unavailable: '모델 사용 불가', timeout: '시간 초과', quota: '구독 한도 확인 필요',
   busy: '다른 호출 처리 중', invalid_response: '응답 형식 확인 필요', failed: '호출 실패', accepted: '검증 통과'};
 const CLI_ROLES = {supervisor: '총괄', worker: '담당 설명', extract: '증빙 추출', review: '교차 검토', confirm: '총괄 재확인'};
-const CLI_STAGES = {routing: '담당 선택', confirmation: '의도 재확인', explanation: '담당 설명', synthesis: '총괄 합성'};
+const CLI_STAGES = {routing: '담당 선택', confirmation: '의도 재확인', explanation: '담당 설명', synthesis: '총괄 합성',
+  judge: '근거 판정', plain: '쉬운 설명'};
 const ANSWER_MODES = {template: '코드 템플릿', local: '로컬 설정 및 코드 답변',
   subscription: '구독 CLI · 검증된 근거', mixed: '구독 CLI · 일부 코드 템플릿'};
 const WORKERS = {evidence: '증빙 확인', rules: '법령 근거', vendor: '사업자 산식', drafts: '문서 초안'};
@@ -356,6 +358,20 @@ function renderDrafts(snapshot, canEdit) {
   $('#draft-list').replaceChildren(...blocks);
 }
 
+// 결과 화면의 처리 과정: 이 사건에 실제로 쓴 방식과 저장된 상태만 적는다.
+function caseSteps(snapshot) {
+  const {mode, cli} = currentCase.extraction;
+  const read = mode === 'demo' ? {actor: 'code', note: '가상 응답(모델을 부르지 않음)'}
+    : {actor: 'model', note: `${MODES[mode]} · ${options.cli_labels[cli] ?? cli}`};
+  return [
+    {name: '개인정보 가리기 승인', actor: 'user'},
+    {name: '증빙 읽기', ...read},
+    {name: '읽은 값 대조', actor: 'code', note: snapshot.issues.length ? `확인할 항목 ${snapshot.issues.length}개` : '확인할 항목 없음'},
+    {name: '환급액 계산', actor: 'code', status: snapshot.result.status === 'OK' ? 'found' : 'insufficient'},
+    {name: '요청문 작성', actor: 'code', note: snapshot.drafts.length ? `${snapshot.drafts.length}건` : '만들지 않음'},
+  ];
+}
+
 function renderSnapshot(snapshot, historical = false) {
   $('#clause-candidates').hidden = historical || currentCase.status !== 'completed'
     || !snapshot?.case.documents.some(({kind}) => kind === 'contract');
@@ -383,6 +399,7 @@ function renderSnapshot(snapshot, historical = false) {
   renderDrafts(snapshot, Boolean(snapshot && !historical && !retryable));
   renderComparison(snapshot);
   renderDetails(snapshot);
+  if (snapshot) $('#details').append(processView(caseSteps(snapshot)));
   const issues = historical ? snapshot.issues : currentCase.issues.length ? currentCase.issues : snapshot?.issues ?? [];
   const messages = [...new Set([...issues.flatMap(({message, unblock}) => unblock ? [message, unblock] : [message]),
     ...(snapshot?.result?.missing_facts ?? [])])];
@@ -741,7 +758,12 @@ function renderAnswers(response) {
     blocks.push(el('p', failed + ' 답변을 가져오지 못했습니다. 질문을 다시 제출할 수 있습니다.', 'hint'));
   }
   for (const answer of response.answers) {
-    const rows = [el('p', answer.detail)];
+    const rows = [el('p', answer.detail, 'answer-detail')];
+    if (answer.plain) {
+      const plain = el('div', undefined, 'plain');
+      plain.append(el('strong', 'AI가 쉽게 풀어 쓴 설명'), el('span', answer.plain));
+      rows.push(plain);
+    }
     if (answer.explanation_mode && response.mode !== 'template') {
       rows.unshift(el('p', answer.explanation_mode === 'subscription' ? '구독 CLI 설명 구성' : '코드 템플릿', 'hint'));
     }
@@ -766,6 +788,7 @@ function renderAnswers(response) {
   if (response.model_trace?.length) blocks.push(section('담당별 모델 실행 기록', textList(response.model_trace.map((step) =>
     [CLI_STAGES[step.stage], WORKERS[step.worker], options.cli_labels[step.provider], step.model,
       CLI_STATE[step.outcome] ?? step.outcome].filter(Boolean).join(' · ')))));
+  if (response.steps?.length) blocks.push(processView(response.steps));
   $('#answers').replaceChildren(...blocks);
 }
 

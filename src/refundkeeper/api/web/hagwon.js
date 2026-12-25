@@ -1,5 +1,7 @@
 // 학원·교습소 화면. 서버가 준 값만 보여 주고 금액·날짜 계산은 하지 않는다(계산은 서버 코드).
 // 모든 문자열은 textContent 로만 넣는다(HTML 삽입 없음). 마스킹 승인·모델 호출은 서버가 지문으로 막는다.
+import {processView} from './process.js';
+
 const $ = (selector) => document.querySelector(selector);
 
 const KINDS = {contract: '수강신청서·계약서', receipt: '교습비 영수증·결제 내역', termination_notice: '환불 요청 기록',
@@ -311,6 +313,60 @@ function evidenceForm(data) {
   return form;
 }
 
+// 학원 사건의 법령 근거 질문. 금액과 저장 상태는 바뀌지 않는다.
+function lawQuestion(data) {
+  const form = el('form', undefined, 'hg-questions');
+  const label = el('label', '환불 절차나 기준에 대해 물어보기');
+  label.htmlFor = 'hg-law-question';
+  const input = el('input');
+  input.id = 'hg-law-question';
+  input.maxLength = 500;
+  input.required = true;
+  const submit = el('button', '질문하기', 'btn btn-ghost');
+  submit.type = 'submit';
+  const output = el('div');
+  output.setAttribute('aria-live', 'polite');
+  form.append(label, input,
+    el('p', '동의를 켜면 질문에서 고른 단어와 공개 법령 문장만 구독 CLI로 보내요. 켜지 않으면 관련 가능성이 있는 원문만 보여 줘요.', 'hint'),
+    submit, output);
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    guarded(async () => {
+      const response = await call(`/api/hagwon/cases/${data.case_id}/follow-up`, {question});
+      const blocks = response.message ? [el('p', response.message, 'hint')] : [];
+      for (const answer of response.answers) {
+        blocks.push(el('p', answer.detail, 'answer-detail'));
+        if (answer.plain) {
+          const plain = el('div', undefined, 'plain');
+          plain.append(el('strong', 'AI가 쉽게 풀어 쓴 설명'), el('span', answer.plain));
+          blocks.push(plain);
+        }
+        for (const source of answer.sources) {
+          const item = el('details');
+          item.append(el('summary', `${source.section} · ${source.version}`), el('blockquote', source.excerpt));
+          blocks.push(item);
+        }
+      }
+      if (response.steps.length) blocks.push(processView(response.steps));
+      output.replaceChildren(...blocks);
+    });
+  };
+  return form;
+}
+
+// 결과 화면의 처리 과정: 이 사건에 실제로 쓴 방식과 저장된 상태만 적는다.
+function caseSteps(data) {
+  const demo = data.scenario !== 'upload';
+  return [
+    {name: '개인정보 가리기 승인', actor: 'user'},
+    {name: '증빙 읽기', actor: demo ? 'code' : 'model', note: demo ? '가상 응답(모델을 부르지 않음)' : data.engine},
+    {name: '읽은 값 대조', actor: 'code', note: data.report.conflicts.length ? `서로 다른 값 ${data.report.conflicts.length}개` : '충돌 없음'},
+    {name: '환급액 계산', actor: 'code', status: data.report.amount === null ? 'insufficient' : 'found'},
+  ];
+}
+
 function renderResult(data) {
   const box = $('#hagwon-result');
   box.hidden = !data.report;
@@ -368,6 +424,8 @@ function renderResult(data) {
     history.append(item);
   });
   blocks.push(section('결과 이력', history));
+  blocks.push(section('법령 근거 질문', lawQuestion(data)));
+  blocks.push(processView(caseSteps(data)));
   blocks.push(el('p', `읽은 방법: ${data.engine}`, 'muted'));
   blocks.push(...data.notices.map((notice) => el('p', notice, 'hint')));
   const remove = el('button', '이 사건 지우기', 'btn btn-ghost');

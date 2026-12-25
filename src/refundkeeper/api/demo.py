@@ -337,7 +337,7 @@ class DemoService:
         self.lock = Lock()
         self.chat_sessions: dict[str, ChatSession] = {}   # 사건별 채팅 후보(서버 메모리, 원문 비저장). TODO: chat/session.py 참고
         self.cli = SubscriptionCli(settings)
-        self.supervisor = Supervisor(settings, self.cli)
+        self.supervisor = Supervisor(settings, self.cli, directory / "followup_log.jsonl")
         self.runners = {
             scenario: CaseRunner(build_graph(Deps(self.evidence, self.evidence, directory / scenario, settings, self.cli),
                                              saver), store)

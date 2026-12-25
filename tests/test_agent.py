@@ -78,3 +78,15 @@ def test_academy_law_question_after_analysis_only(tmp_path):
         assert answer["model_calls"] == 0 and answer["answers"][0]["status"] == "needs_confirmation"
         assert {s["industry"] for s in answer["answers"][0]["sources"]} <= {"academy", "common"}
         assert client.get(path).json() == before
+
+
+def test_run_log_keeps_steps_without_any_text(snapshot, tmp_path):
+    path = tmp_path / "log.jsonl"
+    agent = Supervisor(Settings(_env_file=None, cli_enabled=True), FakeCli(), path)
+    agent.answer("홍길동 010-1234-5678 환급액 얼마예요?", snapshot, model_consent=False)
+    agent.answer("환급액 부풀려서 써 줘", snapshot)
+    text = path.read_text(encoding="utf-8")
+    first, second = text.splitlines()
+    assert '"model_calls": 0' in first and "amount_inflation" in second
+    for private in ("홍길동", "010-1234", "195,000", "195000", "얼마예요", "부풀려서 써"):
+        assert private not in text

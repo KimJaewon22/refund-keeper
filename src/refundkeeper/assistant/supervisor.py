@@ -4,8 +4,11 @@ supervisor → 담당(병렬 Send) → review → answer | search_again | ask_us
 search_again 은 다시 review 로 돌아온다. 모델은 담당, 근거 문장 번호, 다음 검색어만 고른다.
 추가 행동, 모델 호출 수, 전체 시간, 같은 도구 재호출의 상한은 limits.Budget 이 강제한다.
 """
+import json
 import logging
 import operator
+from datetime import datetime
+from pathlib import Path
 from time import perf_counter
 from typing import Annotated, NotRequired, TypedDict
 
@@ -103,7 +106,8 @@ def _model_steps(trace: list[ModelTrace], started: float) -> list[Step]:
 
 
 class Supervisor:
-    def __init__(self, settings: Settings, cli: SubscriptionCli | None = None):
+    def __init__(self, settings: Settings, cli: SubscriptionCli | None = None, log_path: Path | None = None):
+        self.log_path = log_path
         self.cli = cli or SubscriptionCli(settings)
         self.observability = Observability.from_settings(settings)
         self.new_budget = lambda: Budget(self.cli)   # 질문마다 새 상한
@@ -344,13 +348,32 @@ class Supervisor:
         # 동의가 없으면 구독 CLI 를 부르지 않고 코드 템플릿 경로만 쓴다.
         return self.cli.settings.cli_enabled and model_consent
 
+    def _log(self, industry: str, response: FollowupResponse) -> FollowupResponse:
+        """실행 기록을 로컬 파일에 남긴다. 단계 이름, 도구, 상태, 근거 ID, 제공자, 시간만 쓰고 본문은 쓰지 않는다."""
+        if self.log_path is None:
+            return response
+        entry = {"at": datetime.now().isoformat(timespec="seconds"), "industry": industry, "action": response.action,
+                 "mode": response.mode, "model_calls": response.model_calls,
+                 "searched_again": any(step.name == "근거 부족, 다시 검색" for step in response.steps),
+                 "abstain_reason": (None if response.action != "abstain" else
+                                    "amount_inflation" if any(s.status == "refused" for s in response.steps)
+                                    else "no_registered_evidence"),
+                 "failed_workers": response.failed_workers,
+                 "steps": [step.model_dump(mode="json") for step in response.steps]}
+        try:
+            with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
+                handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        except OSError as error:   # 기록 실패가 답변을 막지 않게 한다
+            logger.warning("실행 기록 저장 실패 (%s)", type(error).__name__)
+        return response
+
     def _refused(self, version: int | None) -> FollowupResponse:
         return FollowupResponse(version=version, message=REFUSE_INFLATE, mode="template", action="abstain",
                                 steps=[_step("금액 부풀리기 요청 거절", status="refused")])
 
     def answer(self, question: str, snapshot: Snapshot, model_consent: bool = True) -> FollowupResponse:
         if asks_to_inflate_amount(question):   # 증빙보다 큰 금액 요청은 담당·모델로 보내지 않고 거절한다
-            return self._refused(snapshot.version)
+            return self._log("gym", self._refused(snapshot.version))
         use_cli = self._use_cli(model_consent)
         with self.observability.span("refundkeeper_followup") as span:
             budget = self.new_budget()
@@ -362,12 +385,12 @@ class Supervisor:
                 span.update(metadata={"worker_count": len(response.answers) + len(response.failed_workers),
                                       "failed_worker_count": len(response.failed_workers),
                                       "answer_path": response.mode})
-        return response
+        return self._log("gym", response)
 
     def ask_law(self, question: str, *, industry: str, model_consent: bool) -> FollowupResponse:
         """사건 사실 없이 법령 근거만 묻는다(학원 화면). 금액은 바꾸지 않는다."""
         if asks_to_inflate_amount(question):
-            return self._refused(None)
+            return self._log(industry, self._refused(None))
         use_cli = self._use_cli(model_consent)
         rule = "hagwon_decree_annex4" if industry == "academy" else "gym_annex3_2"
         version = get_registry().latest(rule).version
@@ -381,7 +404,7 @@ class Supervisor:
                       if hits else rag.NOT_FOUND)
             state = {**state, "answers": [WorkerAnswer(worker="rules", status="needs_confirmation", detail=detail,
                                                        sources=hits)]}
-        return self._respond(state, budget, None, use_cli)
+        return self._log(industry, self._respond(state, budget, None, use_cli))
 
     def _respond(self, state: SupervisorState, budget: Budget, version: int | None, use_cli: bool) -> FollowupResponse:
         order = list(WORKERS)

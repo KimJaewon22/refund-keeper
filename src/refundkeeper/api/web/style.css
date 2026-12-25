@@ -214,3 +214,13 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; 
 .mask-frame .mask-image { display: block; max-width: 100%; height: auto; user-select: none; }
 .mask-frame.picking { cursor: crosshair; touch-action: none; outline: 2px solid var(--accent); }
 .mask-selection { position: absolute; border: 2px dashed #e8a33d; background: rgba(232, 163, 61, 0.3); pointer-events: none; }
+
+/* 후속 답변과 처리 과정 */
+.answer-detail { white-space: pre-line; overflow-wrap: anywhere; }
+.plain { margin: .75rem 0; padding: .75rem .85rem; background: var(--accent-soft); border-radius: .5rem; overflow-wrap: anywhere; }
+.plain strong { display: block; font-size: .8rem; color: var(--accent); }
+.process-steps { padding-left: 1.25rem; }
+.process-steps li { margin-bottom: .5rem; overflow-wrap: anywhere; }
+.process-actor { display: inline-block; margin-right: .4rem; padding: 0 .4rem; border: 1px solid var(--line); border-radius: .3rem; font-size: .75rem; color: var(--ink-2); }
+.process-actor.model { border-color: var(--accent); color: var(--accent); }
+.process-facts { display: block; font-size: .8rem; color: var(--ink-2); }
