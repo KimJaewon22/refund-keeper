@@ -8,7 +8,7 @@ from refundkeeper.schemas.draft import Draft
 from refundkeeper.schemas.field import Evidence
 
 Worker = Literal["evidence", "rules", "vendor", "drafts"]
-FollowupStage = Literal["routing", "confirmation", "explanation", "synthesis"]
+FollowupStage = Literal["routing", "confirmation", "explanation", "synthesis", "judge", "plain"]
 
 
 class ModelTrace(BaseModel):

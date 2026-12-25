@@ -1,5 +1,11 @@
-"""등록된 법령 원문 및 판본 메타데이터를 사용하는 로컬 근거 검색."""
+"""등록된 법령 원문 및 판본 메타데이터를 사용하는 로컬 근거 검색.
+
+후보 검색은 한글 2글자·영숫자 토큰 BM25 순위와 낱말 목록(동의어) 순위를 순위 결합(RRF)한다. 표준 라이브러리만 쓴다.
+후보는 답이 아니다. 답으로 쓸지는 충분성 판정(rag.py)이 정하고, 모델이 없으면 '관련 가능성'으로만 보여 준다.
+"""
+import math
 import re
+from collections import Counter
 from functools import lru_cache
 from typing import Literal
 
@@ -15,6 +21,11 @@ class SourceHit(BaseModel):
     source_url: str
     excerpt: str
     kind: Literal["original", "registry", "reference"]
+    source_id: str = ""                  # 안정된 조각 ID (rule_id:조문)
+    effective_from: str | None = None    # 확인하지 못했으면 None
+    industry: Literal["gym", "academy", "common"] = "gym"
+    purpose: Literal["계산 근거", "절차 안내", "참고"] = "참고"
+    note: str = ""                       # 원문을 그대로 옮기지 않은 조각 등의 표시
 
 
 def terms(question: str) -> str:
@@ -53,6 +64,27 @@ TOPICS.update({
     "고시 부칙 경과조치": ("체결된계약", "경과조치", "시행일이후", "2019년11월", "고시시행"),
 })
 
+TOPICS.update({
+    "할부거래법 제16조(소비자의 항변권)": ("항변", "할부금", "지급거절", "지급을거절", "할부거래업자", "신용제공자"),
+    "할부거래법 시행령 제11조(소비자의 항변권 제한)": ("항변권제한", "할부가격", "10만원", "20만원"),
+    "소비자기본법 제16조(소비자분쟁의 해결) 제2항·제3항": ("소비자분쟁해결기준", "분쟁해결기준"),
+    "소비자기본법 제55조(피해구제의 신청 등)": ("피해구제", "한국소비자원"),
+    "소비자기본법 제57조(합의권고)": ("합의권고", "합의를권"),
+    "소비자기본법 제58조(처리기간)": ("처리기간",),
+    "소비자기본법 제67조(분쟁조정의 효력 등)": ("분쟁조정", "조정결과", "조정의효력"),
+    "방문판매법 제2조(정의) 제10호": ("계속거래란", "계속거래의정의", "계속거래가"),
+    "방문판매법 제4조(다른 법률과의 관계) 제3항": ("다른법률과의관계",),
+    "방문판매법 제31조(계약의 해지)": ("계약해지", "중도해지", "언제든지"),
+    "방문판매법 제32조(계약 해지 또는 해제의 효과와 위약금 등)": ("해지의효과", "지연배상", "과다위약금"),
+    "별표 4 제1호 격리": ("격리",),
+    "별표 4 제2호 등록말소·교습 불가": ("등록말소", "교습정지", "교습을할수없"),
+    "별표 4 제3호 가목 본인 포기·1개월 이내": ("수강포기", "1개월이내", "3분의1", "1/3", "교습비"),
+    "별표 4 제3호 가목 본인 포기·독서실": ("독서실",),
+    "별표 4 제3호 나목 본인 포기·1개월 초과": ("1개월초과", "여러달", "나머지월"),
+    "별표 4 비고 1 교습시간 기준": ("총교습시간", "경과된교습시간"),
+    "별표 4 비고 2 원격교습": ("원격교습", "인터넷강의", "온라인강의"),
+})
+
 # 구어체를 검색 후보에 추가한다. 증빙의 원문이나 사실 필드는 이 사전으로 수정하지 않는다.
 QUERY_ALIASES = {
     "비고 1 이용개시일": ("운동처음간날", "처음간날", "첫피티", "등록만하고안갔", "운동안갔", "처음출석"),
@@ -61,12 +93,99 @@ QUERY_ALIASES = {
     "별표 나목 환급 기준": ("영업을접", "장사를접", "아예닫", "폐점", "운영을중단", "문을닫", "가게가없어"),
     "적용 요건 기록": ("계약서에정해", "약관에적혀", "열두달", "일년짜리", "1년짜리", "환불조항"),
     "계속거래 고시 참고": ("공정위고시", "중간에그만두는계속계약", "계속이용계약"),
+    "할부거래법 제16조(소비자의 항변권)": ("남은할부", "할부를안", "할부금못", "카드값안", "할부로결제"),
+    "할부거래법 시행령 제11조(소비자의 항변권 제한)": ("결제금액이얼마이상", "얼마이상이어야"),
+    "소비자기본법 제55조(피해구제의 신청 등)": ("소비자원에신청", "구제신청", "소비자원에접수"),
+    "소비자기본법 제58조(처리기간)": ("처리하는데며칠", "얼마나걸", "며칠걸"),
+    "소비자기본법 제67조(분쟁조정의 효력 등)": ("조정안", "답을안하면", "수락"),
+    "방문판매법 제31조(계약의 해지)": ("중간에해지", "도중에해지", "해지할수있"),
+    "방문판매법 제32조(계약 해지 또는 해제의 효과와 위약금 등)": ("많이낸돈", "차액"),
+    "별표 4 제3호 가목 본인 포기·1개월 이내": ("절반넘", "반이상들", "한달짜리", "시작전에취소"),
+    "별표 4 제3호 나목 본인 포기·1개월 초과": ("석달치", "몇달치", "한꺼번에"),
+    "별표 4 비고 1 교습시간 기준": ("몇시간들었", "무엇을기준"),
+    "별표 4 비고 2 원격교습": ("인강", "녹화강의"),
+    "법 제22조 제1항 이용료 반환": ("환불규정", "규정이없"),
+    "법 제29조 제3·4항 휴업·폐업 통지": ("미리알려", "알려줘야"),
+    "고시 제5조 환급 기준": ("안나간날", "이용한걸로"),
+    "고시 제6조 부가상품등의 반환": ("사은품", "경품"),
 }
+# 위에서 다시 적은 조각은 기존 목록에 더한다(앞의 낱말을 지우지 않는다).
+MORE_ALIASES = {
+    "별표 가목 환급 기준": ("제사정으로", "내사정으로"),
+    "시행령 제21조의3 반환 기한·지연이자": ("환불기한", "돌려줘야하는기한", "환불해줘야하는기한", "규정이없"),
+}
+for _section, _words in MORE_ALIASES.items():
+    QUERY_ALIASES[_section] = QUERY_ALIASES.get(_section, ()) + _words
 
 
-@lru_cache(maxsize=2)
-def corpus(version: str) -> tuple[SourceHit, ...]:
+# 조각별 안정 ID와 용도. 업종은 rule_id 로 정한다.
+SOURCE_IDS = {
+    "비고 1 이용개시일": "note1", "비고 2 이용료": "note2", "별표 가목 환급 기준": "ga", "별표 나목 환급 기준": "na",
+    "적용 요건 기록": "conditions", "계속거래 고시 참고": "summary",
+    "법 제2조 제4·5호 회원·일반이용자 정의": "art2", "법 제22조 제1항 이용료 반환": "art22",
+    "법 제29조 제3·4항 휴업·폐업 통지": "art29", "법 부칙 제3조 적용례(2016.2.3.)": "addenda3",
+    "시행령 제21조의3 반환 기한·지연이자": "art21-3", "고시 부칙 경과조치": "addenda",
+    "별표 4 제1호 격리": "item1", "별표 4 제2호 등록말소·교습 불가": "item2",
+    "별표 4 제3호 가목 본인 포기·1개월 이내": "item3-ga", "별표 4 제3호 가목 본인 포기·독서실": "item3-ga-studyroom",
+    "별표 4 제3호 나목 본인 포기·1개월 초과": "item3-na", "별표 4 비고 1 교습시간 기준": "note1",
+    "별표 4 비고 2 원격교습": "note2",
+}
+ACADEMY_RULES = {"hagwon_decree_annex4"}
+GYM_RULES = {"gym_annex3_2", "sports_facility_act", "sports_facility_decree", "continued_transaction_notice"}
+CALCULATION = {"gym_annex3_2", "hagwon_decree_annex4"}
+PROCEDURE = {"installment_transactions_act", "installment_transactions_decree", "consumer_framework_act",
+             "sports_facility_decree"}
+# 새 법령: 조문 화면에서 옮긴 발췌. 앞에 붙는 법 이름과 구역 머리말이 검색 조각 이름이다.
+LAW_PREFIX = (("installment_transactions_act", "할부거래법"), ("installment_transactions_decree", "할부거래법 시행령"),
+              ("consumer_framework_act", "소비자기본법"), ("door_to_door_sales_act", "방문판매법"))
+ACADEMY_CHUNKS = "search/hagwon_decree_annex4_chunks.txt"
+
+
+def _meta(section: str, rule_id: str, version: str) -> dict:
+    article = re.search(r"제(\d+)조(?:의(\d+))?", section)
+    slug = SOURCE_IDS.get(section) or (
+        "art" + article.group(1) + (f"-{article.group(2)}" if article.group(2) else "") if article
+        else re.sub(r"[^가-힣0-9a-z]+", "-", section.casefold()).strip("-"))
+    registry_date = get_registry().get(rule_id, version).effective_from
+    return {"source_id": f"{rule_id}:{slug}", "effective_from": registry_date.isoformat() if registry_date else None,
+            "industry": "academy" if rule_id in ACADEMY_RULES else "gym" if rule_id in GYM_RULES else "common",
+            "purpose": "계산 근거" if rule_id in CALCULATION else "절차 안내" if rule_id in PROCEDURE else "참고"}
+
+
+def _hit(section: str, rule_id: str, version: str, url: str, excerpt: str, kind: str, note: str = "") -> SourceHit:
+    return SourceHit(section=section, rule_id=rule_id, version=version, source_url=url, excerpt=excerpt, kind=kind,
+                     note=note, **_meta(section, rule_id, version))
+
+
+def _law_hits(registry) -> list[SourceHit]:
+    hits = []
+    for rule_id, prefix in LAW_PREFIX:
+        source = registry.latest(rule_id)
+        blocks = read_blocks((SOURCES_DIR / source.original_text_file).read_text(encoding="utf-8"))
+        hits.extend(_hit(f"{prefix} {head}", rule_id, source.version, source.source_url, body, "original")
+                    for head, body in blocks.items())
+    return hits
+
+
+def _academy_hits(registry) -> list[SourceHit]:
+    source = registry.latest("hagwon_decree_annex4")
+    blocks = read_blocks((SOURCES_DIR / ACADEMY_CHUNKS).read_text(encoding="utf-8"))
+    return [_hit(head, source.rule_id, source.version, source.source_url, body, "original",
+                 "원문 표의 칸을 반환사유별 문장 순서로 옮긴 조각") for head, body in blocks.items()]
+
+
+@lru_cache(maxsize=8)
+def corpus(version: str, industry: str = "gym") -> tuple[SourceHit, ...]:
+    """업종과 판본으로 먼저 거른 검색 대상. version 은 사건에 적용한 계산 규칙의 판본이다.
+
+    법·시행령·절차 법령은 현행 판본 사건에만 낸다(구판본 사건에 현행 조문을 근거로 내지 않는다).
+    """
     registry = get_registry()
+    if industry == "academy":
+        if version != registry.latest("hagwon_decree_annex4").version:
+            return ()
+        # 계속거래 일반 규정보다 학원법령이 앞선다. 절차 법령(할부·소비자기본법·방문판매법)은 함께 찾는다.
+        return tuple(_academy_hits(registry) + _law_hits(registry))
     try:
         annex = registry.get("gym_annex3_2", version)
     except KeyError:
@@ -86,14 +205,15 @@ def corpus(version: str) -> tuple[SourceHit, ...]:
         ("별표 나목 환급 기준", (separator + after).strip(), "original"),
         ("적용 요건 기록", "\n".join(annex.conditions), "registry"),
     )
-    items = [SourceHit(section=section, rule_id=annex.rule_id, version=annex.version,
-                       source_url=annex.source_url, excerpt=excerpt, kind=kind)
+    items = [_hit(section, annex.rule_id, annex.version, annex.source_url, excerpt, kind)
              for section, excerpt, kind in sections]
     notice = registry.get("continued_transaction_notice", "2019-9")
     if notice.source_url:
-        items.append(SourceHit(section="계속거래 고시 참고", rule_id=notice.rule_id, version=notice.version,
-                               source_url=notice.source_url, excerpt="\n".join(notice.conditions), kind="reference"))
+        items.append(_hit("계속거래 고시 참고", notice.rule_id, notice.version, notice.source_url,
+                          "\n".join(notice.conditions), "reference"))
     items += _extra_hits(registry, version)
+    if version == registry.latest("gym_annex3_2").version:
+        items += _law_hits(registry)
     return tuple(items)
 
 
@@ -148,30 +268,91 @@ def _extra_hits(registry, version: str) -> list[SourceHit]:
             heads = [h for h in blocks if h.startswith(prefix)]
             if len(heads) != 1:
                 raise ValueError(f"{source.original_text_file}: '{prefix}' 구역이 정확히 1개여야 합니다(현재 {len(heads)}개).")
-            hits.append(SourceHit(section=section, rule_id=rule_id, version=rule_version, source_url=source.source_url,
-                                  excerpt=blocks[heads[0]], kind="original"))
+            hits.append(_hit(section, rule_id, rule_version, source.source_url, blocks[heads[0]], "original"))
     return hits
 
 
-def retrieve_sections(question: str, version: str, sections: tuple[str, ...] = ()) -> list[SourceHit]:
-    """등록된 판본의 섹션만 조회한다. 섹션을 주지 않으면 일반 검색을 사용한다."""
-    if not sections:
-        return retrieve(question, version)
-    by_section = {hit.section: hit for hit in corpus(version)}
-    return [by_section[section] for section in sections if section in by_section]
+# ---------------------------------------------------------------- 순위 검색
+BM25_K1, BM25_B, RRF_K, TOP = 1.2, 0.75, 60, 5
+# 모델 없이 '관련 가능성'으로 보여 주는 최소 조건. 개발용 질문으로만 정했다.
+MIN_BM25, SHOWN_WITHOUT_MODEL = 8.0, 3
 
 
-def retrieve(question: str, version: str, *, expand: bool = True) -> list[SourceHit]:
-    query = terms(question)
-    ranked = []
-    for hit in corpus(version):
-        matched = [term for term in TOPICS.get(hit.section, ()) if term in query]
-        score = sum(len(term) ** 2 for term in matched)
-        if not score and expand and any(alias in query for alias in QUERY_ALIASES.get(hit.section, ())):
-            # 정확한 문구가 들어간 근거를 우선하되, 구어체만 있어도 근거를 찾아준다.
-            score = 1
-        if score:
-            ranked.append((score, hit))
-    if not ranked:
+def tokens(text: str) -> list[str]:
+    """한글은 2글자 단위(한 글자 어절은 그대로), 영숫자는 낱말 단위."""
+    out = []
+    for run in re.findall(r"[가-힣]+|[a-z0-9]+", text.casefold()):
+        if "가" <= run[0] <= "힣" and len(run) > 1:
+            out.extend(run[i:i + 2] for i in range(len(run) - 1))
+        else:
+            out.append(run)
+    return out
+
+
+def bm25_scores(question: str, hits: tuple[SourceHit, ...]) -> list[float]:
+    docs = [Counter(tokens(f"{hit.section} {hit.excerpt}")) for hit in hits]
+    if not docs:
         return []
-    return [hit for _, hit in sorted(ranked, key=lambda scored: scored[0], reverse=True)[:2]]
+    lengths = [sum(doc.values()) for doc in docs]
+    average = sum(lengths) / len(lengths)
+    scores = [0.0] * len(docs)
+    for term in sorted(set(tokens(question))):
+        found = sum(term in doc for doc in docs)
+        if not found:
+            continue
+        idf = math.log(1 + (len(docs) - found + 0.5) / (found + 0.5))
+        for i, doc in enumerate(docs):
+            frequency = doc[term]
+            if frequency:
+                norm = BM25_K1 * (1 - BM25_B + BM25_B * lengths[i] / average)
+                scores[i] += idf * frequency * (BM25_K1 + 1) / (frequency + norm)
+    # 등록 메모(적용 요건, 고시 요약)는 원문이 아니므로 낱말 목록에 걸릴 때만 후보가 된다.
+    return [score if hit.kind == "original" else 0.0 for hit, score in zip(hits, scores)]
+
+
+def keyword_scores(question: str, hits: tuple[SourceHit, ...], *, expand: bool = True) -> list[int]:
+    query = terms(question)
+    scores = []
+    for hit in hits:
+        score = sum(len(term) ** 2 for term in TOPICS.get(hit.section, ()) if term in query)
+        if not score and expand and any(alias in query for alias in QUERY_ALIASES.get(hit.section, ())):
+            score = 1   # 정확한 문구가 들어간 근거를 우선하되, 구어체만 있어도 근거를 찾아준다.
+        scores.append(score)
+    return scores
+
+
+def _ranking(scores: list) -> list[int]:
+    return sorted((i for i, score in enumerate(scores) if score > 0), key=lambda i: (-scores[i], i))
+
+
+def fuse(*rankings: list[int]) -> list[int]:
+    total: dict[int, float] = {}
+    for ranking in rankings:
+        for rank, index in enumerate(ranking, 1):
+            total[index] = total.get(index, 0.0) + 1 / (RRF_K + rank)
+    return sorted(total, key=lambda i: (-total[i], i))
+
+
+def retrieve(question: str, version: str, *, expand: bool = True, industry: str = "gym",
+             top: int = TOP) -> list[SourceHit]:
+    """업종·판본으로 거른 뒤 BM25 순위와 낱말 순위를 결합해 상위 top 개를 돌려준다. 같은 입력이면 같은 순서다."""
+    hits = corpus(version, industry)
+    order = fuse(_ranking(keyword_scores(question, hits, expand=expand)), _ranking(bm25_scores(question, hits)))
+    return [hits[i] for i in order[:top]]
+
+
+def related(question: str, version: str, *, industry: str = "gym") -> list[SourceHit]:
+    """모델 판정 없이 보여 줄 '관련 가능성이 있는 근거'. 낱말 목록에 걸리거나 BM25 점수가 최소치 이상인 후보만."""
+    hits = corpus(version, industry)
+    keywords, scores = keyword_scores(question, hits), bm25_scores(question, hits)
+    order = fuse(_ranking(keywords), _ranking(scores))
+    return [hits[i] for i in order if keywords[i] or scores[i] >= MIN_BM25][:SHOWN_WITHOUT_MODEL]
+
+
+def retrieve_sections(question: str, version: str, sections: tuple[str, ...] = (),
+                      *, industry: str = "gym") -> list[SourceHit]:
+    """등록된 판본의 섹션만 조회한다. 섹션을 주지 않으면 관련 가능성이 있는 후보를 돌려준다."""
+    if not sections:
+        return related(question, version, industry=industry)
+    by_section = {hit.section: hit for hit in corpus(version, industry)}
+    return [by_section[section] for section in sections if section in by_section]

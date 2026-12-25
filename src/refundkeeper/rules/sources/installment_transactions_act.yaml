@@ -1,0 +1,20 @@
+# 할부거래에 관한 법률(발췌). 안내용 검색 근거이며 금액 계산에는 연결하지 않는다.
+# 2026-12-25 국가법령정보센터 조문 화면의 본문을 접근성 트리로 읽어 옮긴 발췌다.
+# 한계: 법률 전체가 아니라 발췌이며 법률 전문가의 검토를 받지 않았다. 부칙과 적용례를 확인하지 않았다.
+rule_id: installment_transactions_act
+name: 할부거래에 관한 법률(발췌)
+versions:
+  - version: "2026-09-08"
+    status: current
+    article: "제16조(소비자의 항변권)"
+    decree: "법률 제21906호(2026-09-08, 일부개정)"
+    effective_from: "2026-09-08"    # 조문 화면의 [시행] 표기
+    source_url: "https://www.law.go.kr/법령/할부거래에관한법률/제16조"
+    original_text_file: originals/installment_transactions_act_2026-09-08.txt
+    original_sha256: da1970bfe763ec1a79554d48b0e9f0c94922cd84594dd6c836b72038cf2ad8ed   # 줄바꿈을 LF 로 통일한 파일의 sha256
+    retrieved_on: "2026-12-25"
+    verification: >-
+      2026-12-25 조문 화면 본문을 옮겼다. 링크 때문에 끊긴 글자만 이어 붙였다. 확인하지 못한 것: 부칙과 적용례,
+      위임된 하위 법령의 내용. 과거에 맺은 계약에 이 조문이 적용되는지는 판단하지 않는다. 검토자 확인이 필요하다.
+    conditions:
+      - "간접할부계약은 할부가격이 시행령의 금액 이상일 때 신용제공자에게 지급 거절을 통지할 수 있다(제16조 제2항)."
