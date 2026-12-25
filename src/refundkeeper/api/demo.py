@@ -7,6 +7,7 @@ import shutil
 from io import BytesIO
 from pathlib import Path
 from threading import Lock
+from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -18,6 +19,7 @@ from pydantic import BaseModel, Field, ValidationError, computed_field, field_va
 
 from demo.adapters import SCENARIOS, DemoEvidence
 from demo.synth_evidence import FontNotFound
+from refundkeeper import runlog
 from refundkeeper.assistant.models import FollowupRequest, FollowupResponse
 from refundkeeper.assistant.subscription_cli import CliFailure, SubscriptionCli
 from refundkeeper.assistant.supervisor import Supervisor
@@ -337,7 +339,7 @@ class DemoService:
         self.lock = Lock()
         self.chat_sessions: dict[str, ChatSession] = {}   # 사건별 채팅 후보(서버 메모리, 원문 비저장). TODO: chat/session.py 참고
         self.cli = SubscriptionCli(settings)
-        self.supervisor = Supervisor(settings, self.cli, directory / "followup_log.jsonl")
+        self.supervisor = Supervisor(settings, self.cli, directory / runlog.FILE_NAME)
         self.runners = {
             scenario: CaseRunner(build_graph(Deps(self.evidence, self.evidence, directory / scenario, settings, self.cli),
                                              saver), store)
@@ -408,6 +410,28 @@ class DemoService:
                     self.uploads.delete(upload_id, for_case=True)
                 except UploadError as exc:
                     raise _upload_error(exc) from exc
+
+    def logged(self, case_id: UUID, scenario: Scenario, started: float, out: RunOutcome) -> DemoCase:
+        """처리 요청의 화면 응답을 만들고 단계 기록을 남긴다. 금액, 증빙 본문, 이름은 쓰지 않는다."""
+        case = self.view(case_id, scenario, out)
+        choice, snapshot = case.extraction, case.snapshot
+        model = choice.mode != "demo"
+        waiting = out.interrupt.get("kind", "") if out.interrupt else ""
+        steps = [{"name": "증빙 읽기", "actor": "model" if model else "code", "provider": choice.cli if model else None,
+                  "model": choice.cli_model if model else None,
+                  "status": "failed" if case.extraction_error else "needs_user" if waiting else "found"}]
+        hold = sorted({issue.field for issue in case.issues if issue.field})
+        if snapshot:
+            hold = sorted({*hold, *(issue.field for issue in snapshot.issues if issue.field),
+                           *(reason.code for reason in (snapshot.applicability.reasons if snapshot.applicability else []))})
+            steps.append({"name": "환급액 계산", "actor": "code",
+                          "status": "found" if snapshot.result.status == "OK" else "insufficient",
+                          "evidence_ids": [f"gym_annex3_2:{snapshot.result.rule_version}"]})
+        runlog.append(self.directory / runlog.FILE_NAME, {
+            "kind": "case", "industry": "gym", "status": case.status, "waiting_for": waiting, "hold_reasons": hold,
+            "version": snapshot.version if snapshot else None,
+            "elapsed_ms": round((perf_counter() - started) * 1000), "steps": steps})
+        return case
 
     def view(self, case_id: UUID, scenario: Scenario, out: RunOutcome) -> DemoCase:
         if scenario == "upload":
@@ -489,6 +513,7 @@ def check_cli_models(request: Request) -> dict:
 
 @router.post("/upload", response_model=DemoCase)
 def start_upload(body: UploadStart, request: Request) -> DemoCase:
+    started = perf_counter()
     """사용자가 올린 증빙으로 사건을 시작한다. 가상 대역은 올린 이미지를 읽을 수 없어 쓸 수 없다."""
     service: DemoService = request.app.state.demo
     if body.extraction.mode == "demo":
@@ -509,18 +534,19 @@ def start_upload(body: UploadStart, request: Request) -> DemoCase:
         thread = f"upload:{case_id}"
         out = service.runners["upload"].start(thread, str(case_id), UserReply(add_docs=docs, facts=facts),
                                               extraction=body.extraction)
-        return service.view(case_id, "upload", out)
+        return service.logged(case_id, "upload", started, out)
 
 
 @router.post("/upload/{case_id}/evidence", response_model=DemoCase)
 def add_case_evidence(case_id: UUID, body: UploadSupplement, request: Request) -> DemoCase:
+    started = perf_counter()
     service: DemoService = request.app.state.demo
     runner = service.runners["upload"]
     thread = f"upload:{case_id}"
     with service.lock:
         current = service.current(runner, thread)
         if body.upload_id in service.uploads.ids_for_docs(current.values.get("docs", [])):
-            return service.view(case_id, "upload", current)
+            return service.logged(case_id, "upload", started, current)
         if not can_add_evidence(current):
             raise HTTPException(409, "현재 증빙의 처리를 마친 뒤에 보완 증빙을 붙일 수 있습니다.")
         try:
@@ -533,11 +559,12 @@ def add_case_evidence(case_id: UUID, body: UploadSupplement, request: Request) -
             facts = {"user_declares_all_pages_submitted": body.all_contract_pages_submitted,
                      "declared_total_pages": None, "user_confirmed_absent": False, "found_clause_kind": None}
         run = runner.resume if current.status == "interrupted" else runner.update
-        return service.view(case_id, "upload", run(thread, UserReply(add_docs=docs, facts=facts)))
+        return service.logged(case_id, "upload", started, run(thread, UserReply(add_docs=docs, facts=facts)))
 
 
 @router.post("/{scenario}", response_model=DemoCase)
 def start(scenario: Scenario, request: Request, body: ExtractionChoice | None = None) -> DemoCase:
+    started = perf_counter()
     service: DemoService = request.app.state.demo
     if body and body.mode == "cli_auto" and not has_model_consent(request):
         raise HTTPException(409, "마스킹된 증빙을 구독 CLI로 보내는 데 동의해 주세요. 동의 없이는 가상 대역만 쓸 수 있습니다.")
@@ -558,7 +585,7 @@ def start(scenario: Scenario, request: Request, body: ExtractionChoice | None = 
         thread = f"{scenario}:{case_id}"
         out = service.runners[scenario].start(thread, str(case_id), UserReply(add_docs=docs, facts=facts),
                                              extraction=body)
-        return service.view(case_id, scenario, out)
+        return service.logged(case_id, scenario, started, out)
 
 
 @router.get("/{scenario}/{case_id}", response_model=DemoCase)
@@ -606,6 +633,7 @@ def cli_bundle(scenario: Scenario, case_id: UUID, request: Request) -> Response:
 
 @router.post("/{scenario}/{case_id}", response_model=DemoCase)
 def act(scenario: Scenario, case_id: UUID, body: DemoAction, request: Request) -> DemoCase:
+    started = perf_counter()
     service: DemoService = request.app.state.demo
     runner = service.runners[scenario]
     thread = f"{scenario}:{case_id}"
@@ -737,7 +765,7 @@ def act(scenario: Scenario, case_id: UUID, body: DemoAction, request: Request) -
                 and not has_model_consent(request)):
             raise HTTPException(409, "마스킹된 증빙을 구독 CLI로 보내려면 다시 동의해 주세요.")
         run = runner.resume if current.status == "interrupted" else runner.update
-        return service.view(case_id, scenario, run(thread, reply))
+        return service.logged(case_id, scenario, started, run(thread, reply))
 
 
 @router.get("/{scenario}/{case_id}/versions/{version}", response_model=WebSnapshot)

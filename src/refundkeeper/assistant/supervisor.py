@@ -4,10 +4,8 @@ supervisor → 담당(병렬 Send) → review → answer | search_again | ask_us
 search_again 은 다시 review 로 돌아온다. 모델은 담당, 근거 문장 번호, 다음 검색어만 고른다.
 추가 행동, 모델 호출 수, 전체 시간, 같은 도구 재호출의 상한은 limits.Budget 이 강제한다.
 """
-import json
 import logging
 import operator
-from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 from typing import Annotated, NotRequired, TypedDict
@@ -15,6 +13,7 @@ from typing import Annotated, NotRequired, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
+from refundkeeper import runlog
 from refundkeeper.assistant import rag
 from refundkeeper.assistant.grounded import (LAW_TOPICS, Task, explain, model_task, plan_question, question_cues,
                                              synthesize)
@@ -352,21 +351,15 @@ class Supervisor:
 
     def _log(self, industry: str, response: FollowupResponse) -> FollowupResponse:
         """실행 기록을 로컬 파일에 남긴다. 단계 이름, 도구, 상태, 근거 ID, 제공자, 시간만 쓰고 본문은 쓰지 않는다."""
-        if self.log_path is None:
-            return response
-        entry = {"at": datetime.now().isoformat(timespec="seconds"), "industry": industry, "action": response.action,
-                 "mode": response.mode, "model_calls": response.model_calls,
-                 "searched_again": any(step.name == "근거 부족, 다시 검색" for step in response.steps),
-                 "abstain_reason": (None if response.action != "abstain" else
-                                    "amount_inflation" if any(s.status == "refused" for s in response.steps)
-                                    else "no_registered_evidence"),
-                 "failed_workers": response.failed_workers,
-                 "steps": [step.model_dump(mode="json") for step in response.steps]}
-        try:
-            with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
-                handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        except OSError as error:   # 기록 실패가 답변을 막지 않게 한다
-            logger.warning("실행 기록 저장 실패 (%s)", type(error).__name__)
+        runlog.append(self.log_path, {
+            "kind": "follow_up", "industry": industry, "action": response.action, "mode": response.mode,
+            "model_calls": response.model_calls,
+            "searched_again": sum(step.name == "근거 부족, 다시 검색" for step in response.steps),
+            "abstain_reason": (None if response.action != "abstain" else
+                               "amount_inflation" if any(s.status == "refused" for s in response.steps)
+                               else "no_registered_evidence"),
+            "failed_workers": response.failed_workers,
+            "steps": [step.model_dump(mode="json") for step in response.steps]})
         return response
 
     def _refused(self, version: int | None) -> FollowupResponse:

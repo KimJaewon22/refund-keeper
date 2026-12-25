@@ -90,3 +90,28 @@ def test_run_log_keeps_steps_without_any_text(snapshot, tmp_path):
     assert '"model_calls": 0' in first and "amount_inflation" in second
     for private in ("홍길동", "010-1234", "195,000", "195000", "얼마예요", "부풀려서 써"):
         assert private not in text
+
+
+def test_case_processing_is_logged_without_amounts_or_names(tmp_path):
+    from fastapi.testclient import TestClient
+
+    from refundkeeper.api.main import create_app
+    from refundkeeper.runlog import FILE_NAME
+
+    settings = Settings(_env_file=None, hagwon_enabled=True, cli_enabled=False,
+                        database_url=f"sqlite:///{tmp_path.as_posix()}/app.db")
+    with TestClient(create_app(tmp_path, settings)) as client:
+        gym = client.post("/demo/cases/pt")
+        if gym.status_code == 409 and "폰트" in gym.text:
+            pytest.skip("한글 폰트 없음")
+        state = gym.json()
+        client.post(f"/demo/cases/pt/{state['case_id']}", json={"action": "approve_masking", "fingerprints": {
+            d["doc_id"]: d["fingerprint"] for d in state["masking"]}}).raise_for_status()
+        client.get(f"/demo/cases/pt/{state['case_id']}").raise_for_status()
+        case = client.post("/api/hagwon/cases/demo", json={"scenario": "complete"}).json()
+        client.post(f"/api/hagwon/cases/{case['case_id']}/approve", json={"mode": "demo", "fingerprints": {
+            d["doc_id"]: d["fingerprint"] for d in case["masking"]}}).raise_for_status()
+    text = (tmp_path / FILE_NAME).read_text(encoding="utf-8")
+    assert len(text.splitlines()) == 3 and '"industry": "academy"' in text   # 조회는 기록하지 않는다
+    for private in ("195000", "195,000", "300,000", "248000", "248,000", "홍길동", "010-"):
+        assert private not in text

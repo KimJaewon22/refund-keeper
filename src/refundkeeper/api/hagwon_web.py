@@ -2,11 +2,13 @@
 
 브라우저는 OCR 줄이나 추출 항목을 보내지 않는다. 마스킹 승인(지문)·추출·계산은 모두 서버가 맡는다.
 """
+from time import perf_counter
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
+from refundkeeper import runlog
 from refundkeeper.assistant.models import FollowupRequest, FollowupResponse
 from refundkeeper.config import Settings
 from refundkeeper.hagwon.demo_cases import SCENARIOS
@@ -69,6 +71,23 @@ def make_web_router(settings: Settings) -> APIRouter:
         except ValueError as error:   # 잘못된 UUID 등
             raise HTTPException(404, "사건을 찾을 수 없어요.") from error
 
+    def logged(request: Request, call) -> dict:
+        """처리 요청의 단계 기록. 금액, 증빙 본문, 이름은 쓰지 않는다."""
+        started = perf_counter()
+        view = guard(call)
+        report = view.get("report")
+        steps = [{"name": "증빙 읽기", "actor": "code" if view["scenario"] != "upload" else "model",
+                  "status": "found" if report else "needs_user"}]
+        if report:
+            steps.append({"name": "환급액 계산", "actor": "code",
+                          "status": "found" if report["amount"] is not None else "insufficient",
+                          "evidence_ids": ["hagwon_decree_annex4"]})
+        runlog.append(request.app.state.demo.directory / runlog.FILE_NAME, {
+            "kind": "case", "industry": "academy", "status": view["status"],
+            "hold_reasons": sorted([*(q["field"] for q in report["questions"]), *report["conflicts"]]) if report else [],
+            "elapsed_ms": round((perf_counter() - started) * 1000), "steps": steps})
+        return view
+
     @router.get("/demo-scenarios")
     def demo_scenarios() -> list[dict]:
         return [{"key": s.key, "title": s.title, "summary": s.summary} for s in SCENARIOS.values()]
@@ -88,7 +107,7 @@ def make_web_router(settings: Settings) -> APIRouter:
     @router.post("/{case_id}/approve")
     def approve(case_id: UUID, body: ApproveBody, request: Request) -> dict:
         from refundkeeper.api.demo import has_model_consent
-        return guard(lambda: service(request).approve(case_id, body.fingerprints, body.mode, has_model_consent(request)))
+        return logged(request, lambda: service(request).approve(case_id, body.fingerprints, body.mode, has_model_consent(request)))
 
     @router.get("/{case_id}/page/{doc_id}/{page}")
     def page_image(case_id: UUID, doc_id: str, page: int, request: Request) -> Response:
@@ -101,7 +120,7 @@ def make_web_router(settings: Settings) -> APIRouter:
 
     @router.post("/{case_id}/answer")
     def answer(case_id: UUID, body: AnswerBody, request: Request) -> dict:
-        return guard(lambda: service(request).answer(case_id, body.values, body.seller_amount, body.resolutions))
+        return logged(request, lambda: service(request).answer(case_id, body.values, body.seller_amount, body.resolutions))
 
     @router.post("/{case_id}/follow-up", response_model=FollowupResponse)
     def follow_up(case_id: UUID, body: FollowupRequest, request: Request) -> FollowupResponse:
@@ -121,7 +140,7 @@ def make_web_router(settings: Settings) -> APIRouter:
             if not body.upload_id:
                 raise WebError(422, "보완할 증빙 업로드가 필요해요.")
             return service(request).add_evidence(case_id, body.upload_id)
-        return guard(run)
+        return logged(request, run)
 
     @router.delete("/{case_id}")
     def delete(case_id: UUID, request: Request) -> dict[str, bool]:

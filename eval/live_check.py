@@ -16,8 +16,7 @@ from threading import Lock
 from time import perf_counter
 
 from eval.agent_eval import pt_snapshot
-from eval.retrieval_eval import load, matches, version_for
-from refundkeeper.assistant import retrieval
+from eval.retrieval_eval import load, matches
 from refundkeeper.assistant.subscription_cli import CliFailure, SubscriptionCli
 from refundkeeper.assistant.supervisor import Supervisor
 from refundkeeper.config import Settings
