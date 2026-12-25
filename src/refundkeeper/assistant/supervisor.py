@@ -405,7 +405,9 @@ class Supervisor:
             detail = ("관련 가능성이 있는 근거입니다. 질문의 답으로 확정하지 않았습니다. 아래에서 원문을 확인해 주세요."
                       if hits else rag.NOT_FOUND)
             state = {**state, "answers": [WorkerAnswer(worker="rules", status="needs_confirmation", detail=detail,
-                                                       sources=hits)]}
+                                                       sources=hits)],
+                     "steps": [_step("법령 검색", tool="law_search", status="found" if hits else "insufficient",
+                                     evidence_ids=[hit.source_id for hit in hits]), *state.get("steps", [])]}
         return self._log(industry, self._respond(state, budget, None, use_cli))
 
     def _respond(self, state: SupervisorState, budget: Budget, version: int | None, use_cli: bool) -> FollowupResponse:
