@@ -32,7 +32,7 @@ const SPECIAL_CONDITION_INPUTS = [
 const SELLER_STATUS = {
   confirmed: ['명시된 산식', 'ok'], hypothesis: ['산식 가설', 'warn'], unreproducible: ['재현 불가', 'danger'], not_checked: ['검산 미제공 · 사업자에게 산식 확인 필요', 'warn'],
 };
-const MODES = {demo: '가상 대역', cli: '구독 CLI 수동 가져오기', cli_auto: '구독 CLI 자동 추출'};
+const MODES = {demo: '연습용(AI 없음)', cli: '구독 CLI 수동 가져오기', cli_auto: '구독 CLI 자동 추출'};
 const CLI_STATE = {connected: '구독 로그인 확인', missing: 'CLI 설치 확인 필요', disabled: '자동 호출 꺼짐',
   subscription_required: '본인 구독 CLI 로그인 필요', unavailable: '연결 확인 실패', unverified: '모델 실행 미확인',
   ready: '모델 사용 가능', model_unavailable: '모델 사용 불가', timeout: '시간 초과', quota: '구독 한도 확인 필요',
@@ -1346,6 +1346,16 @@ function findChatCandidates(useModel) {
 $('#chat-rules').addEventListener('click', () => findChatCandidates(false));
 $('#chat-model').addEventListener('click', () => findChatCandidates(true));
 
+// AI 로그인 상태가 없으면 저장된 실제 실행 기록을 첫 번째 행동으로 안내한다(상태 확인은 모델을 부르지 않는다).
+function showRecordFirst(noLogin) {
+  $('#record-hint').hidden = !noLogin;
+  if (!noLogin) return;
+  const link = $('#record-link');
+  link.className = 'btn btn-primary';
+  link.parentElement.prepend(link);
+  link.parentElement.querySelector('[href="#upload-form"]').className = 'btn btn-ghost';
+}
+
 async function initialize() {
   try {
     options = await fetchData('/demo/options');
@@ -1356,9 +1366,12 @@ async function initialize() {
     $('#cli').replaceChildren(...Object.entries(options.cli_labels).map(([value, label]) => new Option(label, value)));
     $('#mode').querySelector('[value="cli_auto"]').disabled = true;
     try {
-      renderCliStatus(await fetchData('/demo/cli-status'), true);
+      const status = await fetchData('/demo/cli-status');
+      renderCliStatus(status, true);
+      showRecordFirst(!Object.values(status.providers).includes('connected'));
     } catch {
-      $('#cli-status').textContent = '연결 상태를 확인하지 못했습니다. 가상 대역과 수동 가져오기는 사용할 수 있습니다.';
+      showRecordFirst(true);
+      $('#cli-status').textContent = '연결 상태를 확인하지 못했습니다. 연습용(AI 없음)과 수동 가져오기는 사용할 수 있습니다.';
     }
     renderMode();
     $('#start-case').disabled = false;

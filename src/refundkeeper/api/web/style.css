@@ -224,3 +224,9 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; 
 .process-actor { display: inline-block; margin-right: .4rem; padding: 0 .4rem; border: 1px solid var(--line); border-radius: .3rem; font-size: .75rem; color: var(--ink-2); }
 .process-actor.model { border-color: var(--accent); color: var(--accent); }
 .process-facts { display: block; font-size: .8rem; color: var(--ink-2); }
+
+/* 저장된 실행 기록 화면 */
+.record-raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; background: var(--line); padding: .75rem; border-radius: var(--r-md); max-height: 24rem; overflow: auto; }
+.record-answer { white-space: pre-wrap; margin: .6rem 0; }
+#record .sheet h3 { margin-top: 1.25rem; }
+#record li { overflow-wrap: anywhere; margin-bottom: .35rem; }

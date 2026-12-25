@@ -25,7 +25,9 @@
       <nav class="intro-actions" aria-label="시작 방법">
         <a class="btn btn-primary" href="#upload-form">내 자료로 시작하기</a>
         <a class="btn btn-ghost" href="#start">가상 사례로 체험하기</a>
+        <a class="btn btn-ghost" id="record-link" href="./record.html">실제 AI 실행 기록 보기</a>
       </nav>
+      <p class="hint" id="record-hint" hidden>이 PC에는 AI 로그인 상태가 없습니다. <strong>실제 AI 실행 기록 보기</strong>를 먼저 열어 보세요. 가상 사례 체험은 연습용이며 AI를 쓰지 않습니다.</p>
       <p class="lead" id="ai-notice">가상 증빙으로 환급 검산 흐름을 확인할 수 있어요.</p>
     </section>
 
@@ -137,7 +139,7 @@
         <summary>증빙 추출 방식</summary>
         <label for="mode">추출 방식</label>
         <select id="mode" name="mode">
-          <option value="demo">가상 대역</option>
+          <option value="demo">연습용(AI 없음)</option>
           <option value="cli_auto">구독 CLI 자동 추출</option>
           <option value="cli">Claude Code / Codex CLI 수동 가져오기</option>
         </select>
@@ -410,7 +412,7 @@
       <summary>구독 CLI 연결 상태</summary>
       <p id="cli-status" role="status">연결 상태를 확인하는 중입니다.</p>
       <p id="cli-notice" class="hint"></p>
-      <label class="check"><input id="model-consent" type="checkbox"> 개인정보가 가려졌는지 확인한 증빙·대화 내용을 이 PC의 구독 CLI(Codex·Claude)로 보내는 데 동의합니다. 각 서비스의 약관과 개인정보 처리방침이 적용되며, 동의하지 않으면 가상 대역과 코드 규칙만 사용합니다.</label>
+      <label class="check"><input id="model-consent" type="checkbox"> 개인정보가 가려졌는지 확인한 증빙·대화 내용을 이 PC의 구독 CLI(Codex·Claude)로 보내는 데 동의합니다. 각 서비스의 약관과 개인정보 처리방침이 적용되며, 동의하지 않으면 연습용(AI 없음) 추출과 코드 규칙만 사용합니다.</label>
       <p class="hint">CLI에 로그인하지 않았다면 터미널에서 <code>claude</code>, <code>codex</code>를 실행해 본인 구독 계정으로 로그인한 뒤 &ldquo;연결 다시 확인&rdquo;을 누르세요. 이 화면은 API 키를 받지 않습니다.</p>
       <div id="cli-model-status"></div>
       <div class="row-actions">

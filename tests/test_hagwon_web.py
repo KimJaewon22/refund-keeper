@@ -47,7 +47,7 @@ def test_complete_case_gets_exact_amount_and_seller_gap(client):
     assert report["amount"] == "248000" and report["draft"] and report["counseling_summary"]
     assert report["comparison"] == {"seller_amount": "186000", "computed_amount": "248000", "gap": "62000", "direction": "seller_lower"}
     assert {e["field"] for e in report["evidence"]} >= {"paid_amount", "elapsed_lesson_hours"}
-    assert case["engine"].startswith("가상 대역")
+    assert case["engine"].startswith("연습용(AI 없음)")
 
 
 def test_hold_then_demo_supplement_recalculates_as_new_version(client):

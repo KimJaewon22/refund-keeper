@@ -321,13 +321,13 @@ class HagwonWebService:
             approvals = {**state.approvals, **expected}
             if mode == "demo":
                 if state.scenario == "upload":
-                    raise WebError(409, "올린 자료는 가상 대역으로 읽을 수 없어요. 구독 CLI 자동 추출을 선택해 주세요.")
-                items, engine = self._demo_extract(state), "가상 대역(모델 호출 없음)"
+                    raise WebError(409, "올린 자료는 연습용(AI 없음)으로 읽을 수 없어요. 구독 CLI 자동 추출을 선택해 주세요.")
+                items, engine = self._demo_extract(state), "연습용(AI 없음)"
             elif mode == "cli_auto":
                 if not consent:
                     raise WebError(409, "마스킹된 증빙을 구독 CLI로 보내는 데 동의해 주세요.")
                 if state.scenario != "upload":
-                    raise WebError(409, "가상 사건은 모델을 부르지 않고 가상 대역으로 진행해요.")
+                    raise WebError(409, "가상 사건은 AI를 부르지 않는 연습용으로 진행해요.")
                 items, engine = self._cli_extract(state, approvals)
             else:
                 raise WebError(422, "알 수 없는 추출 방식이에요.")

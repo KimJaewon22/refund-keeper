@@ -390,7 +390,7 @@ class DemoService:
         elif choice.mode == "cli_auto":
             extraction = "구독 CLI 자동 추출 · 마스킹 승인 후 실행"
         else:
-            extraction = "가상 대역"
+            extraction = "연습용(AI 없음)"
         engines = {"총괄 에이전트": f"LangGraph · {routing}", "증빙 추출 에이전트": extraction}
         if choice.review_cli is not None:
             engines["증빙 교차 검토 에이전트"] = cli_model_label(choice.review_cli, choice.review_cli_model)
@@ -521,7 +521,7 @@ def start_upload(body: UploadStart, request: Request) -> DemoCase:
     """사용자가 올린 증빙으로 사건을 시작한다. 가상 대역은 올린 이미지를 읽을 수 없어 쓸 수 없다."""
     service: DemoService = request.app.state.demo
     if body.extraction.mode == "demo":
-        raise HTTPException(409, "올린 자료는 가상 대역으로 읽을 수 없습니다. Claude Code 또는 Codex CLI를 선택해 주세요.")
+        raise HTTPException(409, "올린 자료는 연습용(AI 없음)으로 읽을 수 없습니다. Claude Code 또는 Codex CLI를 선택해 주세요.")
     if body.extraction.mode == "cli_auto" and not has_model_consent(request):
         raise HTTPException(409, "마스킹된 증빙을 구독 CLI로 보내는 데 동의해 주세요.")
     if body.extraction.mode == "cli_auto" and not service.cli.available("extract"):
@@ -571,7 +571,7 @@ def start(scenario: Scenario, request: Request, body: ExtractionChoice | None = 
     started = perf_counter()
     service: DemoService = request.app.state.demo
     if body and body.mode == "cli_auto" and not has_model_consent(request):
-        raise HTTPException(409, "마스킹된 증빙을 구독 CLI로 보내는 데 동의해 주세요. 동의 없이는 가상 대역만 쓸 수 있습니다.")
+        raise HTTPException(409, "마스킹된 증빙을 구독 CLI로 보내는 데 동의해 주세요. 동의 없이는 연습용(AI 없음)만 쓸 수 있습니다.")
     if body and body.mode == "cli_auto" and not service.cli.available("extract"):
         raise HTTPException(409, "자동 추출에 연결된 구독 CLI와 설정된 1차 모델을 확인하거나 다른 방식을 선택해 주세요.")
     case_id = uuid4()

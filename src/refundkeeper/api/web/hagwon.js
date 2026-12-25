@@ -171,9 +171,9 @@ function renderReview(data) {
   });
   $('#hagwon-review-docs').replaceChildren(...cards, ...(data.retention_notice ? [el('p', data.retention_notice, 'muted')] : []));
   $('#hagwon-review-lead').textContent = demo
-    ? '가상 사건이라 실제 개인정보는 없어요. 승인하면 모델을 부르지 않고 가상 대역으로 읽어요.'
+    ? '가상 사건이라 실제 개인정보는 없어요. 승인하면 AI를 부르지 않는 연습용으로 읽어요.'
     : '가려지지 않은 이름·전화번호·계좌번호가 있으면 승인하지 마세요. 승인하기 전에는 내용이 어디로도 전송되지 않아요. 승인하면 가려진 이미지가 구독 CLI로 전송돼요.';
-  $('#hagwon-approve').textContent = demo ? '가려진 모습을 확인했어요 · 가상 대역으로 읽기' : '가려진 모습을 확인했어요 · 구독 CLI로 읽기';
+  $('#hagwon-approve').textContent = demo ? '가려진 모습을 확인했어요 · 연습용(AI 없음)으로 읽기' : '가려진 모습을 확인했어요 · 구독 CLI로 읽기';
   $('#hagwon-approve').onclick = () => guarded(async () => {
     const fingerprints = Object.fromEntries(data.masking.map((doc) => [doc.doc_id, doc.fingerprint]));
     if (!demo && !$('#model-consent')?.checked) throw Object.assign(new Error('화면 맨 아래 「구독 CLI 연결 상태」를 펼쳐 모델 사용 동의 체크박스를 먼저 켜 주세요.'), {status: 409});
