@@ -334,11 +334,57 @@ def fuse(*rankings: list[int]) -> list[int]:
     return sorted(total, key=lambda i: (-total[i], i))
 
 
+# ---------------------------------------------------------------- 쟁점 순위
+# 상담 질문은 '해지, 환급, 위약금'이라고 쓰고 조문은 '반환사유, 수강 포기'라고 쓴다. 질문의 쟁점을 먼저 가려
+# 업종 기준(별표)을 일반 규정(방문판매법)보다 앞에 둔다. 공개 상담 제목의 개발용 절반만 보고 정했다.
+_GA, _NA, _N1 = "gym_annex3_2:ga", "gym_annex3_2:na", "gym_annex3_2:note1"
+_A2, _A3, _A3L = "hagwon_decree_annex4:item2", "hagwon_decree_annex4:item3-ga", "hagwon_decree_annex4:item3-na"
+_ACT31, _ACT32 = "door_to_door_sales_act:art31", "door_to_door_sales_act:art32"
+# (질문 꼴, 헬스장·PT 근거 순서, 학원 근거 순서). 학원 칸이 None 이면 같은 근거를 쓴다. 위에서부터 처음 맞는 쟁점 하나만 쓴다.
+ISSUES = (
+    (r"(?:할부|카드|거절).*얼마이상|얼마이상.*(?:할부|카드|거절)",
+     ("installment_transactions_decree:art11", "installment_transactions_act:art16"), None),
+    (r"항변|할부|카드.{0,4}(?:대금|값).{0,6}(?:정지|거절|안)",
+     ("installment_transactions_act:art16", "installment_transactions_decree:art11"), None),
+    (r"(?:피해구제|소비자원).*(?:며칠|언제|얼마나걸)", ("consumer_framework_act:art58", "consumer_framework_act:art55"), None),
+    (r"사은품|경품", ("continued_transaction_notice:art6",), None),
+    (r"독서실", (), ("hagwon_decree_annex4:item3-ga-studyroom", _A3L)),
+    (r"인터넷강의|온라인강의|원격|녹화강의|인강", (), ("hagwon_decree_annex4:note2",)),
+    (r"(?:규정|조항|약정|얘기|내용).{0,5}없", ("sports_facility_act:art22", "sports_facility_decree:art21-3"), (_A3, _A3L)),
+    (r"(?:며칠|언제까지|기한|늦게|지연).{0,12}(?:환불|환급|반환|이자|돌려|줘|주)|(?:환불|환급|반환|돌려).{0,8}(?:며칠|언제까지|기한|늦|지연)",
+     ("sports_facility_decree:art21-3",), (_A3, _A3L)),
+    (r"폐업|폐강|폐쇄|폐점|부도|망했|망해|영업(?:을)?중단|강습중지|수업을못하게|(?:클럽|헬스장|업체|사업자|학원)(?:의|측)?사정|일방적",
+     (_NA, "sports_facility_act:art29"), (_A2,)),
+    (r"위약금|수수료.{0,4}공제|비용.{0,3}(?:청구|공제)|정상가",
+     (_GA, "continued_transaction_notice:art4", _ACT32), (_A3, _A3L)),
+    (r"(?:이용|개시|시작|수강)(?:하기)?전|이용하지못|한번도", (_GA, _N1), (_A3, _A3L)),
+    (r"해지|해약|취소|철회|환급|환불|반환|수강료|단축|그만|양도만", (_GA, _ACT31), (_A3, _A3L)),
+)
+# 이 말이 있으면 환급 쟁점이 아니다(다침, 분실, 유학 대행, 운전면허 학원 등 등록한 법령 밖).
+OUTSIDE = re.compile(r"다쳤|다친|부상|상해|사고|분실|도난|현금영수증|세금|착오|잘못결제|전형료|유학원|어학연수|"
+                     r"운전(?:면허)?학원|사물함사용료지급")
+ISSUE_WEIGHT = 3
+
+
+def issue_ranking(question: str, hits: tuple[SourceHit, ...]) -> list[int]:
+    query = terms(question)
+    if OUTSIDE.search(query):
+        return []
+    place = {hit.source_id: i for i, hit in enumerate(hits)}
+    academy = any(hit.industry == "academy" for hit in hits)
+    for pattern, gym, other in ISSUES:
+        if re.search(pattern, query):
+            return [place[source_id] for source_id in (other if academy and other is not None else gym)
+                    if source_id in place]
+    return []
+
+
 def retrieve(question: str, version: str, *, expand: bool = True, industry: str = "gym",
              top: int = TOP) -> list[SourceHit]:
     """업종·판본으로 거른 뒤 BM25 순위와 낱말 순위를 결합해 상위 top 개를 돌려준다. 같은 입력이면 같은 순서다."""
     hits = corpus(version, industry)
-    order = fuse(_ranking(keyword_scores(question, hits, expand=expand)), _ranking(bm25_scores(question, hits)))
+    order = fuse(*[issue_ranking(question, hits)] * ISSUE_WEIGHT,
+                 _ranking(keyword_scores(question, hits, expand=expand)), _ranking(bm25_scores(question, hits)))
     return [hits[i] for i in order[:top]]
 
 
@@ -346,8 +392,9 @@ def related(question: str, version: str, *, industry: str = "gym") -> list[Sourc
     """모델 판정 없이 보여 줄 '관련 가능성이 있는 근거'. 낱말 목록에 걸리거나 BM25 점수가 최소치 이상인 후보만."""
     hits = corpus(version, industry)
     keywords, scores = keyword_scores(question, hits), bm25_scores(question, hits)
-    order = fuse(_ranking(keywords), _ranking(scores))
-    return [hits[i] for i in order if keywords[i] or scores[i] >= MIN_BM25][:SHOWN_WITHOUT_MODEL]
+    issues = issue_ranking(question, hits)
+    order = fuse(*[issues] * ISSUE_WEIGHT, _ranking(keywords), _ranking(scores))
+    return [hits[i] for i in order if i in issues or keywords[i] or scores[i] >= MIN_BM25][:SHOWN_WITHOUT_MODEL]
 
 
 def retrieve_sections(question: str, version: str, sections: tuple[str, ...] = (),
