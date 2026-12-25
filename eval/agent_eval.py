@@ -173,6 +173,23 @@ def checks(snapshot):
     r, cli = run(snapshot, consent=False, routing=plan("rules"), judge=pick("할부"))
     yield "동의가 없으면 모델 호출 0회", not cli.calls and r.model_calls == 0 and bool(r.answers)
 
+    out_of_scope = lambda _: {"decision": "out_of_scope", "tasks": []}   # noqa: E731
+    r, cli = run(snapshot, routing=out_of_scope, judge=pick("지급을 거절"))
+    yield "범위 밖 판정이어도 관련 근거가 있으면 확인", law(r) is not None and law(r).status == "answered"
+
+    r, cli = run(snapshot, question="근처에 주차장 있나요", routing=out_of_scope)
+    yield "근거가 없으면 1372 안내와 보류", r.action == "abstain" and "1372" in law(r).detail and not law(r).sources
+
+    r, cli = run(snapshot, question="근처에 주차장 있나요", consent=False)
+    yield "모델 없이도 근거 없는 질문은 보류", r.action == "abstain" and "1372" in law(r).detail and not cli.calls
+
+    r, cli = run(snapshot, question="분쟁조정 결과에 답을 안 하면 어떻게 되나요", consent=False)
+    yield "모델 없이 관련 근거 후보 표시", bool(law(r).sources) and law(r).status == "needs_confirmation"
+
+    r, cli = run(snapshot, question="얼마 받고, 안 주면 어디에 신고해요?", consent=False)
+    yield "두 가지 질문: 모델 없이 금액과 신고 근거", (f"{amount:,}원" in law(r).detail
+                                         and any("제55조" in h.section for h in law(r).sources))
+
     cli = FakeCli(judge=pick("지급을 거절"))
     agent = module.Supervisor(Settings(_env_file=None, cli_enabled=True), cli)
     r = agent.ask_law("학원을 시작 전에 취소하면 교습비를 다 돌려받나요?", industry="academy", model_consent=False)

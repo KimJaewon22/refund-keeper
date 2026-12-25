@@ -113,7 +113,7 @@ class Supervisor:
             graph.add_node(worker, self._delegate(worker), input_schema=DelegateState)
             graph.add_edge(worker, "review")
         graph.add_edge(START, "supervisor")
-        graph.add_conditional_edges("supervisor", self._dispatch, [*WORKERS, END])
+        graph.add_conditional_edges("supervisor", self._dispatch, [*WORKERS, "abstain", END])
         self._add_review_loop(graph)
         self.graph = graph.compile()
         # 학원 화면의 법령 질문: 담당 위임 없이 같은 확인 반복만 쓴다.
@@ -141,18 +141,28 @@ class Supervisor:
         if state.get("use_cli"):
             plan, trace = plan_question(state["budget"], question)
             if plan is not None:
-                return {"workers": [task.worker for task in plan.tasks],
-                        "tasks": {task.worker: task for task in plan.tasks},
+                workers = [task.worker for task in plan.tasks]
+                # 분류 모델이 범위 밖이라고 해도 등록 원문에 관련 후보가 있으면 근거를 확인한다.
+                if plan.decision == "out_of_scope" and self._has_candidates(state):
+                    workers = ["rules"]
+                return {"workers": workers, "tasks": {task.worker: task for task in plan.tasks},
                         "routing_decision": plan.decision, "routed_by_model": True, "model_trace": trace,
                         "steps": _model_steps(trace, started)}
-        return {"workers": candidates(question), "model_trace": trace,
+        workers = candidates(question) or (["rules"] if self._has_candidates(state) else [])
+        return {"workers": workers, "model_trace": trace,
                 "steps": [*_model_steps(trace, started), _step("질문 나누기", started=started, status="keyword")]}
 
     @staticmethod
+    def _has_candidates(state: SupervisorState) -> bool:
+        return bool(related(state["question"], state["version"], industry=state["industry"]))
+
+    @staticmethod
     def _dispatch(state: SupervisorState):
+        if not state["workers"]:   # 다시 물어야 하는 해석은 그대로 끝내고, 근거가 없는 질문은 보류한다
+            return END if state.get("routing_decision") == "clarify" else "abstain"
         return [Send(name, {"question": state["question"], "snapshot": state["snapshot"], "budget": state["budget"],
                             "use_cli": state.get("use_cli", False), "task": state.get("tasks", {}).get(name)})
-                for name in state["workers"]] or END
+                for name in state["workers"]]
 
     def _lookup(self, worker: Worker, state: DelegateState):
         """담당은 정해진 읽기 도구 하나만 부른다."""
@@ -282,8 +292,10 @@ class Supervisor:
                 raise ValueError("원문에 없는 내용")
             return text
 
+        # 설명이 검사에서 걸리면 버리고 원문만 보여 준다. 다른 제공자로 다시 부르지 않는다.
         plain, trace = model_task(state["budget"], "worker", "plain", rag.PLAIN,
-                                  {"sentences": [sentence for _, sentence in chosen]}, verify)
+                                  {"sentences": [sentence for _, sentence in chosen]}, verify,
+                                  routes=state["budget"].available("worker")[:1])
         answer = WorkerAnswer(worker="rules", status="answered", detail="\n".join(lines), sources=sources,
                               plain=plain or "", explanation_mode="subscription")
         steps = _model_steps(trace, started)
@@ -308,7 +320,7 @@ class Supervisor:
     def _abstain(self, state: SupervisorState) -> dict:
         answer = WorkerAnswer(worker="rules", status="needs_confirmation",
                               detail="\n".join([*self._amount_lines(state), rag.NOT_FOUND]))
-        return {"law": answer, "steps": [_step("보류", status="insufficient")]}
+        return {"law": answer, "next_action": "abstain", "steps": [_step("보류", status="insufficient")]}
 
     def _compose(self, state: SupervisorState) -> dict:
         """담당별 설명 구성. 근거 확인에 쓴 뒤 남은 호출 안에서만 모델을 부른다."""

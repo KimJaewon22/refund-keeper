@@ -34,7 +34,7 @@ def test_registry_does_not_invent_dates_or_hide_limits():
     assert "검토자 확인" in src.verification and "임의로 정하지 않는다" in src.verification
 
 
-def test_annex_is_not_used_by_search_or_calculation_yet():
-    """아직 이 별표로 계산하거나 검색 근거로 내보내지 않는다(헬스장 공식 규칙에 영향 없음)."""
+def test_annex_does_not_enter_gym_search_or_rules():
+    """학원 별표는 학원 검색에만 나온다. 헬스장 사건의 검색 근거와 공식 규칙에는 영향이 없다."""
     assert get_registry().latest("gym_annex3_2").version == "2024-08-27"
     assert not any(hit.rule_id == RULE_ID for hit in corpus("2024-08-27"))

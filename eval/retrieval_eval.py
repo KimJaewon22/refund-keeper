@@ -63,12 +63,25 @@ def load(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def check(path: Path) -> dict:
+    """질문과 순위를 보이지 않고, 형식과 조각에 연결되지 않는 정답 표시만 확인한다."""
+    cases = load(path)
+    unmatched = sorted({f"{g['rule_id']} :: {g['section_contains']}" for case in cases for g in case["gold"]
+                        if not any(matches(hit, [g]) for hit in r.corpus(version_for(case["industry"]), case["industry"]))})
+    return {"lines": len(cases), "answerable": sum(bool(c["gold"]) for c in cases),
+            "industries": sorted({c["industry"] for c in cases}), "unmatched_gold": unmatched}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", type=Path)
     parser.add_argument("--json", type=Path, help="질문별 결과까지 저장할 파일")
+    parser.add_argument("--check", action="store_true", help="질문과 순위 없이 형식만 확인")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    if args.check:
+        print(json.dumps(check(args.cases), ensure_ascii=False, indent=1))
+        return
     report = evaluate(load(args.cases))
     print("방식 | Hit@1 | Hit@3 | MRR | 근거 없는 질문 거절 | 근거 있는 질문을 거절")
     for method, m in report.items():
