@@ -36,6 +36,15 @@ let failures = 0;
 const check = (name, condition) => { if (!condition) { failures += 1; console.log(`FAIL ${name}`); } else console.log(`ok   ${name}`); };
 
 (async () => {
+  for (const industry of ['pilates', 'yoga', 'other_sports']) {
+    const env = makeEnv();
+    env.nodes['#fact-industry'].value = 'gym';
+    const done = env.api.industryConfirmed();
+    answer(env, 0, {candidates: [candidate('gym'), candidate(industry)], ambiguous: true});
+    check(industry + ' 혼합 문서 제출 차단', !(await done) && env.log.submits === 0 &&
+      env.nodes['#industry-guess-keep'].hidden && !env.nodes['#industry-guess'].hidden &&
+      env.nodes['#industry-guess-list'].children.length === 0 && env.api.getKey() === null);
+  }
   for (const [name, industry] of [['1 모르겠어요 → 학원 추천', 'academy'], ['2 모르겠어요 → 헬스장 추천', 'gym']]) {
     const env = makeEnv();
     const done = env.api.industryConfirmed();

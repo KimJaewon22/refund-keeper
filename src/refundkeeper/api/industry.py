@@ -2,6 +2,7 @@
 
 모델·외부 전송 없음. 업종을 확정하지 않는다(사용자가 고른 뒤에야 분석 경로가 정해진다). 사건을 만들거나 업로드를 가져가지도 않는다.
 """
+import hashlib
 import tempfile
 import time
 from pathlib import Path
@@ -42,7 +43,16 @@ def guess(body: GuessBody, request: Request) -> dict:
         raise HTTPException(error.status, str(error)) from error
     if sum(len(d.pages) for d in docs) > MAX_PAGES:
         raise HTTPException(409, "올린 쪽수가 많아 업종을 미리 추정하지 못했어요. 업종을 직접 골라 주세요.")
-    signature = f"{body.upload_id}:{sum(len(d.pages) for d in docs)}"
+    # 삭제 후 같은 문서 번호와 쪽수가 재사용될 수 있다.
+    try:
+        digest = hashlib.sha256()
+        for doc in docs:
+            digest.update(f"{doc.doc_id}:{doc.kind}:{len(doc.pages)}:".encode())
+            for page in doc.pages:
+                digest.update(hashlib.sha256(Path(page).read_bytes()).digest())
+    except OSError as error:
+        raise HTTPException(409, "증빙이 바뀌었어요. 다시 확인해 주세요.") from error
+    signature = f"{body.upload_id}:{digest.hexdigest()}"
     with _ocr_lock:
         now = time.time()
         for key in [k for k, (at, _) in _cache.items() if now - at > CACHE_SECONDS]:

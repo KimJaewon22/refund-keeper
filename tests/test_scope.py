@@ -27,3 +27,16 @@ def test_out_of_scope_evidence(cue):
     from refundkeeper.extract.industry_guess import outside_scope
     assert outside_scope([SimpleNamespace(doc_id="doc", page=1, text=cue)])
     assert not outside_scope([SimpleNamespace(doc_id="doc", page=1, text="헬스장 회원권")])
+
+
+def test_public_menu_and_direct_requests():
+    from fastapi.testclient import TestClient
+    with TestClient(app) as client:
+        page = client.get("/")
+        assert page.status_code == 200
+        assert 'value="gym"' in page.text and 'value="pt"' in page.text
+        for value in ["yoga", "pilates", "other_sports"]:
+            assert f'value="{value}"' not in page.text
+            assert client.post(f"/demo/cases/{value}").status_code == 422
+        assert 'id="other-panel"' not in page.text
+        assert client.post("/api/other-sports/worksheet", json={}).status_code in (404, 405)

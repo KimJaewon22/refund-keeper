@@ -81,3 +81,20 @@ def test_repeated_guess_reuses_cached_ocr(client, monkeypatch):
     assert len(calls) == 1   # OCR 은 한 번만, 선택 업종이 달라도 캐시한 마스킹 텍스트로 다시 판단한다
     assert client.post("/api/industry/guess", json={"upload_id": upload_id, "selected_industry": "gym"}).json()["conflict"]
     assert len(calls) == 1
+
+
+def test_replacing_same_length_document_discards_old_guess(client):
+    upload_id = upload(client)
+    endpoint = "/api/industry/guess"
+    payload = {"upload_id": upload_id}
+    first = client.post(endpoint, json=payload).json()
+    assert first["candidates"][0]["industry"] == "academy"
+    doc_id = first["candidates"][0]["matched"][0]["doc_id"]
+    assert client.delete(f"/demo/uploads/{upload_id}/documents/{doc_id}").json()["deleted"]
+    client.ocr.mode = "none"
+    buffer = BytesIO()
+    Image.new("RGB", (900, 700), "gray").save(buffer, "PNG")
+    new = client.post(f"/demo/uploads/{upload_id}/pages?kind=contract", content=buffer.getvalue(),
+                      headers={"Content-Type": "application/octet-stream"})
+    assert new.status_code == 200
+    assert client.post(endpoint, json=payload).json()["candidates"] == []
