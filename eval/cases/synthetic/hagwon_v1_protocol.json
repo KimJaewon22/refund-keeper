@@ -1,0 +1,37 @@
+{
+  "created_on": "2026-12-18",
+  "cases": 27,
+  "initial_runs": 1,
+  "model": "claude-opus-5-5",
+  "levels": {
+    "clean": 9,
+    "mild": 9,
+    "moderate": 9
+  },
+  "categories": {
+    "start_before": 2,
+    "lt_third": 3,
+    "third_to_half": 3,
+    "after_half": 2,
+    "band_edge": 2,
+    "provider_unable": 3,
+    "isolation": 1,
+    "elapsed_basis": 2,
+    "out_study_room": 1,
+    "out_over_month": 1,
+    "out_remote": 1,
+    "out_private_tutor": 1,
+    "law_uncertain": 1,
+    "resume": 3,
+    "industry_mismatch": 1
+  },
+  "expected_calls": 30,
+  "max_calls": 33,
+  "execution_requires_user_approval": true,
+  "scoring": "docs/hagwon-eval-protocol.md. 정답 금액은 [별표 4] 코드 표 기준(법률 전문가 검토 아님). 범위별 집계, 전체 정확도 수치 없음, v7과 합산 금지.",
+  "sha256": {
+    "hagwon_v1_specs.json": "6c5be0aa8cfa5e69dbf49e88fe1e37e5fa2bbd9af6c0c06e9b8b65989bc1f39c",
+    "hagwon_v1_key.json": "b0757e3e1516ed544c7169d6eda1a719095d374c20baa0fbcf2053100da18903",
+    "hagwon_v1_plans.json": "2616d8207b5b67df28af625236581ef675928b46f65738c6197a4a895086c225"
+  }
+}

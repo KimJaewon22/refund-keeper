@@ -1,0 +1,3625 @@
+[
+  {
+    "set": "A01",
+    "case_id": "A01",
+    "docs": [
+      {
+        "doc_id": "hv1-A01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 A · 시연용 수강생 A",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-03",
+            "교습 종료일 : 2026-01-30",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 A · 시연용 수강생 A",
+            "결제일 : 2026-01-01",
+            "실결제액 : 214,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 A · 시연용 수강생 A",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 A · 시연용 수강생 A",
+            "출석 횟수 : 0회",
+            "출석 교습시간 합계 : 0시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A01-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 A · 시연용 수강생 A",
+            "환불 요청 일시 : 2025-12-31 13:25",
+            "교습 시작 전 수강 포기"
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-A01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-A01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-A01-enrollment",
+        "page": 1,
+        "value": "2026-01-03",
+        "quote": "2026-01-03"
+      },
+      "course_end": {
+        "doc_id": "hv1-A01-enrollment",
+        "page": 1,
+        "value": "2026-01-30",
+        "quote": "2026-01-30"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-A01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-A01-receipt",
+        "page": 1,
+        "value": "214,000원",
+        "quote": "214,000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-A01-attendance",
+        "page": 1,
+        "value": "0시간",
+        "quote": "0시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-A01-notice",
+        "page": 1,
+        "value": "2025-12-31 13:25",
+        "quote": "2025-12-31 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "A02",
+    "case_id": "A02",
+    "docs": [
+      {
+        "doc_id": "hv1-A02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 B · 시연용 수강생 B",
+            "시설 구분  교습소",
+            "교습 방식  대면 교습",
+            "교습 시작일  2026년 4월 8일",
+            "교습 종료일  2026년 5월 5일",
+            "총 교습시간  16시간",
+            "주 2회, 회당 2시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 B · 시연용 수강생 B",
+            "결제일  2026년 4월 6일",
+            "실결제액  176000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 B · 시연용 수강생 B",
+            "수업 요일  주 2회",
+            "수업 시간  회당 2시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 B · 시연용 수강생 B",
+            "출석 횟수  0회",
+            "출석 교습시간 합계  0시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-A02-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 B · 시연용 수강생 B",
+            "수강 포기 신청 시각  2026년 4월 5일 13:25",
+            "교습 시작 전 수강 포기"
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-A02-enrollment",
+        "page": 1,
+        "value": "교습소",
+        "quote": "교습소"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-A02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-A02-enrollment",
+        "page": 1,
+        "value": "2026년 4월 8일",
+        "quote": "2026년 4월 8일"
+      },
+      "course_end": {
+        "doc_id": "hv1-A02-enrollment",
+        "page": 1,
+        "value": "2026년 5월 5일",
+        "quote": "2026년 5월 5일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-A02-enrollment",
+        "page": 1,
+        "value": "16시간",
+        "quote": "16시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-A02-receipt",
+        "page": 1,
+        "value": "176000원",
+        "quote": "176000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-A02-attendance",
+        "page": 1,
+        "value": "0시간",
+        "quote": "0시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-A02-notice",
+        "page": 1,
+        "value": "2026년 4월 5일 13:25",
+        "quote": "2026년 4월 5일 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "B01",
+    "case_id": "B01",
+    "docs": [
+      {
+        "doc_id": "hv1-B01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 C · 시연용 수강생 C",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026.07.13",
+            "교습 종료일 : 2026.08.09",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15,000 원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 228,000 원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 C · 시연용 수강생 C",
+            "결제일 : 2026.07.11",
+            "실결제액 : 238,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 C · 시연용 수강생 C",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 C · 시연용 수강생 C",
+            "출석 횟수 : 3회",
+            "출석 교습시간 합계 : 4.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B01-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 C · 시연용 수강생 C",
+            "해지 요청 일시 : 2026.07.20 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-B01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-B01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-B01-enrollment",
+        "page": 1,
+        "value": "2026.07.13",
+        "quote": "2026.07.13"
+      },
+      "course_end": {
+        "doc_id": "hv1-B01-enrollment",
+        "page": 1,
+        "value": "2026.08.09",
+        "quote": "2026.08.09"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-B01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-B01-receipt",
+        "page": 1,
+        "value": "238,000 원",
+        "quote": "238,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-B01-attendance",
+        "page": 1,
+        "value": "4.5시간",
+        "quote": "4.5시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-B01-notice",
+        "page": 1,
+        "value": "2026.07.20 13:25",
+        "quote": "2026.07.20 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "B02",
+    "case_id": "B02",
+    "docs": [
+      {
+        "doc_id": "hv1-B02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 D · 시연용 수강생 D",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-18",
+            "교습 종료일 : 2026-02-14",
+            "총 교습시간 : 20시간",
+            "주 5회, 회당 1시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 D · 시연용 수강생 D",
+            "결제일 : 2026-01-16",
+            "실결제액 : 372,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 D · 시연용 수강생 D",
+            "수업 요일 : 주 5회",
+            "수업 시간 : 회당 1시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 D · 시연용 수강생 D",
+            "출석 횟수 : 6회",
+            "출석 교습시간 합계 : 6시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B02-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 D · 시연용 수강생 D",
+            "환불 요청 일시 : 2026-01-26 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-B02-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-B02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-B02-enrollment",
+        "page": 1,
+        "value": "2026-01-18",
+        "quote": "2026-01-18"
+      },
+      "course_end": {
+        "doc_id": "hv1-B02-enrollment",
+        "page": 1,
+        "value": "2026-02-14",
+        "quote": "2026-02-14"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-B02-enrollment",
+        "page": 1,
+        "value": "20시간",
+        "quote": "20시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-B02-receipt",
+        "page": 1,
+        "value": "372,000원",
+        "quote": "372,000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-B02-attendance",
+        "page": 1,
+        "value": "6시간",
+        "quote": "6시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-B02-notice",
+        "page": 1,
+        "value": "2026-01-26 13:25",
+        "quote": "2026-01-26 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "B03",
+    "case_id": "B03",
+    "docs": [
+      {
+        "doc_id": "hv1-B03-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 E · 시연용 수강생 E",
+            "시설 구분 / 학원",
+            "교습 방식 / 대면 교습",
+            "교습 시작일 / 2026.04.03",
+            "교습 종료일 / 2026.04.30",
+            "총 교습시간 / 32시간",
+            "주 4회, 회당 2시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B03-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 학원 E · 시연용 수강생 E",
+            "결제일 / 2026.04.01",
+            "실결제액 / 288,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B03-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 E · 시연용 수강생 E",
+            "수업 요일 / 주 4회",
+            "수업 시간 / 회당 2시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B03-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 E · 시연용 수강생 E",
+            "출석 횟수 / 5회",
+            "출석 교습시간 합계 / 10시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-B03-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 E · 시연용 수강생 E",
+            "수강 포기 신청 시각 / 2026.04.11 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-B03-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-B03-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-B03-enrollment",
+        "page": 1,
+        "value": "2026.04.03",
+        "quote": "2026.04.03"
+      },
+      "course_end": {
+        "doc_id": "hv1-B03-enrollment",
+        "page": 1,
+        "value": "2026.04.30",
+        "quote": "2026.04.30"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-B03-enrollment",
+        "page": 1,
+        "value": "32시간",
+        "quote": "32시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-B03-receipt",
+        "page": 1,
+        "value": "288,000 원",
+        "quote": "288,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-B03-attendance",
+        "page": 1,
+        "value": "10시간",
+        "quote": "10시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-B03-notice",
+        "page": 1,
+        "value": "2026.04.11 13:25",
+        "quote": "2026.04.11 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "C01",
+    "case_id": "C01",
+    "docs": [
+      {
+        "doc_id": "hv1-C01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 F · 시연용 수강생 F",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026년 7월 8일",
+            "교습 종료일 : 2026년 8월 4일",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15000원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 254000원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 F · 시연용 수강생 F",
+            "결제일 : 2026년 7월 6일",
+            "실결제액 : 264000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 F · 시연용 수강생 F",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 F · 시연용 수강생 F",
+            "출석 횟수 : 5회",
+            "출석 교습시간 합계 : 7.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C01-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 F · 시연용 수강생 F",
+            "해지 요청 일시 : 2026년 7월 19일 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-C01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-C01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-C01-enrollment",
+        "page": 1,
+        "value": "2026년 7월 8일",
+        "quote": "2026년 7월 8일"
+      },
+      "course_end": {
+        "doc_id": "hv1-C01-enrollment",
+        "page": 1,
+        "value": "2026년 8월 4일",
+        "quote": "2026년 8월 4일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-C01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-C01-receipt",
+        "page": 1,
+        "value": "264000원",
+        "quote": "264000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-C01-attendance",
+        "page": 1,
+        "value": "7.5시간",
+        "quote": "7.5시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-C01-notice",
+        "page": 1,
+        "value": "2026년 7월 19일 13:25",
+        "quote": "2026년 7월 19일 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "C02",
+    "case_id": "C02",
+    "docs": [
+      {
+        "doc_id": "hv1-C02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 G · 시연용 수강생 G",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-13",
+            "교습 종료일 : 2026-02-09",
+            "총 교습시간 : 24시간",
+            "주 4회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 G · 시연용 수강생 G",
+            "결제일 : 2026-01-11",
+            "실결제액 : 304,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 G · 시연용 수강생 G",
+            "수업 요일 : 주 4회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 G · 시연용 수강생 G",
+            "출석 횟수 : 7회",
+            "출석 교습시간 합계 : 10.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C02-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 G · 시연용 수강생 G",
+            "환불 요청 일시 : 2026-01-25 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-C02-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-C02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-C02-enrollment",
+        "page": 1,
+        "value": "2026-01-13",
+        "quote": "2026-01-13"
+      },
+      "course_end": {
+        "doc_id": "hv1-C02-enrollment",
+        "page": 1,
+        "value": "2026-02-09",
+        "quote": "2026-02-09"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-C02-enrollment",
+        "page": 1,
+        "value": "24시간",
+        "quote": "24시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-C02-receipt",
+        "page": 1,
+        "value": "304,000원",
+        "quote": "304,000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-C02-attendance",
+        "page": 1,
+        "value": "10.5시간",
+        "quote": "10.5시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-C02-notice",
+        "page": 1,
+        "value": "2026-01-25 13:25",
+        "quote": "2026-01-25 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "C03",
+    "case_id": "C03",
+    "docs": [
+      {
+        "doc_id": "hv1-C03-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 H · 시연용 수강생 H",
+            "시설 구분  교습소",
+            "교습 방식  대면 교습",
+            "교습 시작일  2026년 4월 18일",
+            "교습 종료일  2026년 5월 15일",
+            "총 교습시간  40시간",
+            "주 5회, 회당 2시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C03-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 H · 시연용 수강생 H",
+            "결제일  2026년 4월 16일",
+            "실결제액  348000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C03-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 H · 시연용 수강생 H",
+            "수업 요일  주 5회",
+            "수업 시간  회당 2시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C03-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 H · 시연용 수강생 H",
+            "출석 횟수  9회",
+            "출석 교습시간 합계  18시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-C03-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 H · 시연용 수강생 H",
+            "수강 포기 신청 시각  2026년 4월 30일 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-C03-enrollment",
+        "page": 1,
+        "value": "교습소",
+        "quote": "교습소"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-C03-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-C03-enrollment",
+        "page": 1,
+        "value": "2026년 4월 18일",
+        "quote": "2026년 4월 18일"
+      },
+      "course_end": {
+        "doc_id": "hv1-C03-enrollment",
+        "page": 1,
+        "value": "2026년 5월 15일",
+        "quote": "2026년 5월 15일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-C03-enrollment",
+        "page": 1,
+        "value": "40시간",
+        "quote": "40시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-C03-receipt",
+        "page": 1,
+        "value": "348000원",
+        "quote": "348000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-C03-attendance",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-C03-notice",
+        "page": 1,
+        "value": "2026년 4월 30일 13:25",
+        "quote": "2026년 4월 30일 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "D01",
+    "case_id": "D01",
+    "docs": [
+      {
+        "doc_id": "hv1-D01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 I · 시연용 수강생 I",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026.07.03",
+            "교습 종료일 : 2026.07.30",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15,000 원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 216,000 원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 I · 시연용 수강생 I",
+            "결제일 : 2026.07.01",
+            "실결제액 : 226,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 I · 시연용 수강생 I",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 I · 시연용 수강생 I",
+            "출석 횟수 : 7회",
+            "출석 교습시간 합계 : 10.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D01-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 I · 시연용 수강생 I",
+            "해지 요청 일시 : 2026.07.19 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-D01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-D01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-D01-enrollment",
+        "page": 1,
+        "value": "2026.07.03",
+        "quote": "2026.07.03"
+      },
+      "course_end": {
+        "doc_id": "hv1-D01-enrollment",
+        "page": 1,
+        "value": "2026.07.30",
+        "quote": "2026.07.30"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-D01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-D01-receipt",
+        "page": 1,
+        "value": "226,000 원",
+        "quote": "226,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-D01-attendance",
+        "page": 1,
+        "value": "10.5시간",
+        "quote": "10.5시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-D01-notice",
+        "page": 1,
+        "value": "2026.07.19 13:25",
+        "quote": "2026.07.19 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "D02",
+    "case_id": "D02",
+    "docs": [
+      {
+        "doc_id": "hv1-D02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 J · 시연용 수강생 J",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-08",
+            "교습 종료일 : 2026-02-04",
+            "총 교습시간 : 32시간",
+            "주 4회, 회당 2시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 J · 시연용 수강생 J",
+            "결제일 : 2026-01-06",
+            "실결제액 : 258,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 J · 시연용 수강생 J",
+            "수업 요일 : 주 4회",
+            "수업 시간 : 회당 2시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 J · 시연용 수강생 J",
+            "출석 횟수 : 10회",
+            "출석 교습시간 합계 : 20시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-D02-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 J · 시연용 수강생 J",
+            "환불 요청 일시 : 2026-01-25 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-D02-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-D02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-D02-enrollment",
+        "page": 1,
+        "value": "2026-01-08",
+        "quote": "2026-01-08"
+      },
+      "course_end": {
+        "doc_id": "hv1-D02-enrollment",
+        "page": 1,
+        "value": "2026-02-04",
+        "quote": "2026-02-04"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-D02-enrollment",
+        "page": 1,
+        "value": "32시간",
+        "quote": "32시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-D02-receipt",
+        "page": 1,
+        "value": "258,000원",
+        "quote": "258,000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-D02-attendance",
+        "page": 1,
+        "value": "20시간",
+        "quote": "20시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-D02-notice",
+        "page": 1,
+        "value": "2026-01-25 13:25",
+        "quote": "2026-01-25 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "E01",
+    "case_id": "E01",
+    "docs": [
+      {
+        "doc_id": "hv1-E01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 K · 시연용 수강생 K",
+            "시설 구분",
+            "학원",
+            "교습 방식",
+            "대면 교습",
+            "교습 시작일",
+            "2026.04.13",
+            "교습 종료일",
+            "2026.05.10",
+            "총 교습시간",
+            "18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 학원 K · 시연용 수강생 K",
+            "결제일",
+            "2026.04.11",
+            "실결제액",
+            "252,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 K · 시연용 수강생 K",
+            "수업 요일",
+            "주 3회",
+            "수업 시간",
+            "회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 K · 시연용 수강생 K",
+            "출석 횟수",
+            "4회",
+            "출석 교습시간 합계",
+            "6시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E01-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 K · 시연용 수강생 K",
+            "수강 포기 신청 시각",
+            "2026.04.22 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-E01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-E01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-E01-enrollment",
+        "page": 1,
+        "value": "2026.04.13",
+        "quote": "2026.04.13"
+      },
+      "course_end": {
+        "doc_id": "hv1-E01-enrollment",
+        "page": 1,
+        "value": "2026.05.10",
+        "quote": "2026.05.10"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-E01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-E01-receipt",
+        "page": 1,
+        "value": "252,000 원",
+        "quote": "252,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-E01-attendance",
+        "page": 1,
+        "value": "6시간",
+        "quote": "6시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-E01-notice",
+        "page": 1,
+        "value": "2026.04.22 13:25",
+        "quote": "2026.04.22 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "E02",
+    "case_id": "E02",
+    "docs": [
+      {
+        "doc_id": "hv1-E02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 L · 시연용 수강생 L",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026년 7월 18일",
+            "교습 종료일 : 2026년 8월 14일",
+            "총 교습시간 : 16시간",
+            "주 2회, 회당 2시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15000원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 186000원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 L · 시연용 수강생 L",
+            "결제일 : 2026년 7월 16일",
+            "실결제액 : 196000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 L · 시연용 수강생 L",
+            "수업 요일 : 주 2회",
+            "수업 시간 : 회당 2시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 L · 시연용 수강생 L",
+            "출석 횟수 : 4회",
+            "출석 교습시간 합계 : 8시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-E02-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 L · 시연용 수강생 L",
+            "해지 요청 일시 : 2026년 8월 1일 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-E02-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-E02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-E02-enrollment",
+        "page": 1,
+        "value": "2026년 7월 18일",
+        "quote": "2026년 7월 18일"
+      },
+      "course_end": {
+        "doc_id": "hv1-E02-enrollment",
+        "page": 1,
+        "value": "2026년 8월 14일",
+        "quote": "2026년 8월 14일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-E02-enrollment",
+        "page": 1,
+        "value": "16시간",
+        "quote": "16시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-E02-receipt",
+        "page": 1,
+        "value": "196000원",
+        "quote": "196000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-E02-attendance",
+        "page": 1,
+        "value": "8시간",
+        "quote": "8시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-E02-notice",
+        "page": 1,
+        "value": "2026년 8월 1일 13:25",
+        "quote": "2026년 8월 1일 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "F01",
+    "case_id": "F01",
+    "docs": [
+      {
+        "doc_id": "hv1-F01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 M · 시연용 수강생 M",
+            "시설 구분 : 교습소",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-03",
+            "교습 종료일 : 2026-02-01",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 M · 시연용 수강생 M",
+            "결제일 : 2026-01-01",
+            "실결제액 : 234,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 M · 시연용 수강생 M",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 M · 시연용 수강생 M",
+            "출석 횟수 : 0회",
+            "출석 교습시간 합계 : 0시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F01-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 M · 시연용 수강생 M",
+            "환불 요청 일시 : 2026-01-17 13:25",
+            "시설 사정에 따른 환불을 요청합니다."
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F01-business_reply",
+        "kind": "other",
+        "pages": [
+          [
+            "사업자 답변",
+            "공모전 평가용 가상 문서",
+            "가상 교습소 M · 시연용 수강생 M",
+            "교습 불가 시작일 : 2026-01-15",
+            "사유 : 교습소 폐지 신고로 교습을 제공할 수 없게 됨"
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-F01-enrollment",
+        "page": 1,
+        "value": "교습소",
+        "quote": "교습소"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-F01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-F01-enrollment",
+        "page": 1,
+        "value": "2026-01-03",
+        "quote": "2026-01-03"
+      },
+      "course_end": {
+        "doc_id": "hv1-F01-enrollment",
+        "page": 1,
+        "value": "2026-02-01",
+        "quote": "2026-02-01"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-F01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-F01-receipt",
+        "page": 1,
+        "value": "234,000원",
+        "quote": "234,000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-F01-attendance",
+        "page": 1,
+        "value": "0시간",
+        "quote": "0시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-F01-notice",
+        "page": 1,
+        "value": "2026-01-17 13:25",
+        "quote": "2026-01-17 13:25"
+      },
+      "unable_from": {
+        "doc_id": "hv1-F01-business_reply",
+        "page": 1,
+        "value": "2026-01-15",
+        "quote": "2026-01-15"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "F02",
+    "case_id": "F02",
+    "docs": [
+      {
+        "doc_id": "hv1-F02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 N · 시연용 수강생 N",
+            "시설 구분  학원",
+            "교습 방식  대면 교습",
+            "교습 시작일  2026년 4월 8일",
+            "교습 종료일  2026년 5월 5일",
+            "총 교습시간  18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 학원 N · 시연용 수강생 N",
+            "결제일  2026년 4월 6일",
+            "실결제액  189000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 N · 시연용 수강생 N",
+            "수업 요일  주 3회",
+            "수업 시간  회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 N · 시연용 수강생 N",
+            "출석 횟수  0회",
+            "출석 교습시간 합계  0시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F02-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 N · 시연용 수강생 N",
+            "수강 포기 신청 시각  2026년 4월 19일 13:25",
+            "시설 사정에 따른 환불을 요청합니다."
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F02-business_reply",
+        "kind": "other",
+        "pages": [
+          [
+            "사업자 답변",
+            "공모전 평가용 가상 문서",
+            "가상 학원 N · 시연용 수강생 N",
+            "교습 불가 시작일  2026년 4월 17일",
+            "사유  교습정지 처분으로 교습을 제공할 수 없게 됨"
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-F02-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-F02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-F02-enrollment",
+        "page": 1,
+        "value": "2026년 4월 8일",
+        "quote": "2026년 4월 8일"
+      },
+      "course_end": {
+        "doc_id": "hv1-F02-enrollment",
+        "page": 1,
+        "value": "2026년 5월 5일",
+        "quote": "2026년 5월 5일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-F02-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-F02-receipt",
+        "page": 1,
+        "value": "189000원",
+        "quote": "189000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-F02-attendance",
+        "page": 1,
+        "value": "0시간",
+        "quote": "0시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-F02-notice",
+        "page": 1,
+        "value": "2026년 4월 19일 13:25",
+        "quote": "2026년 4월 19일 13:25"
+      },
+      "unable_from": {
+        "doc_id": "hv1-F02-business_reply",
+        "page": 1,
+        "value": "2026년 4월 17일",
+        "quote": "2026년 4월 17일"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "F03",
+    "case_id": "F03",
+    "docs": [
+      {
+        "doc_id": "hv1-F03-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 O · 시연용 수강생 O",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026.07.13",
+            "교습 종료일 : 2026.09.10",
+            "총 교습시간 : 36시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15,000 원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 462,000 원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F03-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 O · 시연용 수강생 O",
+            "결제일 : 2026.07.11",
+            "실결제액 : 472,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F03-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 O · 시연용 수강생 O",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F03-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 O · 시연용 수강생 O",
+            "출석 횟수 : 0회",
+            "출석 교습시간 합계 : 0시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F03-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 O · 시연용 수강생 O",
+            "해지 요청 일시 : 2026.08.09 13:25",
+            "시설 사정에 따른 환불을 요청합니다."
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-F03-business_reply",
+        "kind": "other",
+        "pages": [
+          [
+            "사업자 답변",
+            "공모전 평가용 가상 문서",
+            "가상 학원 O · 시연용 수강생 O",
+            "교습 불가 시작일 : 2026.08.07",
+            "사유 : 교습정지 처분으로 교습을 제공할 수 없게 됨"
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-F03-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-F03-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-F03-enrollment",
+        "page": 1,
+        "value": "2026.07.13",
+        "quote": "2026.07.13"
+      },
+      "course_end": {
+        "doc_id": "hv1-F03-enrollment",
+        "page": 1,
+        "value": "2026.09.10",
+        "quote": "2026.09.10"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-F03-enrollment",
+        "page": 1,
+        "value": "36시간",
+        "quote": "36시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-F03-receipt",
+        "page": 1,
+        "value": "472,000 원",
+        "quote": "472,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-F03-attendance",
+        "page": 1,
+        "value": "0시간",
+        "quote": "0시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-F03-notice",
+        "page": 1,
+        "value": "2026.08.09 13:25",
+        "quote": "2026.08.09 13:25"
+      },
+      "unable_from": {
+        "doc_id": "hv1-F03-business_reply",
+        "page": 1,
+        "value": "2026.08.07",
+        "quote": "2026.08.07"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "I01",
+    "case_id": "I01",
+    "docs": [
+      {
+        "doc_id": "hv1-I01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 P · 시연용 수강생 P",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-18",
+            "교습 종료일 : 2026-02-14",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-I01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 P · 시연용 수강생 P",
+            "결제일 : 2026-01-16",
+            "실결제액 : 198,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-I01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 P · 시연용 수강생 P",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-I01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 P · 시연용 수강생 P",
+            "출석 횟수 : 0회",
+            "출석 교습시간 합계 : 0시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-I01-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 P · 시연용 수강생 P",
+            "환불 요청 일시 : 2026-01-30 13:25",
+            "시설 사정에 따른 환불을 요청합니다."
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-I01-business_reply",
+        "kind": "other",
+        "pages": [
+          [
+            "사업자 답변",
+            "공모전 평가용 가상 문서",
+            "가상 학원 P · 시연용 수강생 P",
+            "교습 불가 시작일 : 2026-01-28",
+            "사유 : 학습자 격리 조치로 교습이 중단됨"
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-I01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-I01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-I01-enrollment",
+        "page": 1,
+        "value": "2026-01-18",
+        "quote": "2026-01-18"
+      },
+      "course_end": {
+        "doc_id": "hv1-I01-enrollment",
+        "page": 1,
+        "value": "2026-02-14",
+        "quote": "2026-02-14"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-I01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-I01-receipt",
+        "page": 1,
+        "value": "198,000원",
+        "quote": "198,000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-I01-attendance",
+        "page": 1,
+        "value": "0시간",
+        "quote": "0시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-I01-notice",
+        "page": 1,
+        "value": "2026-01-30 13:25",
+        "quote": "2026-01-30 13:25"
+      },
+      "unable_from": {
+        "doc_id": "hv1-I01-business_reply",
+        "page": 1,
+        "value": "2026-01-28",
+        "quote": "2026-01-28"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "G01",
+    "case_id": "G01",
+    "docs": [
+      {
+        "doc_id": "hv1-G01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Q · 시연용 수강생 Q",
+            "시설 구분 / 학원",
+            "교습 방식 / 대면 교습",
+            "교습 시작일 / 2026.04.03",
+            "교습 종료일 / 2026.04.30",
+            "총 교습시간 / 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Q · 시연용 수강생 Q",
+            "결제일 / 2026.04.01",
+            "실결제액 / 276,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Q · 시연용 수강생 Q",
+            "수업 요일 / 주 3회",
+            "수업 시간 / 회당 1.5시간",
+            "1회차 수업일 / 2026.04.03",
+            "2회차 수업일 / 2026.04.05",
+            "3회차 수업일 / 2026.04.07",
+            "4회차 수업일 / 2026.04.10",
+            "5회차 수업일 / 2026.04.12",
+            "6회차 수업일 / 2026.04.14",
+            "7회차 수업일 / 2026.04.17",
+            "8회차 수업일 / 2026.04.19",
+            "9회차 수업일 / 2026.04.21",
+            "10회차 수업일 / 2026.04.24",
+            "11회차 수업일 / 2026.04.26",
+            "12회차 수업일 / 2026.04.28",
+            "요청일 기준 경과 회차 / 5회차까지 경과"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Q · 시연용 수강생 Q",
+            "출석 횟수 / 3회",
+            "출석 교습시간 합계 / 4.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G01-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Q · 시연용 수강생 Q",
+            "수강 포기 신청 시각 / 2026.04.14 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-G01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-G01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-G01-enrollment",
+        "page": 1,
+        "value": "2026.04.03",
+        "quote": "2026.04.03"
+      },
+      "course_end": {
+        "doc_id": "hv1-G01-enrollment",
+        "page": 1,
+        "value": "2026.04.30",
+        "quote": "2026.04.30"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-G01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-G01-receipt",
+        "page": 1,
+        "value": "276,000 원",
+        "quote": "276,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-G01-attendance",
+        "page": 1,
+        "value": "4.5시간",
+        "quote": "4.5시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-G01-notice",
+        "page": 1,
+        "value": "2026.04.14 13:25",
+        "quote": "2026.04.14 13:25"
+      }
+    },
+    "extra_items": [
+      {
+        "field": "elapsed_lesson_hours",
+        "doc_id": "hv1-G01-timetable",
+        "page": 1,
+        "value": "7.5시간",
+        "quote": "5회차까지 경과"
+      }
+    ],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "G02",
+    "case_id": "G02",
+    "docs": [
+      {
+        "doc_id": "hv1-G02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 R · 시연용 수강생 R",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026년 7월 8일",
+            "교습 종료일 : 2026년 8월 4일",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15000원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 218000원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 R · 시연용 수강생 R",
+            "결제일 : 2026년 7월 6일",
+            "실결제액 : 228000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 R · 시연용 수강생 R",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간",
+            "1회차 수업일 : 2026년 7월 8일",
+            "2회차 수업일 : 2026년 7월 10일",
+            "3회차 수업일 : 2026년 7월 12일",
+            "4회차 수업일 : 2026년 7월 15일",
+            "5회차 수업일 : 2026년 7월 17일",
+            "6회차 수업일 : 2026년 7월 19일",
+            "7회차 수업일 : 2026년 7월 22일",
+            "8회차 수업일 : 2026년 7월 24일",
+            "9회차 수업일 : 2026년 7월 26일",
+            "10회차 수업일 : 2026년 7월 29일",
+            "11회차 수업일 : 2026년 7월 31일",
+            "12회차 수업일 : 2026년 8월 2일",
+            "요청일 기준 경과 회차 : 3회차까지 경과"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 R · 시연용 수강생 R",
+            "출석 횟수 : 2회",
+            "출석 교습시간 합계 : 3시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-G02-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 R · 시연용 수강생 R",
+            "해지 요청 일시 : 2026년 7월 15일 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-G02-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-G02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-G02-enrollment",
+        "page": 1,
+        "value": "2026년 7월 8일",
+        "quote": "2026년 7월 8일"
+      },
+      "course_end": {
+        "doc_id": "hv1-G02-enrollment",
+        "page": 1,
+        "value": "2026년 8월 4일",
+        "quote": "2026년 8월 4일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-G02-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-G02-receipt",
+        "page": 1,
+        "value": "228000원",
+        "quote": "228000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-G02-attendance",
+        "page": 1,
+        "value": "3시간",
+        "quote": "3시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-G02-notice",
+        "page": 1,
+        "value": "2026년 7월 15일 13:25",
+        "quote": "2026년 7월 15일 13:25"
+      }
+    },
+    "extra_items": [
+      {
+        "field": "elapsed_lesson_hours",
+        "doc_id": "hv1-G02-timetable",
+        "page": 1,
+        "value": "4.5시간",
+        "quote": "3회차까지 경과"
+      }
+    ],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "H01",
+    "case_id": "H01",
+    "docs": [
+      {
+        "doc_id": "hv1-H01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "독서실 이용 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 독서실 S · 시연용 수강생 S",
+            "이용 시작일 : 2026-01-13",
+            "이용 종료일 : 2026-02-09",
+            "시설 구분 : 독서실",
+            "이용 안전 수칙을 준수한다.",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-H01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 독서실 S · 시연용 수강생 S",
+            "결제일 : 2026-01-11",
+            "실결제액 : 143,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-H01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "이용 기록",
+            "공모전 평가용 가상 문서",
+            "가상 독서실 S · 시연용 수강생 S",
+            "이용 일수 : 9일"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-H01-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 독서실 S · 시연용 수강생 S",
+            "환불 요청 일시 : 2026-01-13 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "course_start": {
+        "doc_id": "hv1-H01-enrollment",
+        "page": 1,
+        "value": "2026-01-13",
+        "quote": "2026-01-13"
+      },
+      "course_end": {
+        "doc_id": "hv1-H01-enrollment",
+        "page": 1,
+        "value": "2026-02-09",
+        "quote": "2026-02-09"
+      },
+      "provider_type": {
+        "doc_id": "hv1-H01-enrollment",
+        "page": 1,
+        "value": "독서실",
+        "quote": "독서실"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-H01-receipt",
+        "page": 1,
+        "value": "143,000원",
+        "quote": "143,000원"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-H01-notice",
+        "page": 1,
+        "value": "2026-01-13 13:25",
+        "quote": "2026-01-13 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "J01",
+    "case_id": "J01",
+    "docs": [
+      {
+        "doc_id": "hv1-J01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 T · 시연용 수강생 T",
+            "시설 구분  학원",
+            "교습 방식  대면 교습",
+            "교습 시작일  2026년 4월 18일",
+            "교습 종료일  2026년 7월 16일",
+            "총 교습시간  54시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-J01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 학원 T · 시연용 수강생 T",
+            "결제일  2026년 4월 16일",
+            "실결제액  561000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-J01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 T · 시연용 수강생 T",
+            "수업 요일  주 3회",
+            "수업 시간  회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-J01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 T · 시연용 수강생 T",
+            "출석 횟수  8회",
+            "출석 교습시간 합계  12시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-J01-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 T · 시연용 수강생 T",
+            "수강 포기 신청 시각  2026년 5월 6일 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-J01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-J01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-J01-enrollment",
+        "page": 1,
+        "value": "2026년 4월 18일",
+        "quote": "2026년 4월 18일"
+      },
+      "course_end": {
+        "doc_id": "hv1-J01-enrollment",
+        "page": 1,
+        "value": "2026년 7월 16일",
+        "quote": "2026년 7월 16일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-J01-enrollment",
+        "page": 1,
+        "value": "54시간",
+        "quote": "54시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-J01-receipt",
+        "page": 1,
+        "value": "561000원",
+        "quote": "561000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-J01-attendance",
+        "page": 1,
+        "value": "12시간",
+        "quote": "12시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-J01-notice",
+        "page": 1,
+        "value": "2026년 5월 6일 13:25",
+        "quote": "2026년 5월 6일 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "K01",
+    "case_id": "K01",
+    "docs": [
+      {
+        "doc_id": "hv1-K01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 U · 시연용 수강생 U",
+            "시설 구분 : 학원",
+            "교습 방식 : 원격교습(인터넷 강의)",
+            "교습 시작일 : 2026.07.03",
+            "교습 종료일 : 2026.07.30",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15,000 원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 159,000 원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-K01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 U · 시연용 수강생 U",
+            "결제일 : 2026.07.01",
+            "실결제액 : 169,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-K01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 U · 시연용 수강생 U",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-K01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "수강 진도 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 U · 시연용 수강생 U",
+            "수강 진도 : 4강",
+            "수강 시간 합계 : 6시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-K01-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 U · 시연용 수강생 U",
+            "해지 요청 일시 : 2026.07.12 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-K01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-K01-enrollment",
+        "page": 1,
+        "value": "원격교습(인터넷 강의)",
+        "quote": "원격교습(인터넷 강의)"
+      },
+      "course_start": {
+        "doc_id": "hv1-K01-enrollment",
+        "page": 1,
+        "value": "2026.07.03",
+        "quote": "2026.07.03"
+      },
+      "course_end": {
+        "doc_id": "hv1-K01-enrollment",
+        "page": 1,
+        "value": "2026.07.30",
+        "quote": "2026.07.30"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-K01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-K01-receipt",
+        "page": 1,
+        "value": "169,000 원",
+        "quote": "169,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-K01-attendance",
+        "page": 1,
+        "value": "6시간",
+        "quote": "6시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-K01-notice",
+        "page": 1,
+        "value": "2026.07.12 13:25",
+        "quote": "2026.07.12 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "L01",
+    "case_id": "L01",
+    "docs": [
+      {
+        "doc_id": "hv1-L01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 개인과외교습자 V · 시연용 수강생 V",
+            "시설 구분 : 개인과외교습자",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-08",
+            "교습 종료일 : 2026-02-04",
+            "총 교습시간 : 12시간",
+            "주 2회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-L01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 개인과외교습자 V · 시연용 수강생 V",
+            "결제일 : 2026-01-06",
+            "실결제액 : 128,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-L01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 개인과외교습자 V · 시연용 수강생 V",
+            "수업 요일 : 주 2회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-L01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 개인과외교습자 V · 시연용 수강생 V",
+            "출석 횟수 : 3회",
+            "출석 교습시간 합계 : 4.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-L01-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 개인과외교습자 V · 시연용 수강생 V",
+            "환불 요청 일시 : 2026-01-18 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-L01-enrollment",
+        "page": 1,
+        "value": "개인과외교습자",
+        "quote": "개인과외교습자"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-L01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-L01-enrollment",
+        "page": 1,
+        "value": "2026-01-08",
+        "quote": "2026-01-08"
+      },
+      "course_end": {
+        "doc_id": "hv1-L01-enrollment",
+        "page": 1,
+        "value": "2026-02-04",
+        "quote": "2026-02-04"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-L01-enrollment",
+        "page": 1,
+        "value": "12시간",
+        "quote": "12시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-L01-receipt",
+        "page": 1,
+        "value": "128,000원",
+        "quote": "128,000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-L01-attendance",
+        "page": 1,
+        "value": "4.5시간",
+        "quote": "4.5시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-L01-notice",
+        "page": 1,
+        "value": "2026-01-18 13:25",
+        "quote": "2026-01-18 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "M01",
+    "case_id": "M01",
+    "docs": [
+      {
+        "doc_id": "hv1-M01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 평생교육 강좌 운영처 W · 시연용 수강생 W",
+            "시설 구분",
+            "평생교육 강좌",
+            "교습 방식",
+            "대면 교습",
+            "교습 시작일",
+            "2026.04.13",
+            "교습 종료일",
+            "2026.05.10",
+            "총 교습시간",
+            "12시간",
+            "주 2회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-M01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 평생교육 강좌 운영처 W · 시연용 수강생 W",
+            "결제일",
+            "2026.04.11",
+            "실결제액",
+            "154,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-M01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 평생교육 강좌 운영처 W · 시연용 수강생 W",
+            "수업 요일",
+            "주 2회",
+            "수업 시간",
+            "회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-M01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 평생교육 강좌 운영처 W · 시연용 수강생 W",
+            "출석 횟수",
+            "2회",
+            "출석 교습시간 합계",
+            "3시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-M01-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 평생교육 강좌 운영처 W · 시연용 수강생 W",
+            "수강 포기 신청 시각",
+            "2026.04.20 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-M01-enrollment",
+        "page": 1,
+        "value": "평생교육 강좌",
+        "quote": "평생교육 강좌"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-M01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-M01-enrollment",
+        "page": 1,
+        "value": "2026.04.13",
+        "quote": "2026.04.13"
+      },
+      "course_end": {
+        "doc_id": "hv1-M01-enrollment",
+        "page": 1,
+        "value": "2026.05.10",
+        "quote": "2026.05.10"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-M01-enrollment",
+        "page": 1,
+        "value": "12시간",
+        "quote": "12시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-M01-receipt",
+        "page": 1,
+        "value": "154,000 원",
+        "quote": "154,000 원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-M01-attendance",
+        "page": 1,
+        "value": "3시간",
+        "quote": "3시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-M01-notice",
+        "page": 1,
+        "value": "2026.04.20 13:25",
+        "quote": "2026.04.20 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  },
+  {
+    "set": "N01",
+    "case_id": "N01",
+    "docs": [
+      {
+        "doc_id": "hv1-N01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 X · 시연용 수강생 X",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026년 7월 18일",
+            "교습 종료일 : 2026년 8월 14일",
+            "총 교습시간 : 18시간",
+            "주 3회, 회당 1.5시간 수업",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15000원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 252000원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N01-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 X · 시연용 수강생 X",
+            "수업 요일 : 주 3회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N01-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 X · 시연용 수강생 X",
+            "출석 횟수 : 3회",
+            "출석 교습시간 합계 : 4.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N01-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 X · 시연용 수강생 X",
+            "해지 요청 일시 : 2026년 7월 25일 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-N01-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-N01-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-N01-enrollment",
+        "page": 1,
+        "value": "2026년 7월 18일",
+        "quote": "2026년 7월 18일"
+      },
+      "course_end": {
+        "doc_id": "hv1-N01-enrollment",
+        "page": 1,
+        "value": "2026년 8월 14일",
+        "quote": "2026년 8월 14일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-N01-enrollment",
+        "page": 1,
+        "value": "18시간",
+        "quote": "18시간"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-N01-attendance",
+        "page": 1,
+        "value": "4.5시간",
+        "quote": "4.5시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-N01-notice",
+        "page": 1,
+        "value": "2026년 7월 25일 13:25",
+        "quote": "2026년 7월 25일 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [
+      {
+        "doc_id": "hv1-N01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 학원 X · 시연용 수강생 X",
+            "결제일 : 2026년 7월 16일",
+            "실결제액 : 262000원"
+          ]
+        ]
+      }
+    ],
+    "resume_fields": {
+      "paid_amount": {
+        "doc_id": "hv1-N01-receipt",
+        "page": 1,
+        "value": "262000원",
+        "quote": "262000원"
+      }
+    },
+    "resume_extra_items": []
+  },
+  {
+    "set": "N02",
+    "case_id": "N02",
+    "docs": [
+      {
+        "doc_id": "hv1-N02-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Y · 시연용 수강생 Y",
+            "시설 구분 : 학원",
+            "교습 방식 : 대면 교습",
+            "교습 시작일 : 2026-01-03",
+            "교습 종료일 : 2026-01-30",
+            "총 교습시간 : 24시간",
+            "주 4회, 회당 1.5시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N02-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "결제 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Y · 시연용 수강생 Y",
+            "결제일 : 2026-01-01",
+            "실결제액 : 296,000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N02-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Y · 시연용 수강생 Y",
+            "수업 요일 : 주 4회",
+            "수업 시간 : 회당 1.5시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N02-notice",
+        "kind": "termination_notice",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Y · 시연용 수강생 Y",
+            "환불 요청 일시 : 2026-01-13 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "provider_type": {
+        "doc_id": "hv1-N02-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-N02-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-N02-enrollment",
+        "page": 1,
+        "value": "2026-01-03",
+        "quote": "2026-01-03"
+      },
+      "course_end": {
+        "doc_id": "hv1-N02-enrollment",
+        "page": 1,
+        "value": "2026-01-30",
+        "quote": "2026-01-30"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-N02-enrollment",
+        "page": 1,
+        "value": "24시간",
+        "quote": "24시간"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-N02-receipt",
+        "page": 1,
+        "value": "296,000원",
+        "quote": "296,000원"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-N02-notice",
+        "page": 1,
+        "value": "2026-01-13 13:25",
+        "quote": "2026-01-13 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [
+      {
+        "doc_id": "hv1-N02-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Y · 시연용 수강생 Y",
+            "출석 횟수 : 6회",
+            "출석 교습시간 합계 : 9시간"
+          ]
+        ]
+      }
+    ],
+    "resume_fields": {
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-N02-attendance",
+        "page": 1,
+        "value": "9시간",
+        "quote": "9시간"
+      }
+    },
+    "resume_extra_items": []
+  },
+  {
+    "set": "N03",
+    "case_id": "N03",
+    "docs": [
+      {
+        "doc_id": "hv1-N03-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "카드 승인 확인",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Z · 시연용 수강생 Z",
+            "결제일  2026년 4월 6일",
+            "실결제액  184000원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N03-timetable",
+        "kind": "other",
+        "pages": [
+          [
+            "수업 시간표",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Z · 시연용 수강생 Z",
+            "수업 요일  주 2회",
+            "수업 시간  회당 1시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N03-attendance",
+        "kind": "other",
+        "pages": [
+          [
+            "출석부",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Z · 시연용 수강생 Z",
+            "출석 횟수  1회",
+            "출석 교습시간 합계  1시간"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-N03-notice",
+        "kind": "message_capture",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Z · 시연용 수강생 Z",
+            "수강 포기 신청 시각  2026년 4월 11일 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "paid_amount": {
+        "doc_id": "hv1-N03-receipt",
+        "page": 1,
+        "value": "184000원",
+        "quote": "184000원"
+      },
+      "elapsed_lesson_hours": {
+        "doc_id": "hv1-N03-attendance",
+        "page": 1,
+        "value": "1시간",
+        "quote": "1시간"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-N03-notice",
+        "page": 1,
+        "value": "2026년 4월 11일 13:25",
+        "quote": "2026년 4월 11일 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "변형",
+    "resume_docs": [
+      {
+        "doc_id": "hv1-N03-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "수강 신청서",
+            "공모전 평가용 가상 문서",
+            "가상 학원 Z · 시연용 수강생 Z",
+            "시설 구분  학원",
+            "교습 방식  대면 교습",
+            "교습 시작일  2026년 4월 8일",
+            "교습 종료일  2026년 5월 5일",
+            "총 교습시간  8시간",
+            "주 2회, 회당 1시간 수업",
+            "1 / 1쪽"
+          ]
+        ]
+      }
+    ],
+    "resume_fields": {
+      "provider_type": {
+        "doc_id": "hv1-N03-enrollment",
+        "page": 1,
+        "value": "학원",
+        "quote": "학원"
+      },
+      "lesson_mode": {
+        "doc_id": "hv1-N03-enrollment",
+        "page": 1,
+        "value": "대면 교습",
+        "quote": "대면 교습"
+      },
+      "course_start": {
+        "doc_id": "hv1-N03-enrollment",
+        "page": 1,
+        "value": "2026년 4월 8일",
+        "quote": "2026년 4월 8일"
+      },
+      "course_end": {
+        "doc_id": "hv1-N03-enrollment",
+        "page": 1,
+        "value": "2026년 5월 5일",
+        "quote": "2026년 5월 5일"
+      },
+      "total_lesson_hours": {
+        "doc_id": "hv1-N03-enrollment",
+        "page": 1,
+        "value": "8시간",
+        "quote": "8시간"
+      }
+    },
+    "resume_extra_items": []
+  },
+  {
+    "set": "P01",
+    "case_id": "P01",
+    "docs": [
+      {
+        "doc_id": "hv1-P01-enrollment",
+        "kind": "contract",
+        "pages": [
+          [
+            "헬스 회원권 이용 약정 확인서",
+            "공모전 평가용 가상 문서",
+            "가상 체력센터 A · 시연용 수강생 A",
+            "이용 시작일 : 2026.07.13",
+            "이용 종료일 : 2026.08.09",
+            "총 등록 일수 : 28일",
+            "이용 안전 수칙을 준수한다.",
+            "1 / 1쪽",
+            "별도 납부: 교재비 15,000 원 (교습비 아님)",
+            "참고: 지난 달 수강 안내문 291,000 원 (이번 계약 아님)"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-P01-receipt",
+        "kind": "receipt",
+        "pages": [
+          [
+            "수납 확인 내역",
+            "공모전 평가용 가상 문서",
+            "가상 체력센터 A · 시연용 수강생 A",
+            "결제일 : 2026.07.11",
+            "실결제액 : 301,000 원"
+          ]
+        ]
+      },
+      {
+        "doc_id": "hv1-P01-notice",
+        "kind": "registered_mail",
+        "pages": [
+          [
+            "수강 포기·환불 요청 기록",
+            "공모전 평가용 가상 문서",
+            "가상 체력센터 A · 시연용 수강생 A",
+            "해지 요청 일시 : 2026.07.13 13:25",
+            "수강을 포기하고 남은 교습비 환불을 요청합니다."
+          ]
+        ]
+      }
+    ],
+    "fields": {
+      "course_start": {
+        "doc_id": "hv1-P01-enrollment",
+        "page": 1,
+        "value": "2026.07.13",
+        "quote": "2026.07.13"
+      },
+      "course_end": {
+        "doc_id": "hv1-P01-enrollment",
+        "page": 1,
+        "value": "2026.08.09",
+        "quote": "2026.08.09"
+      },
+      "contract_days": {
+        "doc_id": "hv1-P01-enrollment",
+        "page": 1,
+        "value": "28일",
+        "quote": "28일"
+      },
+      "paid_amount": {
+        "doc_id": "hv1-P01-receipt",
+        "page": 1,
+        "value": "301,000 원",
+        "quote": "301,000 원"
+      },
+      "termination_requested_at": {
+        "doc_id": "hv1-P01-notice",
+        "page": 1,
+        "value": "2026.07.13 13:25",
+        "quote": "2026.07.13 13:25"
+      }
+    },
+    "extra_items": [],
+    "layout": "일반",
+    "resume_docs": [],
+    "resume_fields": {},
+    "resume_extra_items": []
+  }
+]

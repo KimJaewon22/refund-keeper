@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>환불지기 · 환급액 검산</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <span class="wordmark">환불지기</span>
+      <span class="demo">계약 해지 환급 검산</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>안내받은 환급액,<br>증빙으로 다시 확인하세요</h1>
+      <p class="intro-summary">계약서와 결제 내역을 AI가 읽고, 적용 가능한 기준에 따라 환급액을 검산합니다. 개인정보를 가린 뒤 내용을 분석하고, 근거가 부족하면 계산하지 않고 필요한 자료를 안내해요.</p>
+      <nav class="intro-actions" aria-label="시작 방법">
+        <a class="btn btn-primary" href="#upload-form">내 자료로 시작하기</a>
+        <a class="btn btn-ghost" href="#start">가상 사례로 체험하기</a>
+      </nav>
+      <p class="lead" id="ai-notice">가상 증빙으로 환급 검산 흐름을 확인할 수 있어요.</p>
+    </section>
+
+    <ol class="progress-line" id="steps" aria-label="진행 단계">
+      <li data-step="start" aria-current="step"><span class="dot" aria-hidden="true"></span>사건 선택</li>
+      <li data-step="review"><span class="dot" aria-hidden="true"></span>개인정보 가리기 확인</li>
+      <li data-step="result"><span class="dot" aria-hidden="true"></span>검산 결과</li>
+      <li data-step="draft"><span class="dot" aria-hidden="true"></span>안내 문구</li>
+    </ol>
+
+    <form id="upload-form" class="sheet" aria-labelledby="upload-title">
+      <h2 id="upload-title">내 자료로 시작하기</h2>
+      <label for="fact-industry">어떤 업종인가요?</label>
+      <select id="fact-industry">
+        <option value="">모르겠어요</option>
+        <optgroup label="환급액 검산">
+          <option value="gym">헬스장·PT</option>
+          <option disabled>학원·수강권 (꺼져 있음 · README의 학원 켜기 참고)</option>
+        </optgroup>
+      </select>
+      <p id="industry-notice" class="hint" aria-live="polite"></p>
+      <div id="industry-guess" class="hint" hidden aria-live="polite">
+        <p id="industry-guess-text"></p>
+        <ul id="industry-guess-list"></ul>
+        <button id="industry-guess-keep" class="btn btn-ghost" type="button" hidden>제가 고른 업종 그대로 진행할게요</button>
+      </div>
+      <div id="hagwon-panel" class="hint" hidden>
+        <p id="hagwon-scope"></p>
+        <p id="hagwon-disclaimer"></p>
+        <p>수강신청서·교습비 영수증·출석부·환불 요청 기록을 올리면, 개인정보를 가린 모습을 확인한 뒤에만 읽고 코드로 계산해요. 증빙에 없는 값은 아래 항목이나 결과 화면에서 알려 주세요.</p>
+        <label for="hg-provider">시설 구분 (모르면 비워 두세요)</label>
+        <select id="hg-provider"><option value="">모르겠어요</option><option value="academy">학원</option><option value="gyosupso">교습소</option></select>
+        <label for="hg-reason">환불 사유</label>
+        <select id="hg-reason"><option value="">모르겠어요</option><option value="learner_withdrawal">본인 사정으로 수강 포기</option><option value="provider_unable">학원이 교습을 제공하지 못함(폐지·정지 등)</option></select>
+        <label for="hg-month">교습기간이 1개월 이내인가요?</label>
+        <select id="hg-month"><option value="">모르겠어요</option><option value="true">예</option><option value="false">아니요</option></select>
+        <p><strong>가상 사건으로 먼저 체험해 보기</strong> (실제 개인정보 없음, 모델 호출 없음)</p>
+        <ul id="hagwon-demo-list"></ul>
+      </div>
+      <p class="muted">계약서, 영수증, 해지 요청 대화 캡처 같은 이미지(PNG·JPG)를 올려 주세요. 올린 뒤 개인정보부터 가리고, 가려진 모습을 직접 확인한 다음에만 내용을 읽어요. 원본은 처리가 끝나면 지워져요.</p>
+      <label for="upload-kind">올릴 자료의 종류</label>
+      <select id="upload-kind">
+        <option value="contract">계약서·이용약관</option>
+        <option value="receipt">영수증·결제 내역</option>
+        <option value="termination_notice">해지 요청·통지</option>
+        <option value="message_capture">문자·메일·채팅 캡처 (해지 요청을 보낸 기록)</option>
+        <option value="registered_mail">내용증명·배달증명 등 우편 서류</option>
+        <option value="seller_reply">사업자 답변</option>
+        <option value="other">그 밖의 자료</option>
+      </select>
+      <label for="upload-files">이미지 파일 (여러 쪽이면 한 번에 여러 장을 고르세요)</label>
+      <input id="upload-files" type="file" accept="image/png,image/jpeg" multiple>
+      <div class="row-actions">
+        <button id="upload-add" class="btn btn-ghost" type="button">이 자료 올리기</button>
+        <button id="upload-reset" class="btn btn-ghost" type="button" hidden>올린 자료 모두 지우기</button>
+      </div>
+      <ul id="upload-list" class="muted" aria-live="polite"></ul>
+      <details class="configuration">
+        <summary>알고 계신 사실 (모르면 비워 두세요)</summary>
+        <label for="fact-operator">사업자가 체육시설 운영자인가요?</label>
+        <select id="fact-operator">
+          <option value="">모르겠어요</option>
+          <option value="true">예</option>
+          <option value="false">아니요</option>
+        </select>
+        <label for="fact-reason">해지하려는 이유는 무엇인가요?</label>
+        <select id="fact-reason">
+          <option value="unknown">모르겠어요</option>
+          <option value="personal">제 사정(이사, 건강 등)</option>
+          <option value="business_discontinued">사업자의 폐업·휴업</option>
+          <option value="seller_fault_other">그 밖에 사업자 쪽 사유</option>
+        </select>
+        <label class="check"><input id="fact-all-pages" type="checkbox"> 계약서·약관의 모든 쪽을 올렸어요</label>
+      </details>
+      <label for="upload-mode">내용을 읽는 방법</label>
+      <select id="upload-mode">
+        <option value="cli_auto">구독 CLI 자동 추출 (화면 맨 아래 「구독 CLI 연결 상태」를 열어 동의 체크 필요)</option>
+        <option value="ollama">로컬 Ollama (이 PC에서만 처리)</option>
+      </select>
+      <p id="upload-notice" class="hint"></p>
+      <button id="upload-start" class="btn btn-primary" type="submit" disabled>가리기 확인으로 넘어가기</button>
+    </form>
+
+    <section id="hagwon-flow" class="sheet" aria-labelledby="hagwon-title" hidden>
+      <h2 id="hagwon-title" tabindex="-1">학원·교습소 환불 검산</h2>
+      <p id="hagwon-progress" class="muted" role="status" aria-live="polite"></p>
+      <p id="hagwon-error" class="error" role="alert"></p>
+      <div id="hagwon-review" hidden>
+        <h3>개인정보를 가린 모습을 확인해 주세요</h3>
+        <p id="hagwon-review-lead" class="hint"></p>
+        <div id="hagwon-review-docs"></div>
+        <button id="hagwon-approve" class="btn btn-primary" type="button">가려진 모습을 확인했어요</button>
+      </div>
+      <div id="hagwon-result" hidden></div>
+    </section>
+
+    <form id="start" class="sheet">
+      <h2>예시 사건으로 해 보기</h2>
+      <label for="scenario">어떤 사건으로 시연할까요?</label>
+      <select id="scenario" name="scenario">
+        <option value="pt">별도 PT 계약 · 횟수제</option>
+        <option value="vendor">정상가 재산정 · 영수증 보완</option>
+        <option value="vendor_explicit">사업자가 산식을 명시한 경우</option>
+        <option value="contract">계약서에 반환 금액이 명시된 경우</option>
+      </select>
+      <p class="hint">모두 가상의 증빙이라 실제 개인정보는 없어요.</p>
+      <details class="configuration">
+        <summary>증빙 추출 방식</summary>
+        <label for="mode">추출 방식</label>
+        <select id="mode" name="mode">
+          <option value="demo">가상 대역</option>
+          <option value="cli_auto">구독 CLI 자동 추출</option>
+          <option value="cli">기존 CLI 구독</option>
+          <option value="ollama">로컬 Ollama</option>
+        </select>
+        <div id="cli-options" hidden>
+          <label for="cli">1차 추출 CLI</label>
+          <select id="cli" name="cli"></select>
+          <label for="cli-model">1차 추출 모델명 (선택)</label>
+          <input id="cli-model" name="cli_model" maxlength="100">
+          <label class="check"><input id="review-cli" type="checkbox"> Codex와 Claude로 교차 검토</label>
+          <div id="review-options" hidden>
+            <label for="review-model">교차 검토 모델명 (선택)</label>
+            <input id="review-model" name="review_cli_model" maxlength="100">
+          </div>
+        </div>
+        <div id="ollama-options" hidden>
+          <label for="ollama-model">설치한 로컬 비전 모델</label>
+          <select id="ollama-model" name="model"></select>
+        </div>
+      </details>
+      <p id="extraction-notice" class="hint"></p>
+      <button id="start-case" class="btn btn-primary" type="submit" disabled>시작하기</button>
+    </form>
+
+    <p id="progress" role="status" aria-live="polite"></p>
+    <p id="error" role="alert"></p>
+
+    <div id="case-meta" class="folds" hidden></div>
+    <section class="note" id="clause-candidates" hidden>
+      <button class="btn btn-ghost" type="button" id="find-clause-candidates">구독 CLI로 반환 관련 문구 후보 찾기</button>
+      <p class="hint" id="clause-candidate-notice">가리기를 승인한 계약서 텍스트만 보냅니다. 자동 탐지는 일부 문구를 놓치거나 잘못 찾을 수 있어 원본 확인이 필요합니다.</p>
+      <div id="clause-candidate-results" aria-live="polite"></div>
+    </section>
+
+    <section id="review" class="sheet" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">개인정보가 가려졌는지 확인해 주세요</h2>
+      <p class="muted">가려진 이미지와 OCR 텍스트를 함께 확인한 뒤 계속해 주세요.</p>
+      <div id="documents" class="docs"></div>
+      <p class="hint">자동으로 가려지지 않은 개인정보는 이미지 위를 끌어 직접 가릴 수 있어요. 영역을 그린 뒤 적용하면 가려진 모습을 다시 확인해야 해요.</p>
+      <div class="row-actions">
+        <button id="manual-mask-apply" class="btn btn-ghost" type="button" hidden>그린 영역 가리기</button>
+        <button id="manual-mask-undo" class="btn btn-ghost" type="button" hidden>마지막 영역 취소</button>
+      </div>
+      <button id="approve" class="btn btn-primary" type="button">확인했어요</button>
+      <button class="btn btn-ghost defer" type="button">지금은 보류</button>
+    </section>
+
+    <section id="cli-import" class="sheet" aria-labelledby="cli-title" hidden>
+      <h2 id="cli-title" tabindex="-1">CLI에서 증빙 읽기</h2>
+      <p class="muted">ZIP을 푼 폴더에서 각 CLI에 역할별 요청문과 개인정보를 가린 PNG를 읽히고 JSON 결과를 붙여넣으세요.</p>
+      <a id="cli-bundle" class="btn btn-ghost" download>승인한 증빙과 요청문 내려받기</a>
+      <form id="cli-results">
+        <label for="primary-output" id="primary-label">1차 추출 JSON</label>
+        <textarea id="primary-output" maxlength="100000" rows="6"></textarea>
+        <div id="review-result" hidden>
+          <label for="review-output" id="review-label">교차 검토 JSON</label>
+          <textarea id="review-output" maxlength="100000" rows="6"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">결과 가져오기</button>
+        <details id="fallback-options" hidden>
+          <summary>한쪽 CLI가 실패한 경우</summary>
+          <p class="hint">확보한 결과 하나로 계속하면 해당 증빙의 단일 처리 기록이 결과에 남습니다.</p>
+          <div class="row-actions">
+            <button id="primary-only" class="btn btn-ghost" type="button">1차 추출만 사용</button>
+            <button id="review-only" class="btn btn-ghost" type="button">교차 검토만 사용</button>
+          </div>
+        </details>
+      </form>
+      <button class="btn btn-ghost defer" type="button">지금은 보류</button>
+    </section>
+
+    <section id="extraction-error" class="sheet" aria-labelledby="extraction-error-title" hidden>
+      <h2 id="extraction-error-title" tabindex="-1">증빙 추출을 완료하지 못했어요</h2>
+      <p id="extraction-error-message"></p>
+      <button id="retry" class="btn btn-primary" type="button">증빙 추출 다시 시도</button>
+      <button id="manual-cli" class="btn btn-ghost defer" type="button" hidden>승인 후 수동 CLI로 전환</button>
+      <button class="btn btn-ghost defer" type="button">지금은 보류</button>
+    </section>
+
+    <section id="fact-questions" class="sheet" aria-labelledby="fact-questions-title" hidden>
+      <h2 id="fact-questions-title" tabindex="-1">계산하려면 확인이 더 필요해요</h2>
+      <p class="muted">증빙에서 읽지 못했거나 직접 확인하셔야 하는 내용이에요. 알고 계신 것만 알려 주시고, 모르면 보류할 수 있어요. 여기서 알려 주신 내용은 증빙으로 확인된 값이 아니라 직접 알려 주신 값으로 표시돼요.</p>
+      <ul id="fact-question-list"></ul>
+      <div id="fact-absence" hidden>
+        <label class="check"><input id="fact-no-refund-clause" type="checkbox"> 계약서와 약관 전체를 직접 살펴봤고, 환불(반환) 조항이 없어요</label>
+        <button id="fact-refund-clause-present" class="btn btn-ghost" type="button">직접 확인하니 반환 조항이 있어요</button>
+        <p class="hint">이 도구의 자동 탐지는 일부 표현만 찾아요. 못 찾았다고 조항이 없다는 뜻은 아니니, 계약서와 약관을 직접 확인한 뒤에만 체크해 주세요.</p>
+      </div>
+      <div id="fact-pages" hidden>
+        <label for="fact-total-pages">계약서·약관의 전체 쪽수</label>
+        <input id="fact-total-pages" type="number" min="1" max="200" step="1" inputmode="numeric">
+        <div id="fact-pages-docs"></div>
+        <p class="muted">문서에 쪽 번호(예: 1 / 3)가 없을 때 직접 알려 주세요. 올리신 쪽이 전체 쪽수와 같아야 확인된 것으로 봐요.</p>
+      </div>
+      <div id="fact-term" hidden>
+        <label for="fact-contract-start">계약(이용) 시작일</label>
+        <input id="fact-contract-start" type="date">
+        <label for="fact-contract-end">계약(이용) 종료일</label>
+        <input id="fact-contract-end" type="date">
+      </div>
+      <button id="answer-facts" class="btn btn-primary" type="button">알려 드릴게요</button>
+      <button class="btn btn-ghost defer" type="button">지금은 보류</button>
+    </section>
+
+    <section id="result" class="sheet" aria-labelledby="result-title" hidden>
+      <div id="history-options" hidden>
+        <label for="history">저장된 결과 버전</label>
+        <select id="history"></select>
+      </div>
+      <p class="eyebrow"><span id="kind-badge" class="tag"></span></p>
+      <h2 id="result-title" class="verdict" tabindex="-1">
+        <span id="verdict-label" class="verdict-label"></span>
+        <span id="verdict-value" class="verdict-value"></span>
+      </h2>
+      <div id="supplement-changes" aria-live="polite" hidden></div>
+      <p id="difference" class="difference" role="status"></p>
+
+      <div id="amounts" class="bars" role="list" aria-label="금액 비교"></div>
+
+      <div id="issues-wrap" class="note" hidden>
+        <h3>확인이 필요해요</h3>
+        <ul id="issues"></ul>
+        <div id="special-condition-questions" hidden></div>
+        <div id="paid-field" hidden>
+          <label for="paid-amount">결제하신 금액(원)을 직접 알려 주실 수 있어요</label>
+          <input id="paid-amount" type="number" inputmode="numeric" min="1" step="1">
+          <div id="paid-excludes-deposit-field" hidden>
+            <label class="check"><input id="paid-excludes-deposit" type="checkbox"> 입력한 금액에서 보증금을 뺐어요.</label>
+          </div>
+          <p class="hint">여러 날짜에 결제했거나 일부 취소했다면 영수증과 카드 승인·취소 내역으로 같은 회원권의 거래인지 확인해 주세요. 카드 할부 회차와 별도 결제를 구분해 주세요.</p>
+          <div id="paid-candidates"></div>
+          <button id="answer-paid" class="btn btn-ghost" type="button">이 금액으로 다시 계산</button>
+          <p class="hint">영수증이 아니라 직접 입력하신 값이라, 결과에 '가정한 입력'으로 표시됩니다.</p>
+        </div>
+        <div id="end-field" hidden>
+          <label for="end-date">계약(이용) 종료일을 하나로 알려 주세요</label>
+          <input id="end-date" type="date">
+          <div id="end-candidates"></div>
+          <button id="answer-end" class="btn btn-ghost" type="button">이 종료일로 다시 계산</button>
+          <p class="hint">계약서의 종료일과 총 이용일수가 서로 맞지 않아요. 직접 입력하신 값은 증빙이 아니라 '가정한 입력'으로 표시됩니다.</p>
+        </div>
+        <div id="start-field" hidden>
+          <p>어느 날짜를 이용 시작일로 보시나요?</p>
+          <label for="payment-timing-confirmation">결제가 늦어진 이유를 확인했나요?</label>
+          <select id="payment-timing-confirmation">
+            <option value="unknown">모르겠어요</option>
+            <option value="postpaid">후불 결제</option>
+            <option value="repaid">재결제</option>
+            <option value="delayed_approval">승인 지연</option>
+            <option value="other">기타 확인한 이유</option>
+          </select>
+          <div id="start-choices"></div>
+          <label for="custom-start-date">별도로 확인한 이용 시작일</label>
+          <input id="custom-start-date" type="date" min="2000-01-01" max="2100-12-31">
+          <button id="answer-custom-start" type="button" class="btn btn-ghost">확인한 날짜로 다시 계산</button>
+          <p class="hint">최초 방문일이 계약서의 이용 시작일보다 앞서거나, 영수증의 결제일이 이용 시작일보다 늦어요. 앞선 방문이 이 회원권의 이용이었는지(예: 체험 방문), 늦은 결제가 후불·재결제였는지는 문서만으로 알 수 없어서 어느 쪽이 맞다고 정하지 않았어요. 고르신 날짜는 증빙이 아니라 '가정한 입력'으로 표시됩니다.</p>
+        </div>
+        <div id="requested-field" hidden>
+          <label for="requested-date">해지 요청 일시를 직접 확인해 알려 주세요</label>
+          <input id="requested-date" type="datetime-local" min="2000-01-01T00:00" max="2100-12-31T23:59">
+          <div id="requested-candidates"></div>
+          <button id="answer-requested" type="button" class="btn btn-ghost">이 일시로 다시 계산</button>
+          <p class="hint">직접 확인한 일시는 사용자 진술로 기록됩니다. 언제 해지 요청이 사업자에게 도달했는지는 별도로 확인해야 해요.</p>
+        </div>
+        <div id="period-field" hidden>
+          <label for="period-kind">계약서에 적힌 총 이용일수(기간제) 또는 총 이용횟수(횟수제)를 알려 주세요</label>
+          <select id="period-kind">
+            <option value="contract_days">총 이용일수 (일)</option>
+            <option value="contract_sessions">총 이용횟수 (회)</option>
+          </select>
+          <input id="period-value" type="number" inputmode="numeric" min="1" step="1" aria-label="총 이용일수 또는 총 이용횟수">
+          <button id="answer-period" class="btn btn-ghost" type="button">이 값으로 다시 계산</button>
+          <p class="hint">계약서에 적힌 값만 입력해 주세요. 시작일과 종료일로 직접 세면 종료일을 포함하는지에 따라 하루가 달라질 수 있어요. 계약서에 적힌 값이 없으면 사업자에게 총 이용일수를 확인해 달라고 요청하세요. 직접 입력하신 값은 증빙이 아니라 '가정한 입력'으로 표시됩니다.</p>
+        </div>
+      </div>
+
+      <div id="details" class="folds"></div>
+
+      <div class="row-actions">
+        <button id="add-receipt" class="btn btn-ghost" type="button" hidden>가상 영수증 추가</button>
+        <button id="hold" class="btn btn-ghost" type="button" hidden>보류 결과 저장</button>
+        <button id="resume" class="btn btn-ghost" type="button" hidden>증빙 처리 계속하기</button>
+        <button id="delete-case" class="btn btn-ghost" type="button">이 사건 기록 모두 삭제</button>
+      </div>
+      <p class="hint">삭제하면 이 사건의 계산 기록·저장된 버전·가려 둔 이미지가 이 PC에서 지워지고 되돌릴 수 없어요. 내려받은 파일은 지워지지 않아요.</p>
+    </section>
+
+    <section id="seller-message" class="sheet" aria-labelledby="seller-message-title" hidden>
+      <h2 id="seller-message-title">사업자에게 보낼 문구 추천</h2>
+      <p class="muted">금액과 계약 내용을 직접 확인한 뒤 문자나 카카오톡에 붙여넣어 보내세요. 환불지기는 대신 보내지 않아요.</p>
+      <label class="sr-only" for="seller-message-body">추천 문구</label>
+      <textarea id="seller-message-body" readonly rows="10"></textarea>
+      <button id="copy-seller-message" class="btn btn-primary" type="button">문구 복사</button>
+      <p id="seller-message-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="drafts" class="sheet" aria-labelledby="draft-title" hidden>
+      <h2 id="draft-title">초안 내려받기</h2>
+      <p id="draft-notice" class="hint"></p>
+      <form id="draft-options">
+        <label class="check"><input id="guided" type="checkbox"> 한국소비자원 상담에서 피해구제 신청 안내를 받았습니다.</label>
+        <label class="check"><input id="certified" type="checkbox"> 내용증명 문안도 받기</label>
+        <fieldset class="special-conditions">
+          <legend>이 도구가 계산하지 않는 조건이 있나요? (해당하면 체크하세요. 금액 대신 보류하고 확인할 내용을 안내해요)</legend>
+          <label class="check"><input id="cond-deposit" type="checkbox"> 결제 금액에 보증금이 포함돼 있어요.</label>
+          <label class="check"><input id="cond-paused" type="checkbox"> 일시정지한 적이 있어요.</label>
+          <label class="check"><input id="cond-transferred" type="checkbox"> 회원권을 양도했거나 양수받았어요.</label>
+          <label class="check"><input id="cond-prior-refund" type="checkbox"> 이미 일부를 환급받았어요.</label>
+          <label class="check"><input id="cond-bundled" type="checkbox"> 다른 상품·서비스와 묶어서 결제했어요.</label>
+        </fieldset>
+        <button class="btn btn-ghost" type="submit">문서 선택 저장</button>
+      </form>
+      <form id="arrival-form">
+        <label for="arrival-at">해지가 사업자에게 도달한 시각 (직접 입력)</label>
+        <p id="arrival-help" class="muted">해지 요청을 보낸 시각과 사업자가 받은 시각은 다를 수 있어요. 내용증명을 보냈다면 배달증명에서 배달 완료 시각을 찾아보세요. 문자나 메일은 수신 확인 화면에서 받은 시각을 확인해 주세요.</p>
+        <input id="arrival-at" type="datetime-local" aria-describedby="arrival-help">
+        <button class="btn btn-ghost" type="submit">도달 시각 반영</button>
+        <p class="muted">내용증명·문자·메일 등 증빙이 없으면 직접 입력한 값으로 계산하되, 증빙이 아닌 가정 입력으로 표시돼요. 비워 두면 해지 요청일 기준으로만 계산해요.</p>
+      </form>
+      <div id="draft-list" class="folds"></div>
+    </section>
+
+    <section id="supplement" class="sheet" aria-labelledby="supplement-title" hidden>
+      <h2 id="supplement-title">이 사건에 증빙 추가</h2>
+      <form id="supplement-form">
+        <label for="supplement-kind">증빙 종류</label>
+        <select id="supplement-kind">
+          <option value="receipt">영수증·결제 증빙</option>
+          <option value="contract">계약서·약관</option>
+          <option value="termination_notice">해지 요청 기록</option>
+          <option value="message_capture">문자·메일·채팅 캡처</option>
+          <option value="registered_mail">내용증명·배달증명 등 우편 서류</option>
+          <option value="seller_reply">사업자 답변</option>
+          <option value="other">이용 내역·기타</option>
+        </select>
+        <label for="supplement-files">같은 문서의 쪽을 순서대로 선택해 주세요</label>
+        <input id="supplement-files" type="file" accept="image/png,image/jpeg" multiple required>
+        <label id="supplement-pages-label" class="check" hidden><input id="supplement-pages" type="checkbox"> 기존에 올린 계약서·약관을 포함해 모든 쪽을 제출했어요</label>
+        <button class="btn btn-primary" type="submit">추가하고 개인정보 가리기 확인</button>
+      </form>
+    </section>
+
+    <section id="followup" class="sheet" aria-labelledby="followup-title" hidden>
+      <h2 id="followup-title">이 사건에 질문하기</h2>
+      <p id="followup-notice" class="hint"></p>
+      <form id="followup-form">
+        <label for="question">증빙, 법령 근거, 사업자 공제 또는 초안</label>
+        <input id="question" name="question" maxlength="300" required>
+        <button class="btn btn-primary" type="submit">근거 확인</button>
+      </form>
+      <div id="answers" class="folds" aria-live="polite"></div>
+    </section>
+
+    <section id="chat" class="sheet" aria-labelledby="chat-title" hidden>
+      <h2 id="chat-title">대화에서 후보 찾기</h2>
+      <p id="chat-notice" class="hint">카카오톡 등 대화를 붙여넣으면 개인정보를 먼저 가린 뒤 해지 의사·요청 시각·사업자 답변·공제 언급 후보를 찾아요. 후보는 제안일 뿐이고, 직접 확인한 값만 사건에 반영돼요.</p>
+      <form id="chat-form">
+        <label for="chat-text">붙여넣은 대화</label>
+        <textarea id="chat-text" maxlength="20000" rows="6" required></textarea>
+        <button id="chat-preview" class="btn btn-ghost" type="submit">개인정보 가리기 미리보기</button>
+      </form>
+      <div id="chat-masked" hidden>
+        <h3>가려진 대화(이 내용만 후보 추출에 쓰여요)</h3>
+        <pre id="chat-masked-text"></pre>
+        <p id="chat-masking-summary" class="hint"></p>
+        <div class="row-actions">
+          <button id="chat-rules" class="btn btn-primary" type="button">가려진 내용을 확인했어요 · 규칙으로 후보 찾기</button>
+          <button id="chat-model" class="btn btn-ghost" type="button" hidden>가려진 내용을 확인했어요 · 구독 CLI로 후보 찾기</button>
+        </div>
+      </div>
+      <div id="chat-result" class="folds" aria-live="polite"></div>
+    </section>
+
+    <details class="sheet" id="cli-connection">
+      <summary>구독 CLI 연결 상태</summary>
+      <p id="cli-status" role="status">연결 상태를 확인하는 중입니다.</p>
+      <p id="cli-notice" class="hint"></p>
+      <label class="check"><input id="model-consent" type="checkbox"> 개인정보가 가려졌는지 확인한 증빙·대화 내용을 이 PC의 구독 CLI(Codex·Claude)로 보내는 데 동의합니다. 각 서비스의 약관과 개인정보 처리방침이 적용되며, 동의하지 않으면 가상 대역과 코드 규칙만 사용합니다.</label>
+      <p class="hint">CLI에 로그인하지 않았다면 터미널에서 <code>claude</code>, <code>codex</code>를 실행해 본인 구독 계정으로 로그인한 뒤 &ldquo;연결 다시 확인&rdquo;을 누르세요. 이 화면은 API 키를 받지 않습니다.</p>
+      <div id="cli-model-status"></div>
+      <div class="row-actions">
+        <button id="refresh-cli" class="btn btn-ghost" type="button">연결 다시 확인</button>
+        <button id="check-cli-models" class="btn btn-ghost" type="button" hidden>가상 요청으로 모델 확인</button>
+      </div>
+    </details>
+
+    <footer class="foot">
+      <p>이 도구는 계산 근거를 정리해 주는 보조 도구예요. 법적 판단이나 결과를 보장하지 않으며, 해석이 갈리는 부분은 “확인 필요”로 표시해요.</p>
+    </footer>
+  </main>
+</body>
+</html>

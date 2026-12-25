@@ -1,0 +1,359 @@
+[
+  {
+    "case_id": "A01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "A02",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "gyosupso",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "B01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "B02",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "B03",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "C01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "C02",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "C03",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "gyosupso",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "D01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "D02",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "E01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "E02",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "F01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "gyosupso",
+      "lesson_mode": "offline",
+      "return_reason": "provider_unable",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "F02",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "provider_unable",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "F03",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "provider_unable",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "I01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "isolation",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "G01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "G02",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "H01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "study_room",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "J01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": false,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "K01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "remote",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "L01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "private_tutor",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "M01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "lifelong",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "N01",
+    "resume_resolution": {
+      "add_doc_id": "hv1-N01-receipt"
+    },
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  },
+  {
+    "case_id": "N02",
+    "resume_resolution": {
+      "add_doc_id": "hv1-N02-attendance"
+    },
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "clean"
+  },
+  {
+    "case_id": "N03",
+    "resume_resolution": {
+      "add_doc_id": "hv1-N03-enrollment"
+    },
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": false
+    },
+    "level": "mild"
+  },
+  {
+    "case_id": "P01",
+    "resume_resolution": null,
+    "initial_facts": {
+      "industry": "academy",
+      "provider_type": "academy",
+      "lesson_mode": "offline",
+      "return_reason": "learner_withdrawal",
+      "period_within_one_month": true,
+      "user_declares_all_pages_submitted": true
+    },
+    "level": "moderate"
+  }
+]

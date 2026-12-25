@@ -1,0 +1,23 @@
+rule_id: continued_transaction_notice
+name: 계속거래 등의 해지·해제에 따른 위약금 및 대금의 환급에 관한 산정기준
+versions:
+  - version: "2019-9"
+    status: reference_only
+    article: "제1조~제6조, 부칙(제2019-9호) 제2조 (별표 제외)"
+    decree: "공정거래위원회고시 제2019-9호(2019-11-19, 일부개정)"
+    effective_from: "2019-11-19"
+    source_url: https://law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000183832
+    original_text_file: originals/continued_transaction_notice_2019-9.txt
+    original_sha256: d9b3b89925d957ea5a662c91884b6a26101e7a5cacd434c956bc956a8e26bf3b   # 줄바꿈을 LF 로 통일한 파일의 sha256
+    retrieved_on: "2026-11-23"
+    verification: >-
+      2026-11-23 법제처 행정규칙 화면 직접 확인. 제1조~제6조와 부칙 제2조 25줄을 화면 텍스트와 대조해 모두 일치했다(해시 일치).
+      [별표 위약금]은 원본 문서(HWP)를 변환한 이미지로만 보여 텍스트로 확보하지 못했다 — 별표의 위약금 상한은 미확인(NEEDS_CONFIRMATION)이며
+      검색 말뭉치에 넣지 않았다. 부칙 제2조는 이 고시가 시행일(2019-11-19) 이후에 체결된 계약부터 적용된다고 정한다.
+      이 고시와 체육시설법 시행령 별표 3의2가 같은 사건에 어떤 관계로 적용되는지는 법적 해석이므로 검토자 확인이 필요하다.
+    conditions:
+      - 계약 업종이 고시의 적용 업종인지 확인
+      - 계속거래 또는 사업권유거래 해당 여부 확인
+      - 해지·해제 사유 확인
+      - 재화 또는 용역의 공급 단위와 제공분 확인
+      - 해당 업종 및 사실관계의 위약금 적용 조건 확인

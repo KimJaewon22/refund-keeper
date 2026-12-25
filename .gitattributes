@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.ps1 text eol=crlf
+src/refundkeeper/rules/sources/originals/* -text
+eval/cases/synthetic/*.json -text
