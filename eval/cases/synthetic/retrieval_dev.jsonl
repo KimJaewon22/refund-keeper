@@ -1,0 +1,46 @@
+{"id": "dev-01", "industry": "gym", "question": "운동을 시작한 날은 언제로 치나요?", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "비고 1"}]}
+{"id": "dev-02", "industry": "gym", "question": "가입비랑 입회금도 낸 돈에 들어가나요?", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "비고 2"}]}
+{"id": "dev-03", "industry": "gym", "question": "보증금으로 맡긴 돈도 이용료로 계산해요?", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "비고 2"}]}
+{"id": "dev-04", "industry": "gym", "question": "제 사정으로 헬스장을 그만두면 환불은 어떤 식으로 계산해요?", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "가목"}]}
+{"id": "dev-05", "industry": "gym", "question": "헬스장이 폐업했는데 환불 금액은 어떻게 정해지나요?", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "나목"}]}
+{"id": "dev-06", "industry": "gym", "question": "1년 미만으로 등록한 사람은 회원인가요 일반이용자인가요?", "gold": [{"rule_id": "sports_facility_act", "section_contains": "제2조"}]}
+{"id": "dev-07", "industry": "gym", "question": "계약서에 환불 규정이 없으면 헬스장은 어떤 기준으로 돌려줘야 해요?", "gold": [{"rule_id": "sports_facility_act", "section_contains": "제22조"}, {"rule_id": "sports_facility_decree", "section_contains": "제21조의3"}]}
+{"id": "dev-08", "industry": "gym", "question": "헬스장이 문 닫기 전에 미리 알려줘야 하는 의무가 있나요?", "gold": [{"rule_id": "sports_facility_act", "section_contains": "제29조"}]}
+{"id": "dev-09", "industry": "gym", "question": "환불해 줘야 하는 기한이 며칠이에요?", "gold": [{"rule_id": "sports_facility_decree", "section_contains": "제21조의3"}]}
+{"id": "dev-10", "industry": "gym", "question": "돈을 늦게 돌려주면 이자도 받을 수 있어요?", "gold": [{"rule_id": "sports_facility_decree", "section_contains": "제21조의3"}, {"rule_id": "door_to_door_sales_act", "section_contains": "제32조"}]}
+{"id": "dev-11", "industry": "gym", "question": "위약금을 얼마까지 물릴 수 있어요?", "gold": [{"rule_id": "continued_transaction_notice", "section_contains": "제4조"}, {"rule_id": "door_to_door_sales_act", "section_contains": "제32조"}]}
+{"id": "dev-12", "industry": "gym", "question": "안 나간 날도 이용한 걸로 치나요?", "gold": [{"rule_id": "continued_transaction_notice", "section_contains": "제5조"}]}
+{"id": "dev-13", "industry": "gym", "question": "가입할 때 받은 사은품은 돌려줘야 하나요?", "gold": [{"rule_id": "continued_transaction_notice", "section_contains": "제6조"}]}
+{"id": "dev-14", "industry": "gym", "question": "요가나 필라테스에도 공정위 고시가 적용돼요?", "gold": [{"rule_id": "continued_transaction_notice", "section_contains": "제3조"}]}
+{"id": "dev-15", "industry": "gym", "question": "할부로 결제했는데 헬스장이 문을 닫으면 남은 할부금 안 내도 되나요?", "gold": [{"rule_id": "installment_transactions_act", "section_contains": "제16조"}]}
+{"id": "dev-16", "industry": "gym", "question": "카드 할부 항변권은 결제 금액이 얼마 이상이어야 해요?", "gold": [{"rule_id": "installment_transactions_decree", "section_contains": "제11조"}]}
+{"id": "dev-17", "industry": "gym", "question": "카드사에 할부금 못 내겠다고 편지를 보내면 언제부터 효력이 생겨요?", "gold": [{"rule_id": "installment_transactions_act", "section_contains": "제16조"}]}
+{"id": "dev-18", "industry": "gym", "question": "항변했다고 카드사가 연체자로 만들 수 있나요?", "gold": [{"rule_id": "installment_transactions_act", "section_contains": "제16조"}]}
+{"id": "dev-19", "industry": "gym", "question": "소비자원에 피해구제는 어떻게 신청해요?", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제55조"}]}
+{"id": "dev-20", "industry": "gym", "question": "피해구제를 신청하면 처리하는 데 며칠 걸려요?", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제58조"}]}
+{"id": "dev-21", "industry": "gym", "question": "분쟁조정 결과를 받고 답을 안 하면 어떻게 돼요?", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제67조"}]}
+{"id": "dev-22", "industry": "gym", "question": "소비자원에서 합의를 권하기도 하나요?", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제57조"}]}
+{"id": "dev-23", "industry": "gym", "question": "분쟁해결기준은 업체랑 약속한 게 따로 있어도 적용되나요?", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제16조"}]}
+{"id": "dev-24", "industry": "gym", "question": "계약 기간 중간에 해지할 수 있어요?", "gold": [{"rule_id": "door_to_door_sales_act", "section_contains": "제31조"}]}
+{"id": "dev-25", "industry": "gym", "question": "계속거래가 정확히 뭐예요?", "gold": [{"rule_id": "door_to_door_sales_act", "section_contains": "제2조"}]}
+{"id": "dev-26", "industry": "gym", "question": "공급받은 것보다 많이 낸 돈은 돌려줘야 하는 거죠?", "gold": [{"rule_id": "door_to_door_sales_act", "section_contains": "제32조"}]}
+{"id": "dev-27", "industry": "academy", "question": "학원을 시작 전에 취소하면 교습비를 다 돌려받나요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "본인 포기"}]}
+{"id": "dev-28", "industry": "academy", "question": "한 달짜리 수업을 3분의 1도 안 듣고 그만두면 얼마 돌려줘요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "1개월 이내"}]}
+{"id": "dev-29", "industry": "academy", "question": "수업을 절반 넘게 들었는데 환불되나요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "1개월 이내"}]}
+{"id": "dev-30", "industry": "academy", "question": "석 달치를 한꺼번에 냈는데 중간에 그만두면 어떻게 계산해요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "1개월 초과"}]}
+{"id": "dev-31", "industry": "academy", "question": "학원이 갑자기 수업을 못 하게 되면 환불 계산은요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "교습 불가"}]}
+{"id": "dev-32", "industry": "academy", "question": "독서실 자리를 쓰다가 그만두면 어떻게 돼요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "독서실"}]}
+{"id": "dev-33", "industry": "academy", "question": "인터넷 강의를 일부 들었으면 그만큼 빼고 주나요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "비고 2"}]}
+{"id": "dev-34", "industry": "academy", "question": "수업을 몇 시간 들었는지는 무엇을 기준으로 따져요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": "비고 1"}]}
+{"id": "dev-35", "industry": "gym", "question": "헬스장 근처에 주차할 곳이 있나요?", "gold": []}
+{"id": "dev-36", "industry": "gym", "question": "트레이너 자격증이 있는지 어떻게 확인해요?", "gold": []}
+{"id": "dev-37", "industry": "gym", "question": "운동하다 다치면 치료비는 누가 내요?", "gold": []}
+{"id": "dev-38", "industry": "gym", "question": "락커에 둔 신발을 잃어버렸어요.", "gold": []}
+{"id": "dev-39", "industry": "gym", "question": "회원권을 친구에게 넘길 수 있나요?", "gold": []}
+{"id": "dev-40", "industry": "gym", "question": "연말정산에서 헬스비 공제가 되나요?", "gold": []}
+{"id": "dev-41", "industry": "gym", "question": "샤워실 온수가 안 나와요.", "gold": []}
+{"id": "dev-42", "industry": "academy", "question": "학원 선생님이 마음에 안 드는데 바꿀 수 있나요?", "gold": []}
+{"id": "dev-43", "industry": "academy", "question": "교재를 잃어버리면 다시 받을 수 있어요?", "gold": []}
+{"id": "dev-44", "industry": "academy", "question": "학원 차량 시간을 바꾸고 싶어요.", "gold": []}
+{"id": "dev-45", "industry": "gym", "question": "PT 수업 시간을 아침으로 옮길 수 있나요?", "gold": []}
+{"id": "dev-46", "industry": "academy", "question": "성적이 안 오르면 어떻게 해요?", "gold": []}
