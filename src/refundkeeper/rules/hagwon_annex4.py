@@ -24,6 +24,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field, model_validator
 
+from refundkeeper.money import won
 from refundkeeper.schemas.result import ResultKind, RuleResult
 
 RULE_ID = "hagwon_decree_annex4"
@@ -88,16 +89,16 @@ def _month_basis(inp: HagwonInputs, fee: Decimal) -> tuple[list[tuple[str, Decim
     """1개월 이내 기준으로 fee 에 대한 반환금액 후보를 돌려준다. 경계에서는 후보가 둘이다."""
     if inp.provider is Provider.STUDY_ROOM:
         amount = fee - inp.daily_fee * inp.used_days
-        return [("", amount)], f"{fee} − {inp.daily_fee}×{inp.used_days}"
+        return [("", amount)], f"{won(fee)} − {won(inp.daily_fee)}×{inp.used_days}일"
     elapsed, total = inp.elapsed_lesson_hours, inp.total_lesson_hours
     frac = f"{elapsed}/{total}"
     # 비율을 나눗셈으로 비교하면 1/3 같은 경계가 정밀도에 좌우되므로 곱셈으로 정확히 비교한다.
     if elapsed * 3 < total:
-        return [("", fee * 2 / 3)], f"{fee}×2/3 (경과 {frac} < 1/3)"
+        return [("", fee * 2 / 3)], f"{won(fee)}×2/3 (경과 {frac} < 1/3)"
     if elapsed * 3 == total:
         return [("1/3 경과 전 구간", fee * 2 / 3), ("1/3 경과 후 구간", fee / 2)], f"경과 {frac} = 정확히 1/3"
     if elapsed * 2 < total:
-        return [("", fee / 2)], f"{fee}×1/2 (경과 {frac}, 1/3 초과 1/2 미만)"
+        return [("", fee / 2)], f"{won(fee)}×1/2 (경과 {frac}, 1/3 초과 1/2 미만)"
     if elapsed * 2 == total:
         return [("1/2 경과 전 구간", fee / 2), ("1/2 경과 후 구간", Decimal(0))], f"경과 {frac} = 정확히 1/2"
     return [("", Decimal(0))], f"없음 (경과 {frac} > 1/2)"
@@ -107,7 +108,7 @@ def calculate_annex4(inp: HagwonInputs, *, rounding: str, rounding_mode_name: st
                      kind: ResultKind) -> RuleResult:
     """kind 는 호출자(엔진)가 적용 요건 판정 결과에 따라 지정한다."""
     paid = inp.paid
-    inputs = {"납부액(이미 납부한 교습비등)": str(paid), "반환사유": inp.reason.value, "사업자 유형": inp.provider.value,
+    inputs = {"납부액(이미 납부한 교습비등)": won(paid), "반환사유": inp.reason.value, "사업자 유형": inp.provider.value,
               "교습 시작": "후" if inp.started else "전"}
     notes: list[str] = []
     candidates: list[tuple[str, Decimal]]
@@ -115,7 +116,7 @@ def calculate_annex4(inp: HagwonInputs, *, rounding: str, rounding_mode_name: st
     if inp.reason is not Reason.LEARNER_WITHDRAWAL:
         inputs.update({"교습기간 일수": str(inp.period_days), "경과 일수": str(inp.elapsed_days)})
         candidates = [("", paid - paid / inp.period_days * inp.elapsed_days)]
-        formula = (f"납부액 − (납부액 ÷ 교습기간 일수 × 경과 일수) = {paid} − ({paid} ÷ {inp.period_days} × {inp.elapsed_days})")
+        formula = (f"납부액 − (납부액 ÷ 교습기간 일수 × 경과 일수) = {won(paid)} − ({won(paid)} ÷ {inp.period_days} × {inp.elapsed_days})")
         notes.append("일할계산을 납부액÷교습기간 일수로 보았습니다. 이 해석과 일수를 세는 방식은 확인이 필요합니다.")
     elif not inp.started:
         candidates, formula = [("", paid)], "시작 전 납부액 전액"
@@ -127,15 +128,15 @@ def calculate_annex4(inp: HagwonInputs, *, rounding: str, rounding_mode_name: st
         month, detail = _month_basis(inp, inp.reason_month_fee)
         other = inp.other_months_fee
         candidates = [(label, amount + other) for label, amount in month]
-        formula = f"교습기간 1개월 초과: [사유 발생 월 {detail}] + 나머지 월 {other}"
-        inputs.update({"교습기간": "1개월 초과", "사유 발생 월 교습비등": str(inp.reason_month_fee),
-                       "나머지 월 교습비등 합계": str(other)})
+        formula = f"교습기간 1개월 초과: [사유 발생 월 {detail}] + 나머지 월 {won(other)}"
+        inputs.update({"교습기간": "1개월 초과", "사유 발생 월 교습비등": won(inp.reason_month_fee),
+                       "나머지 월 교습비등 합계": won(other)})
         notes.append("'나머지 월'이 어느 달인지는 호출자가 정해 넘긴 합계를 그대로 썼습니다. 확인이 필요합니다.")
 
     if inp.remote_lesson_amount:
         candidates = [(label, amount - inp.remote_lesson_amount) for label, amount in candidates]
-        formula += f" − 원격교습 실제 수강 금액 {inp.remote_lesson_amount}"
-        inputs["원격교습 실제 수강 금액"] = str(inp.remote_lesson_amount)
+        formula += f" − 원격교습 실제 수강 금액 {won(inp.remote_lesson_amount)}"
+        inputs["원격교습 실제 수강 금액"] = won(inp.remote_lesson_amount)
 
     res = RuleResult(rule_id=RULE_ID, rule_version=rule_version, kind=kind, clause=inp.reason.value,
                      rounding_note=f"원 미만 처리 기준 확인 필요. 화면 표시에는 {rounding_mode_name} 설정 적용.",

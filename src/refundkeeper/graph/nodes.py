@@ -38,6 +38,7 @@ from refundkeeper.extract.vlm import (
     ExtractionChoice, GatedVlm, MaskingNotConfirmed, RawExtraction, VlmAdapter, cli_model_label, require_masking,
 )
 from refundkeeper.graph.state import GraphState, Issue, Snapshot, UserFacts, UserReply
+from refundkeeper.money import josa, won
 from refundkeeper.rules.applicability import ApplicabilityFacts, Industry, ReturnReason, check_applicability
 from refundkeeper.evidence.log import EvidenceLogEntry, make_entry
 from refundkeeper.rules.deadline import build_deadline_info
@@ -588,7 +589,7 @@ def reconcile(state: GraphState) -> dict:
             case.paid_amount = Field(value=None, status=FieldStatus.CONFLICT, evidence=paid.evidence)
         issues.append(Issue(
             field="paid_amount", kind="confirm_payment_transactions", blocking=True,
-            message=f"영수증에 {', '.join(ambiguities)}이(가) 보입니다. 같은 회원권의 실제 결제액을 확인해 주세요.",
+            message=f"영수증에 {josa(', '.join(ambiguities), '이', '가')} 보입니다. 같은 회원권의 실제 결제액을 확인해 주세요.",
             candidates=_field_candidates("paid_amount", paid),
             unblock=("회원권에 해당하는 승인·취소 내역과 영수증을 확인해 주세요. 할부 회차를 별도 결제로 합치지 마세요. "
                      "직접 입력한 금액은 가정으로 표시됩니다.")))
@@ -598,7 +599,7 @@ def reconcile(state: GraphState) -> dict:
                  {"source": "계약서 할인가", "value": str(disc.value)}]
         case.paid_amount = Field(value=None, status=FieldStatus.CONFLICT, evidence=paid.evidence + disc.evidence)
         issues.append(Issue(field="paid_amount", kind="conflict", candidates=cands,
-                            message=f"계약서 할인가({disc.value}원)와 영수증 결제액({paid.value}원)이 달라 금액을 확정하지 않았습니다.",
+                            message=f"계약서 할인가({won(disc.value)})와 영수증 결제액({won(paid.value)})이 달라 금액을 확정하지 않았습니다.",
                             unblock="결제 금액을 하나로 확인(증빙 추가 또는 값 수정)하면 다시 계산할 수 있습니다."))
     start, end, days = case.contract_start, case.contract_end, case.contract_days
     # 사용자가 종료일을 별도로 확인한 뒤에도 계약서의 기존 총 일수가 맞지 않으면 일수를 다시 묻는다.
@@ -627,7 +628,7 @@ def reconcile(state: GraphState) -> dict:
                                 unblock="선택한 방식으로 남은 문서의 추출을 완료하면 다시 계산할 수 있습니다."))
         else:
             issues.append(Issue(field="masking", kind="masking_unconfirmed",
-                                message=f"마스킹 확인 전이라 외부 추출을 하지 않은 문서가 있습니다: {sorted(state['pending_doc_ids'])}",
+                                message=f"마스킹 확인 전이라 외부 추출을 하지 않은 문서가 {len(state['pending_doc_ids'])}건 있습니다.",
                                 unblock="마스킹 결과를 확인(승인)하면 추출을 진행해 다시 계산할 수 있습니다."))
     period = period_type_of(case, facts)
     start_issue = _start_date_question(case, period)
@@ -656,22 +657,24 @@ def reconcile(state: GraphState) -> dict:
         f = getattr(case, name)
         if f.status is FieldStatus.MISSING:
             cands = []
-            msg = f"{label}을(를) 확인할 증빙이 없습니다."
+            msg = f"{josa(label, '을', '를')} 확인할 증빙이 없습니다."
             if name == "paid_amount" and disc.value is not None:
                 cands = [{"source": "계약서 할인가(참고, 결제 증빙 아님)", "value": str(disc.value)}]
-                msg = f"영수증 등 결제 증빙이 없어 결제액을 확정할 수 없습니다(계약서 할인가 {disc.value}원은 참고값)."
+                msg = f"영수증 등 결제 증빙이 없어 결제액을 확정할 수 없습니다(계약서 할인가 {won(disc.value)}은 참고값)."
             issues.append(Issue(field=name, kind="missing", message=msg, candidates=cands,
-                                unblock=f"{label}을(를) 확인할 증빙을 추가하거나 값을 입력하면 다시 계산할 수 있습니다."))
+                                unblock=f"{josa(label, '을', '를')} 확인할 증빙을 추가하거나 값을 입력하면 다시 계산할 수 있습니다."))
         elif f.status is FieldStatus.CONFLICT:
             opened = next((c for c in state.get("value_conflicts", []) if c["field"] == name), None)
             message = f"{label}의 값이 증빙(quote)과 일치하지 않거나 서로 다른 값이 있어 확정하지 않았습니다."
             if opened:
-                message = (f"{label}이(가) 증빙에서는 {', '.join(opened['evidence'])}인데 알려 주신 값은 {opened['user']}로 서로 달라 확정하지 않았습니다. "
-                           f"증빙 값이 맞으면 그 값을, 알려 주신 값이 맞으면 {opened['user']}을(를) 다시 입력해 주세요(이 경우 증빙과 다른 값으로 가정해 계산하고 그렇게 표시합니다).")
+                shown = (lambda v: won(v)) if name == "paid_amount" else str
+                said = shown(opened["user"])
+                message = (f"{josa(label, '이', '가')} 증빙에서는 {', '.join(shown(v) for v in opened['evidence'])}인데 알려 주신 값은 {said}이라 서로 달라 확정하지 않았습니다. "
+                           f"증빙 값이 맞으면 그 값을, 알려 주신 값이 맞으면 {josa(said, '을', '를')} 다시 입력해 주세요(이 경우 증빙과 다른 값으로 가정해 계산하고 그렇게 표시합니다).")
             issues.append(Issue(field=name, kind="conflict",
                                 candidates=_field_candidates(name, f),
                                 message=message,
-                                unblock=f"{label}을(를) 하나로 확인하면 다시 계산할 수 있습니다."))
+                                unblock=f"{josa(label, '을', '를')} 하나로 확인하면 다시 계산할 수 있습니다."))
     # 해지 도달 증빙: 계산을 막지는 않지만(요청일 기준으로 진행 가능) 사용자가 선택할 수 있게 묻는다.
     arrived = case.termination_arrived_at
     if arrived.status is FieldStatus.CONFLICT:
@@ -993,7 +996,8 @@ def make_compute(deps: Deps):
         res.notes.extend(plan.notes)
         res.recompute_conditions.extend(plan.recompute_conditions)
         # TODO(질문): 반환사유 발생일을 해지 요청일로 볼지 도달일로 볼지는 법적으로 정하지 않았다. 두 기준을 모두 계산해 보여준다.
-        res.notes.append(f"반환사유 발생일 기준: {basis}(법적으로 어느 날짜가 맞는지는 확인 필요, TODO).")
+        named = {"requested_at": "해지 요청일", "arrived_at": "해지 도달일"}[basis]
+        res.notes.append(f"반환사유 발생일 기준: {named}. 어느 날짜가 맞는지는 법적으로 정하지 않았으니 증빙에서 확인해 주세요.")
         if basis_note:
             res.notes.append(basis_note)
         # 가정 입력이 있으면 공식 값으로 나가지 못한다. 설정이 사용자 진술 기반 서비스 기간으로 분모를 골랐다면 그것도 가정이다.
@@ -1055,7 +1059,7 @@ def verify_result(state: GraphState) -> dict:
         res.amount_exact = res.amount_rounded = None
         res.reference_amount_exact = res.reference_amount_rounded = None
         res.status = "VERIFICATION_FAILED"
-        res.missing_facts.append(f"계산 결과 검증 실패: {failed}")
+        res.missing_facts.append("계산 결과가 사후 검증을 통과하지 못해 금액을 내지 않았습니다. 증빙의 값을 확인해 주세요.")
     return {"result": res, "verification": {"ok": not failed, "checks": [{"name": n, "ok": ok} for n, ok in checks]},
             "events": [_ev("verify_result", "통과" if not failed else f"실패: {failed}")]}
 

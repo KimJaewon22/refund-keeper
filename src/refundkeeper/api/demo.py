@@ -41,6 +41,7 @@ from refundkeeper.graph.build import build_graph
 from refundkeeper.graph.nodes import Deps, _fingerprints
 from refundkeeper.graph.runner import CaseRunner, RunOutcome
 from refundkeeper.graph.state import Issue, Snapshot, UserReply
+from refundkeeper.money import won
 from refundkeeper.rules.applicability import SPECIAL_CONDITIONS, Industry, ReturnReason
 from refundkeeper.evidence.checklist import Checklist, snapshot_checklist
 from refundkeeper.evidence.log import EvidenceLogEntry, chronological
@@ -89,6 +90,13 @@ class MaskReview(BaseModel):
 
 
 class WebSnapshot(Snapshot):
+    @computed_field
+    @property
+    def variant_amounts(self) -> dict[str, dict[str, str]]:
+        """기준별 금액의 표시 문자열. 원 미만 처리를 서버에서 적용한다."""
+        return {"date_basis": {key: won(value) for key, value in self.result.date_basis_variants.items()},
+                "policy": {key: won(value) for key, value in self.result.policy_variants.items()}}
+
     @computed_field
     @property
     def seller_gap(self) -> Decimal | None:

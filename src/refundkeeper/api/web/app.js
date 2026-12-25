@@ -60,6 +60,12 @@ function el(tag, text, className) {
   return node;
 }
 
+function withRo(word) {
+  // 받침이 없거나 ㄹ 받침이면 '로', 그 밖에는 '으로'
+  const final = (word.charCodeAt(word.length - 1) - 0xac00) % 28;
+  return `${word}${final === 0 || final === 8 ? '로' : '으로'}`;
+}
+
 function won(value) {
   if (value == null) return '확인 필요';
   const [integer, fraction] = String(value).split('.');
@@ -123,7 +129,7 @@ function ruleDetails(rule) {
   if (inputs.length) nodes.push(keyValues(inputs));
   if (rule.rounding_note) nodes.push(el('p', rule.rounding_note, 'hint'));
   (rule.notes ?? []).forEach((note) => nodes.push(el('p', note, 'hint')));
-  if (rule.assumed_inputs?.length) nodes.push(el('p', `가정 입력 · ${rule.assumed_inputs.join(', ')}`, 'hint'));
+  if (rule.assumed_inputs?.length) nodes.push(el('p', `가정 입력 · ${rule.assumed_inputs.map((name) => FIELD_LABELS[name] ?? '가입 혜택').join(', ')}`, 'hint'));
   if (rule.missing_facts?.length) {
     nodes.push(el('p', '부족한 사실', 'subhead'), textList(rule.missing_facts.map(privacyNotice)));
   }
@@ -134,10 +140,10 @@ function ruleDetails(rule) {
 }
 
 // 날짜·정책 기준별 금액 행. 비교 화면과 상세 영역이 같은 데이터를 쓴다(서버가 계산한 값만 표시, 화면에서 계산하지 않는다).
-function variantRows(rule) {
+function variantRows(snapshot) {
   return [
-    ...Object.entries(rule?.date_basis_variants ?? {}).map(([k, v]) => [`${BASIS[k] ?? k} 기준`, `${won(v)} (원 미만 처리 전)`]),
-    ...Object.entries(rule?.policy_variants ?? {}).map(([k, v]) => [`${POLICY[k] ?? k} 정책`, `${won(v)} (원 미만 처리 전)`]),
+    ...Object.entries(snapshot?.variant_amounts?.date_basis ?? {}).map(([k, v]) => [`${BASIS[k] ?? k} 기준`, v]),
+    ...Object.entries(snapshot?.variant_amounts?.policy ?? {}).map(([k, v]) => [`${POLICY[k] ?? k} 정책`, v]),
   ];
 }
 
@@ -177,7 +183,7 @@ function renderComparison(snapshot) {
   );
 
   // 해지일 산입 기준 등으로 금액이 달라지면 주된 금액 아래에 같은 수준으로 병기한다(확정된 하나의 금액처럼 보이지 않게).
-  const rows = variantRows(rule);
+  const rows = variantRows(snapshot);
   if (new Set(rows.map((row) => row[1])).size > 1) {   // 기준을 바꿔도 금액이 같으면(예: 이용 개시 전) 병기하지 않는다
     $('#amounts').append(el('p', '날짜 기준에 따라 달라지는 금액', 'subhead'), keyValues(rows),
       el('p', '어느 기준이 맞는지는 확인이 필요해요. 사업자에게 적용 기준을 확인해 달라고 요청할 수 있어요.', 'hint'));
@@ -211,7 +217,7 @@ function renderDetails(snapshot) {
     (seller.candidates ?? []).forEach((c) => {
       body.push(el('p', c.formula, 'formula'));
       const inputs = Object.entries(c.inputs ?? {});
-      if (inputs.length) body.push(keyValues(inputs));
+      if (inputs.length) body.push(keyValues(inputs.map(([k, v]) => [k, MONEY_INPUTS.has(k) ? won(v) : v])));
     });
     blocks.push(section('사업자 안내 금액의 근거', ...body));
   }
@@ -223,7 +229,7 @@ function renderDetails(snapshot) {
     const nodes = ruleDetails(rule);
     if (nodes.length) blocks.push(section(rule.kind === 'reference_only' ? '참고용 산식과 입력값 (행정예고안)' : '공식 기준 산식과 입력값', ...nodes));
     if (rule.reference_basis) blocks.push(section('참고 금액의 출처와 한계', el('p', rule.reference_basis)));
-    const variants = variantRows(rule);
+    const variants = variantRows(snapshot);
     const deadlines = Object.entries(snapshot?.deadlines ?? {}).filter(([, info]) => info.legal_due_date);
     if (variants.length || deadlines.length) {
       const nodes = [];
@@ -283,6 +289,8 @@ function renderDetails(snapshot) {
   addExtractionDetails(blocks, snapshot ?? currentCase);
   $('#details').replaceChildren(...blocks);
 }
+
+const MONEY_INPUTS = new Set(['결제액', '이용료 기준액', '이용료 공제', '위약금', '기타 공제']);
 
 const FIELD_LABELS = {
   paid_amount: '결제액', list_price: '정상가', discounted_price: '할인가', seller_deductions: '사업자 공제 합계',
@@ -1004,7 +1012,7 @@ async function confirmIndustry() {
   const finish = () => { checkedKey = confirmKey(); panel.hidden = true; $('#upload-form').requestSubmit(); };
   const quoteOf = (candidate) => candidate.matched.slice(0, 2).map((m) => `"${m.quote}"`).join(', ');
   const choices = guess.candidates.filter((c) => GUESS_VALUE[c.industry] !== 'academy' || hagwonConfig).map((c) => {
-    const button = el('button', `${GUESS_LABEL[c.industry]}(으)로 분석하기`, 'btn btn-primary');
+    const button = el('button', `${withRo(GUESS_LABEL[c.industry])} 분석하기`, 'btn btn-primary');
     button.type = 'button';
     button.onclick = () => choose(() => { $('#fact-industry').value = GUESS_VALUE[c.industry]; renderIndustryNotice(); });
     const item = el('li');

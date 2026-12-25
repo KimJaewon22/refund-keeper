@@ -12,6 +12,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field
 
+from refundkeeper.money import won
 from refundkeeper.rules.promotion_days import (
     CONVENTION_NOTE, paid_days_when_total_includes_service, total_days_when_paid_excludes_service,
 )
@@ -95,12 +96,12 @@ def plan_promotions(promotions: list[Promotion], *, is_term: bool, start: date |
                     plan.headline_total_days = other
                     plan.headline_user_stated = any(p.status is FieldStatus.USER_STATED for p in service)
                     plan.total_days_alternatives[official_label] = total_days
-                    plan.notes.append(f"설정(service_period_denominator={chosen})에 따라 총 이용일수 {other}일을 분모로 계산했습니다. "
-                                      f"계약서 값 {total_days}일을 쓰면 {official_label} 기준 변형이 됩니다. {CONVENTION_NOTE}.")
+                    plan.notes.append(f"설정에 따라 총 이용일수 {other}일을 분모로 계산했습니다. "
+                                      f"계약서 값 {total_days}일을 쓴 금액은 함께 표시합니다. {CONVENTION_NOTE}.")
                 else:
                     plan.total_days_alternatives[other_label] = other
                     plan.notes.append(f"서비스 기간 {months}개월: 계약서 총 이용일수 {total_days}일은 서비스 기간을 {basis} 것으로 보아 "
-                                      f"공식 금액에 반영했습니다. 반대로 보면({other_label}) 총 이용일수는 {other}일입니다. "
+                                      f"공식 금액에 반영했습니다. 반대로 보면 총 이용일수는 {other}일입니다. "
                                       f"{CONVENTION_NOTE}. 어느 쪽이 맞는지는 확인이 필요합니다.")
     elif by_type[T.SERVICE_PERIOD]:
         plan.notes.append("서비스 기간이 있으나 개월 수가 확인되지 않아 계산에 반영하지 않았습니다.")
@@ -113,8 +114,8 @@ def plan_promotions(promotions: list[Promotion], *, is_term: bool, start: date |
             plan.notes.append(f"페이백·캐시백이 있으나 {_WHY[why]} 계산에 반영하지 않았습니다.")
         elif payback_treatment != "ignore" and fee is not None and Decimal(0) < amount <= fee:
             plan.fee_alternatives["payback_deducted"] = fee - amount
-            plan.notes.append(f"페이백·캐시백 {amount}원: 실질 결제액으로 볼지는 확인이 필요해, 결제액에서 뺀 경우의 금액을 "
-                              "변형(payback_deducted)으로 함께 표시했습니다. 공식 금액은 영수증 결제액 기준입니다.")
+            plan.notes.append(f"페이백·캐시백 {won(amount)}: 실질 결제액으로 볼지는 확인이 필요해, 결제액에서 뺀 경우의 금액을 "
+                              "함께 표시했습니다. 공식 금액은 영수증 결제액 기준입니다.")
 
     # 사은품: 사업자가 가치를 공제하려 할 수 있다. 공제 가능 여부는 확인이 필요해 공제하지 않은 금액을 공식 값으로 둔다.
     gifts = by_type[T.GIFT]
@@ -124,11 +125,11 @@ def plan_promotions(promotions: list[Promotion], *, is_term: bool, start: date |
             plan.notes.append(f"사은품이 있으나 {_WHY[why]} 계산에 반영하지 않았습니다. 사업자가 공제를 주장하면 금액 근거를 요청하세요.")
         elif gift_deduction != "disallow":
             plan.gift_value = value
-            plan.notes.append(f"사은품 {value}원: 환불액에서 공제할 수 있는지는 확인이 필요해 공제하지 않은 금액을 공식 값으로 두고, "
-                              "공제했을 때의 금액을 변형(gift_value_deducted)으로 표시했습니다.")
+            plan.notes.append(f"사은품 {won(value)}: 환불액에서 공제할 수 있는지는 확인이 필요해 공제하지 않은 금액을 공식 값으로 두고, "
+                              "공제했을 때의 금액을 함께 표시했습니다.")
 
     for p in by_type[T.FREE_SERVICE]:
-        what = f"{p.sessions}회" if p.sessions else (f"{p.amount}원" if p.amount else "수량 미확인")
+        what = f"{p.sessions}회" if p.sessions else (won(p.amount) if p.amount else "수량 미확인")
         plan.notes.append(f"무료 서비스({what}): 환불액 산식에 반영하는 방법이 확인되지 않아 계산에 넣지 않았습니다.")
     if by_type[T.LIST_PRICE_DISCOUNT]:
         plan.notes.append("정상가 대비 할인이 있습니다. 공식 금액은 실제 결제액 기준입니다. 사업자가 정상가를 기준으로 공제했다면 "

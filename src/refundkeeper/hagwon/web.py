@@ -19,6 +19,7 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field, ValidationError
 
+from refundkeeper.money import won
 from refundkeeper.api.uploads import UploadError, UploadStore
 from refundkeeper.assistant.subscription_cli import CliFailure, SubscriptionCli
 from refundkeeper.config import Settings
@@ -95,10 +96,6 @@ class CaseState(BaseModel):
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-
-def _won(value) -> str:
-    return f"{int(Decimal(str(value))):,}원"
 
 
 def _validate_answer(key: str, value: str) -> None:
@@ -550,8 +547,8 @@ def followups(report: HagwonReport, comparison: dict | None) -> list[dict]:
                     "answer": "납부액·총 교습시간·이미 수강한 교습시간이 달라지면 금액도 달라져요. 새 증빙이 지금 쓴 값과 다르면 어느 쪽이 맞는지 다시 물어요."})
         if comparison and comparison["direction"] != "same":
             out.append({"question": "학원이 안내한 금액과 왜 다른가요?",
-                        "answer": f"학원 안내 {_won(comparison['seller_amount'])}과 계산값 {_won(comparison['computed_amount'])}의 차이는 "
-                                  f"{_won(abs(Decimal(comparison['gap'])))}이에요. 차이의 이유는 이 도구가 알 수 없어요. "
+                        "answer": f"학원 안내 {won(comparison['seller_amount'])}과 계산값 {won(comparison['computed_amount'])}의 차이는 "
+                                  f"{won(abs(Decimal(comparison['gap'])))}이에요. 차이의 이유는 이 도구가 알 수 없어요. "
                                   "학원에 산정 근거(경과 교습시간 기준·공제 항목)를 서면으로 물어보는 요청문 초안을 써 보세요."})
         out.append({"question": "언제까지 돌려받아야 하나요?",
                     "answer": "학원법 시행령 제18조제3항은 반환사유 발생일부터 5일 이내 반환하도록 정하고 있어요(조문 원문을 확인한 뒤 사용하세요)."})
@@ -609,10 +606,10 @@ def counseling_summary(report: HagwonReport, state: CaseState, evidence: list[di
         lines.append(f"- {note}")
     lines.append("")
     if report.decision == "COMPLETE" and report.result is not None:
-        lines.append(f"- 별표 4 기준으로 코드가 계산한 반환 금액: {_won(report.result.amount_rounded)}")
+        lines.append(f"- 별표 4 기준으로 코드가 계산한 반환 금액: {won(report.result.amount_rounded)}")
         lines.append(f"- 계산식: {report.result.formula}")
         if comparison:
-            lines.append(f"- 학원이 안내한 금액: {_won(comparison['seller_amount'])} (차이 {_won(abs(Decimal(comparison['gap'])))})")
+            lines.append(f"- 학원이 안내한 금액: {won(comparison['seller_amount'])} (차이 {won(abs(Decimal(comparison['gap'])))})")
     else:
         lines.append("- 금액은 계산하지 못했습니다(보류 또는 안내 범위).")
         for message in report.messages[:4]:

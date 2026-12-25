@@ -5,6 +5,7 @@ settings.hagwon_enabled 가 꺼져 있으면 호출을 거부한다(독립 비�
 """
 from dataclasses import dataclass, field
 
+from refundkeeper.money import josa
 from refundkeeper.config import Settings
 from refundkeeper.extract.hagwon_facts import build_hagwon_facts
 from refundkeeper.extract.hagwon_pipeline import verify_hagwon_items
@@ -92,9 +93,9 @@ def _disagreement_questions(rec: Reconciled) -> list[dict]:
         listed = " / ".join(f"{c['display']}({c['source']})" for c in item.candidates)
         stated = ""
         if item.user_value:
-            stated = f" 알려 주신 {display(item.field, item.user_value)}은(는) 어느 증빙과도 같지 않아 쓰지 않았어요."
+            stated = f" 알려 주신 {josa(display(item.field, item.user_value), '은', '는')} 어느 증빙과도 같지 않아 쓰지 않았어요."
         out.append({"field": item.field, "answer_type": "text", "choices": [],
-                    "question": f"{label(item.field)}이(가) 증빙마다 달라요: {listed}.{stated} 위 값 중 맞는 값을 입력하거나, 정정된 증빙을 올려 주세요.",
+                    "question": f"{josa(label(item.field), '이', '가')} 증빙마다 달라요: {listed}.{stated} 위 값 중 맞는 값을 입력하거나, 정정된 증빙을 올려 주세요.",
                     "why": "증빙끼리 다른 값은 말씀만으로 바꾸지 않고, 증빙에 있는 값 중에서만 고르게 해요."})
     return out
 
@@ -107,7 +108,7 @@ def _conflict_questions(rec: Reconciled) -> list[dict]:
             "field": f"resolve:{conflict.field}", "answer_type": "choice", "choices": [CHOICE_EVIDENCE, CHOICE_USER],
             "choice_labels": {CHOICE_EVIDENCE: f"증빙의 값({info['evidence_display']})이 맞아요",
                               CHOICE_USER: f"제가 알려 드린 값({info['user_display']})이 맞아요"},
-            "question": f"{info['label']}이(가) 증빙에서는 {info['evidence_display']}, 직접 알려 주신 값은 {info['user_display']}로 서로 달라요. 어느 쪽이 맞나요?",
+            "question": f"{josa(info['label'], '이', '가')} 증빙에서는 {info['evidence_display']}, 직접 알려 주신 값은 {info['user_display']}로 서로 달라요. 어느 쪽이 맞나요?",
             "why": "서로 다른 값이 있으면 금액을 확정하지 않고, 고르신 값과 출처를 기록해 둬요."})
     return out
 

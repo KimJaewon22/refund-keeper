@@ -15,6 +15,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field, model_validator
 
+from refundkeeper.money import won
 from refundkeeper.schemas.result import ResultKind, RuleResult
 
 RULE_ID = "gym_annex3_2"
@@ -65,13 +66,14 @@ def calculate_annex3_2(inp: AnnexInputs, *, rounding: str, rounding_mode_name: s
     """kind 는 호출자(엔진)가 적용 요건 판정 결과에 따라 지정한다."""
     fee = inp.fee
     penalty = fee * PENALTY_RATE
-    inputs = {"이용료": str(fee), "위약금(10%)": str(penalty), "조항": inp.clause.value,
+    paid, fine = won(fee, rounding), won(penalty, rounding)
+    inputs = {"이용료": paid, "위약금(10%)": fine, "조항": inp.clause.value,
               "이용개시": "이후" if inp.started else "전"}
     sign = "−" if inp.clause is Clause.GA else "+"
 
     if not inp.started:
         base = fee
-        formula = f"이용료 {sign} 위약금 = {fee} {sign} {penalty}"
+        formula = f"이용료 {sign} 위약금 = {paid} {sign} {fine}"
     else:
         if inp.period_type is PeriodType.TERM:
             used_part = fee * inp.elapsed_days / inp.total_days
@@ -82,7 +84,7 @@ def calculate_annex3_2(inp: AnnexInputs, *, rounding: str, rounding_mode_name: s
             inputs.update({"이용횟수": str(inp.used_sessions), "총 횟수": str(inp.total_sessions)})
             frac = f"{inp.used_sessions}/{inp.total_sessions}"
         base = fee - used_part
-        formula = f"[이용료 − 이용료×{frac}] {sign} 위약금 = [{fee} − {fee}×{frac}] {sign} {penalty}"
+        formula = f"[이용료 − 이용료×{frac}] {sign} 위약금 = [{paid} − {paid}×{frac}] {sign} {fine}"
 
     exact = base - penalty if inp.clause is Clause.GA else base + penalty
     rounded = exact.quantize(Decimal("1"), rounding=rounding)

@@ -5,6 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from refundkeeper.money import whole_won
 from refundkeeper.rules.day_count import DayCountPolicy, elapsed_days
 from refundkeeper.rules.applicability import Industry
 from refundkeeper.rules.gym_annex3_2 import PeriodType
@@ -129,10 +130,10 @@ def _search(case: Case, period: PeriodType | None, refund: Decimal, items: list[
                         continue
                     amount = fee - usage - penalty - extra
                     if amount == refund:
-                        inputs = {"결제액": str(fee), "이용료 기준액": str(base),
-                                  "이용분": f"{used}/{total}", "이용료 공제": str(usage),
-                                  "위약금률": f"{rate * 100:f}%", "위약금": str(penalty),
-                                  "기타 공제": str(extra)}
+                        inputs = {"결제액": str(whole_won(fee)), "이용료 기준액": str(whole_won(base)),
+                                  "이용분": f"{used}/{total}", "이용료 공제": str(whole_won(usage)),
+                                  "위약금률": f"{rate * 100:f}%", "위약금": str(whole_won(penalty)),
+                                  "기타 공제": str(whole_won(extra))}
                         if basis != CONTRACT_BASIS:   # 서비스 기간을 반영한 대체 분모로 재현된 후보에만 기준을 밝힌다
                             inputs[BASIS_KEY] = basis
                         matches.append(Candidate(formula=f"결제액 − {name}×이용분 − {penalty_name}×후보율 − 기타 공제",

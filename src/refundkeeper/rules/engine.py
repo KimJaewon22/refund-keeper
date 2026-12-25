@@ -120,7 +120,7 @@ def evaluate_gym_refund(facts: ApplicabilityFacts, calc: CalcFacts, settings: Se
             except ValueError:
                 pass  # 해당 정책에서는 입력이 일관되지 않음(예: 경과일수가 총일수 초과) — 변형 생략
         if len(set(res.policy_variants.values())) > 1:
-            res.notes.append("일수 산정 방식에 따라 금액이 달라집니다(policy_variants 참고). 어느 방식이 맞는지는 확인이 필요합니다.")
+            res.notes.append("일수를 세는 방식에 따라 금액이 달라집니다. 계약서에서 일수 계산 기준을 확인해 주세요. 어느 방식이 맞는지는 정하지 않았습니다.")
     res.date_basis = calc.date_basis
     if calc.period_type is PeriodType.TERM and calc.reason_date_alternatives:
         for label, d in calc.reason_date_alternatives.items():  # 같은 일수 정책으로 날짜 기준만 바꿔 계산
@@ -131,7 +131,7 @@ def evaluate_gym_refund(facts: ApplicabilityFacts, calc: CalcFacts, settings: Se
                 pass
         if len(set(res.date_basis_variants.values())) > 1:
             res.notes.append("반환사유 발생일을 해지 요청일로 보느냐 도달일로 보느냐에 따라 금액이 달라집니다"
-                             "(date_basis_variants 참고). 어느 날짜가 맞는지는 확인이 필요합니다(TODO).")
+                             ". 계약서와 증빙에서 날짜 기준을 확인해 주세요. 어느 날짜가 맞는지는 정하지 않았습니다.")
     if calc.period_type is PeriodType.TERM and calc.total_days_alternatives:
         # 총 이용일수만 바꾸고 일수 정책·날짜 기준은 현재 값 그대로 둔다(변형끼리 조합하지 않는다).
         for label, total in calc.total_days_alternatives.items():
@@ -142,12 +142,12 @@ def evaluate_gym_refund(facts: ApplicabilityFacts, calc: CalcFacts, settings: Se
                 # 조용히 건너뛰지 않는다. 대표 원인은 경과일수가 총일수를 넘는 경우(예: 서비스 기간 안에서 해지)이고,
                 # 다른 이유의 입력 불일치도 원문 메시지와 함께 알린다.
                 res.notes.append(f"프로모션 변형 '{label}'(총 {total}일)은 입력이 일관되지 않아 계산하지 않았습니다"
-                                 f"(경과일수가 총 이용일수를 넘어서는 경우 등): {e}")
+                                 f"(경과일수가 총 이용일수를 넘어서는 경우 등). {_inconsistent_input_message(e)}")
     same_day = (calc.usage_start_date if calc.period_type is PeriodType.TERM else calc.first_use_date)
     if calc.reason_date and calc.reason_date == same_day:
         res.notes.append("당일 해지: 개시 후 분기 적용(법령 용어 관행 기준, 확인 필요)")
     if src.effective_from is None:
-        res.notes.append("시행일 미확인(TODO): 법령 시행일 정보는 아직 등록되지 않았습니다.")
+        res.notes.append("법령의 시행일 정보가 아직 등록되지 않았습니다. 시행일을 따로 확인해 주세요.")
     res.notes.extend(n.message for n in app.notes)
     return app, res
 
@@ -155,12 +155,20 @@ def evaluate_gym_refund(facts: ApplicabilityFacts, calc: CalcFacts, settings: Se
 ASSUMPTION_LABEL = "현재 가정으로 계산한 금액"
 
 
+_INPUT_LABELS = {
+    "paid_amount": "결제액", "contract_start": "이용 시작일", "contract_days": "총 이용일수",
+    "contract_sessions": "총 이용횟수", "used_sessions": "이용한 횟수", "termination_requested_at": "해지 요청 일시",
+    "termination_arrived_at": "해지 도달 일시", "promotions": "가입 혜택",
+}
+
+
 def mark_assumptions(res: RuleResult, assumed_inputs: list[str]) -> RuleResult:
     """증빙 없는 입력(사용자 진술)이 하나라도 쓰였으면 공식 값(official_applicable)으로 나갈 수 없다.
     금액이 있는 공식 결과는 assumption_based 로 바꾸고, 확정치와 구분되도록 라벨을 붙인다."""
     res.assumed_inputs = list(assumed_inputs)
     if assumed_inputs:
-        res.notes.append(f"증빙 없이 사용자가 입력한 값을 사용했습니다: {assumed_inputs} → '{ASSUMPTION_LABEL}'이며 확정치가 아닙니다.")
+        names = ", ".join(_INPUT_LABELS.get(name, "입력값") for name in assumed_inputs)
+        res.notes.append(f"증빙 없이 사용자가 입력한 값을 사용했습니다({names}). 결과는 '{ASSUMPTION_LABEL}'이며 확정치가 아닙니다.")
         if res.kind is ResultKind.OFFICIAL_APPLICABLE and res.amount_exact is not None:
             res.kind = ResultKind.ASSUMPTION_BASED
     return res

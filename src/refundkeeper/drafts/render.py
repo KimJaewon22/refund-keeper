@@ -3,34 +3,27 @@ from datetime import date
 
 from refundkeeper.drafts.promotion_lines import REQUEST, one_year_lines, promotion_fact_lines
 from refundkeeper.drafts.refs import DOC_LABELS, evidence_refs, rule_ref
+from refundkeeper.money import won
 from refundkeeper.schemas.case import Case
 from refundkeeper.schemas.draft import Draft, DraftKind, expected_draft_kinds
 from refundkeeper.schemas.field import FieldStatus
 from refundkeeper.schemas.result import ResultKind, RuleResult
 from refundkeeper.seller_formula.check import SellerCheck
 
-DISCLOSURE = "AI 보조로 작성한 초안입니다. 내용을 검토한 뒤 직접 전달해 주세요."
-
-
-
-
-
+DISCLOSURE = ("증빙을 읽는 데에는 AI를 사용하고, 금액 계산과 요청문 문장은 코드가 만듭니다. "
+              "내용을 검토한 뒤 직접 전달해 주세요.")
 
 POLICY_LABELS = {"inclusive_end": "해지일을 이용일수에 포함하는 기준", "exclusive_end": "해지일을 이용일수에서 제외하는 기준"}
 BASIS_LABELS = {"requested_at": "해지 요청일을 기준으로 한 경우", "arrived_at": "해지 도달일을 기준으로 한 경우"}
 
 
-def _won(value) -> str:
-    return f"{format(value.normalize(), ',f')}원"
-
-
 def variant_lines(result: RuleResult) -> list[str]:
-    """기준(일수 산정·날짜)에 따라 달라지는 금액을 병기한다. 어느 기준이 맞는지는 정하지 않고, 금액은 원 미만 처리 전 값이다.
+    """기준(일수 산정·날짜)에 따라 달라지는 금액을 병기한다. 어느 기준이 맞는지는 정하지 않고, 금액은 원 미만 처리 설정을 적용한 값이다.
     값이 하나뿐이거나 모두 같으면 아무것도 더하지 않는다. 대표 금액은 바꾸지 않는다."""
     lines: list[str] = []
     for variants, labels in ((result.policy_variants, POLICY_LABELS), (result.date_basis_variants, BASIS_LABELS)):
         if len(set(variants.values())) > 1:
-            lines.extend(f"- {labels.get(key, key)} {_won(value)} (원 미만 처리 전)" for key, value in variants.items())
+            lines.extend(f"- {labels.get(key, key)} {won(value)}" for key, value in variants.items())
     if lines:
         lines.insert(0, "- 아래 금액은 산정 기준에 따라 달라지는 값이며, 어느 기준이 맞는지는 확인이 필요합니다.")
     return lines

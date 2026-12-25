@@ -2,6 +2,7 @@
 from refundkeeper.assistant.models import WorkerAnswer
 from refundkeeper.assistant.retrieval import retrieve, retrieve_sections, terms
 from refundkeeper.graph.state import Snapshot
+from refundkeeper.money import won
 from refundkeeper.schemas.draft import DraftKind
 from refundkeeper.schemas.result import ResultKind
 
@@ -14,6 +15,7 @@ FIELDS = {
     "used_sessions": ("이용 횟수", ("이용횟수", "남은횟수", "이용내역")),
     "contract_refund_text": ("계약서 반환 조항", ("계약서", "조항", "약정")),
 }
+MONEY_INPUTS = {"결제액", "이용료 기준액", "이용료 공제", "위약금", "기타 공제"}
 FIELD_STATUS = {"confirmed": "근거 확인", "conflict": "값 충돌", "missing": "자료 확인 필요",
                 "user_stated": "사용자 입력"}
 
@@ -84,7 +86,7 @@ def vendor_agent(_question: str, snapshot: Snapshot) -> WorkerAnswer:
         lines.append(seller.stated_formula)
     for candidate in seller.candidates[:2]:
         lines.append(candidate.formula)
-        lines.extend(f"{label} · {value}" for label, value in candidate.inputs.items())
+        lines.extend(f"{label} · {won(value) if label in MONEY_INPUTS else value}" for label, value in candidate.inputs.items())
     return WorkerAnswer(worker="vendor", status="needs_confirmation" if seller.status in {"unreproducible", "not_checked"} else
                         "answered", detail="\n".join(lines), evidence=seller.evidence)
 
