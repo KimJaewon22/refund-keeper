@@ -62,12 +62,6 @@ function el(tag, text, className) {
   return node;
 }
 
-function withRo(word) {
-  // 받침이 없거나 ㄹ 받침이면 '로', 그 밖에는 '으로'
-  const final = (word.charCodeAt(word.length - 1) - 0xac00) % 28;
-  return `${word}${final === 0 || final === 8 ? '로' : '으로'}`;
-}
-
 function won(value) {
   if (value == null) return '확인 필요';
   const [integer, fraction] = String(value).split('.');
@@ -984,6 +978,12 @@ $('#upload-reset').addEventListener('click', () => {
   afterRun(renderUploadList);
 });
 // 업종 확인: 올린 증빙의 단서(규칙 기반, 모델 호출 없음)로 후보를 보여 주고, 사용자가 확인해야 분석 경로가 정해진다.
+function withRo(word) {
+  // 받침이 없거나 ㄹ 받침이면 '로', 그 밖에는 '으로'
+  const final = (word.charCodeAt(word.length - 1) - 0xac00) % 28;
+  return `${word}${final === 0 || final === 8 ? '로' : '으로'}`;
+}
+
 const GUESS_LABEL = {gym: '헬스장', pilates: '필라테스', yoga: '요가', other_sports: '그 밖의 체육시설', academy: '학원·교습소'};
 const GUESS_VALUE = {gym: 'gym', academy: 'academy'};
 // 확인 상태는 업로드 ID·고른 업종·올린 증빙 목록이 모두 같을 때만 유효하다. 하나라도 바뀌면 다시 확인한다.
