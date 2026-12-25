@@ -7,6 +7,7 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
+from refundkeeper.assistant.models import FollowupRequest, FollowupResponse
 from refundkeeper.config import Settings
 from refundkeeper.hagwon.demo_cases import SCENARIOS
 from refundkeeper.hagwon.web import ANSWER_FIELDS, HagwonWebService, WebError
@@ -101,6 +102,16 @@ def make_web_router(settings: Settings) -> APIRouter:
     @router.post("/{case_id}/answer")
     def answer(case_id: UUID, body: AnswerBody, request: Request) -> dict:
         return guard(lambda: service(request).answer(case_id, body.values, body.seller_amount, body.resolutions))
+
+    @router.post("/{case_id}/follow-up", response_model=FollowupResponse)
+    def follow_up(case_id: UUID, body: FollowupRequest, request: Request) -> FollowupResponse:
+        """법령 근거 질문. 사건의 금액과 저장 상태는 바꾸지 않고 질문도 저장하지 않는다."""
+        from refundkeeper.api.demo import has_model_consent
+        case = guard(lambda: service(request).view(case_id))
+        if not case.get("report"):
+            return FollowupResponse(message="증빙의 가림 확인과 계산을 마친 뒤 질문할 수 있습니다.")
+        return request.app.state.demo.supervisor.ask_law(
+            body.question, industry="academy", model_consent=has_model_consent(request))
 
     @router.post("/{case_id}/evidence")
     def evidence(case_id: UUID, body: EvidenceBody, request: Request) -> dict:

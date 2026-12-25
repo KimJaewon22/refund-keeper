@@ -19,6 +19,18 @@ class ModelTrace(BaseModel):
     worker: Worker | None = None
 
 
+class Step(BaseModel):
+    """처리 과정 한 단계. 질문, 증빙, 금액은 담지 않는다."""
+    name: str
+    actor: Literal["model", "code"] = "code"
+    tool: str | None = None
+    status: str = ""
+    evidence_ids: list[str] = Field(default_factory=list)
+    provider: str | None = None
+    model: str | None = None
+    elapsed_ms: int = 0
+
+
 class FollowupRequest(BaseModel):
     question: str = Field(min_length=1, max_length=300, pattern=r"\S")
     version: int | None = Field(default=None, ge=1)
@@ -32,6 +44,7 @@ class WorkerAnswer(BaseModel):
     evidence: list[Evidence] = Field(default_factory=list)
     drafts: list[Draft] = Field(default_factory=list)
     explanation_mode: Literal["template", "subscription"] = "template"
+    plain: str = ""          # 검사를 통과한 AI의 쉬운 설명. 비어 있으면 원문만 보여 준다.
 
 
 class FollowupResponse(BaseModel):
@@ -42,3 +55,6 @@ class FollowupResponse(BaseModel):
     summary: str = ""
     mode: Literal["template", "local", "subscription", "mixed"] = "template"
     model_trace: list[ModelTrace] = Field(default_factory=list)
+    action: Literal["answer", "ask_user", "abstain"] = "answer"
+    steps: list[Step] = Field(default_factory=list)
+    model_calls: int = 0

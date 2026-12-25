@@ -164,7 +164,10 @@ class SubscriptionCli:
         with self._status_lock:
             return route in self._unavailable_models
 
-    def call(self, route: Route, prompt: str, *, images: tuple[tuple[str, bytes], ...] = ()) -> dict:
+    def call(self, route: Route, prompt: str, *, images: tuple[tuple[str, bytes], ...] = (),
+             timeout: float | None = None) -> dict:
+        limit = float(self.settings.cli_timeout_seconds) if timeout is None else timeout
+        started = monotonic()
         if not MODEL_NAME.fullmatch(route.model) or self.model_unavailable(route):
             raise CliFailure("model_unavailable")
         if self.status(route.provider) != "connected":
@@ -172,11 +175,12 @@ class SubscriptionCli:
         binary = executable(route.provider)
         if binary is None:
             raise CliFailure("missing")
-        if not self._slots.acquire(timeout=self.settings.cli_timeout_seconds):
+        if not self._slots.acquire(timeout=limit):
             raise CliFailure("busy")
         try:
             with TemporaryDirectory(prefix="refundkeeper-cli-") as work:
-                return self._invoke(binary, route, prompt, images, Path(work))
+                left = max(1.0, limit - (monotonic() - started))
+                return self._invoke(binary, route, prompt, images, Path(work), left)
         except CliFailure as failure:
             if failure.code == "model_unavailable":
                 with self._status_lock:
@@ -191,7 +195,8 @@ class SubscriptionCli:
         finally:
             self._slots.release()
 
-    def _invoke(self, binary: str, route: Route, prompt: str, images: tuple[tuple[str, bytes], ...], work: Path) -> dict:
+    def _invoke(self, binary: str, route: Route, prompt: str, images: tuple[tuple[str, bytes], ...], work: Path,
+                timeout: float) -> dict:
         if any(not IMAGE_NAME.fullmatch(name) for name, _ in images):
             raise CliFailure("invalid_input")
         streamed = route.provider == "claude" and bool(images)
@@ -218,7 +223,7 @@ class SubscriptionCli:
                 prompt = json.dumps({"type": "user", "message": {"role": "user", "content": blocks},
                                      "parent_tool_use_id": None}, ensure_ascii=False) + "\n"
         result = subprocess.run(args, cwd=work, input=prompt, env=process_env(), shell=False, capture_output=True,
-                                encoding="utf-8", errors="replace", timeout=self.settings.cli_timeout_seconds)
+                                encoding="utf-8", errors="replace", timeout=timeout)
         if result.returncode:
             raise CliFailure(_failure_code(result.stderr + result.stdout))
         if len(result.stdout) > 1_000_000:

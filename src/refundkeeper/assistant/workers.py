@@ -45,21 +45,26 @@ def evidence_agent(question: str, snapshot: Snapshot, *,
                         status="needs_confirmation" if unconfirmed else "answered")
 
 
+def asks_amount(question: str) -> bool:
+    return any(phrase in terms(question) for phrase in (
+        "환급액", "검산액", "환급얼마", "환불얼마", "얼마받", "얼마돌려", "얼마를돌려", "공식기준"))
+
+
 def rules_agent(question: str, snapshot: Snapshot, *,
                 sections: tuple[str, ...] = (), wants_amount: bool = False) -> WorkerAnswer:
     result = snapshot.result
     sources = retrieve_sections(question, result.rule_version, sections)
-    asks_amount = wants_amount or any(phrase in terms(question) for phrase in ("환급액", "검산액", "환급얼마", "공식기준"))
-    if not sources and asks_amount and result.clause in {"가목", "나목"}:
+    wants_amount = wants_amount or asks_amount(question)
+    if not sources and wants_amount and result.clause in {"가목", "나목"}:
         sources = retrieve(result.clause, result.rule_version)
     lines = []
     if sources:
         titles = " · ".join(hit.section for hit in sources)
-        lines.append(f"관련 근거는 {titles}입니다. 아래에서 판본과 근거 내용을 확인할 수 있습니다.")
+        lines.append(f"관련 가능성이 있는 근거는 {titles}입니다. 아래에서 판본과 근거 내용을 확인할 수 있습니다.")
         primary = sources[0]
         if primary.section.startswith("비고"):
             lines.append(primary.excerpt)
-    if result.status == "OK" and result.amount_rounded is not None and asks_amount:
+    if result.status == "OK" and result.amount_rounded is not None and wants_amount:
         label = "현재 가정으로 계산한 금액" if result.kind is ResultKind.ASSUMPTION_BASED else "저장된 검산액"
         lines.append(f"{label} {result.amount_rounded:,}원")
         if result.formula:
@@ -67,9 +72,11 @@ def rules_agent(question: str, snapshot: Snapshot, *,
     elif result.missing_facts:
         lines.extend(result.missing_facts)
     if not sources:
-        lines.append("질문과 일치하는 등록 근거를 찾지 못했습니다. 조문이나 확인하려는 항목을 알려주세요.")
-    return WorkerAnswer(worker="rules", status="answered" if sources and result.status == "OK" else
-                        "needs_confirmation", detail="\n".join(lines), sources=sources)
+        lines.append("등록된 근거에서 찾지 못했습니다. 한국소비자원 1372 소비자상담(국번 없이 1372)에서 상담받을 수 있습니다.")
+    # 낱말 검색으로 찾은 근거는 답이 아니다. 코드 검산액을 답한 때만 answered 로 둔다.
+    answered = wants_amount and result.status == "OK" and result.amount_rounded is not None
+    return WorkerAnswer(worker="rules", status="answered" if answered else "needs_confirmation",
+                        detail="\n".join(lines), sources=sources)
 
 
 def vendor_agent(_question: str, snapshot: Snapshot) -> WorkerAnswer:
