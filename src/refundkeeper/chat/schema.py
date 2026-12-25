@@ -2,7 +2,7 @@
 
 - 모든 후보는 원문 인용(quote)을 가져야 하고, 인용이 원문에 없으면 verify 단계에서 폐기된다.
 - 애매한 해지 의사, 해지 도달일 후보, 시각을 못 읽은 후보는 항상 사용자 확인이 필요하다.
-TODO(질문): 해지 도달일 확정 방식은 legal-open-items.md 5항 미결이다. 지금은 후보 제시까지만 한다.
+TODO(질문): 해지 도달일 확정 방식은 정해지지 않았다. 지금은 후보 제시까지만 한다.
 """
 from datetime import datetime
 from enum import Enum
@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
-# TODO(질문): 해지 도달일을 채팅에서 확정할지(요청 시각 vs 사업자 확인 시각)는 미결(legal-open-items.md 5항).
+# TODO(질문): 해지 도달일을 채팅에서 확정할지(요청 시각 vs 사업자 확인 시각)는 미결.
 # 지금은 후보 제시까지만 한다.
 ARRIVAL_DATE_POLICY: Literal["candidate_only"] = "candidate_only"
 

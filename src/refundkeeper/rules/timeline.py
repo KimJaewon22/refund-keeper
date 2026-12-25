@@ -2,7 +2,7 @@
 
 - 모든 날짜 항목에 가정 문구를 붙인다. 확정 기한처럼 보이지 않게 label 에 "(가정 포함)"을 둔다.
 - 후속 행동 후보는 사용자가 직접 하는 일이다. 법정 기한이 아니며 "참고일"만 표시한다.
-TODO(법령 해석 필요): 영업일 정의·지연이자 일수·해지 요청일 대 도달일은 legal-open-items.md 4·5항 참고.
+TODO(법령 해석 필요): 영업일 정의·지연이자 일수·해지 요청일과 도달일 중 어느 쪽이 기준인지는 정하지 않았다.
 """
 from datetime import date, timedelta
 from typing import Literal

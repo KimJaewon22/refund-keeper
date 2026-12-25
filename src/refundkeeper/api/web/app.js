@@ -300,11 +300,10 @@ const FIELD_LABELS = {
 function evidenceNodes(items) {
   return items.map((item) => {
     const label = LABELS[item.doc_id] ?? item.doc_id;
-    const position = item.bbox?.length ? ` · 좌표 ${item.bbox.join(', ')}` : '';
     // 낯선 항목 이름은 모델이 해석하고 코드가 확인한 것이라, 사용자가 원문과 대조해 볼 수 있게 표시한다.
     const basis = item.basis === 'model_label' ? ' · 라벨 해석: 모델(코드가 줄 위치 확인)' : '';
     const figure = el('figure');
-    figure.append(el('blockquote', item.quote), el('figcaption', `${label} ${item.page}쪽${position}${basis}`));
+    figure.append(el('blockquote', item.quote), el('figcaption', `${label} ${item.page}쪽${basis}`));
     return figure;
   });
 }
@@ -314,8 +313,8 @@ function addExtractionDetails(blocks, data) {
   if (fallbacks.length) blocks.push(section('단일 CLI로 처리한 증빙', keyValues(fallbacks)));
   const handoffs = data.extraction_handoffs ?? [];
   if (handoffs.length) blocks.push(section('추출 에이전트 간 전달 기록', textList(handoffs.map((record) => {
-    const {field, doc_id, page, bbox} = record.target;
-    return `${record.round}회차 · ${ROLES[record.sender]} → ${ROLES[record.receiver]} · ${HANDOFFS[record.status]} · ${FIELD_LABELS[field] ?? field} · ${doc_id} ${page}쪽 (${bbox.join(', ')})`;
+    const {field, doc_id, page} = record.target;
+    return `${record.round}회차 · ${ROLES[record.sender]} → ${ROLES[record.receiver]} · ${HANDOFFS[record.status]} · ${FIELD_LABELS[field] ?? field} · ${LABELS[doc_id] ?? doc_id} ${page}쪽`;
   }))));
 }
 

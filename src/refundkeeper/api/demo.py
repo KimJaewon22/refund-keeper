@@ -532,7 +532,7 @@ def start_upload(body: UploadStart, request: Request) -> DemoCase:
             docs = service.uploads.claim(body.upload_id, str(case_id))
         except UploadError as exc:
             raise _upload_error(exc) from exc
-        # 해지 도달일은 미결 사항(legal-open-items 5항)이라 요청일 기준으로만 진행하고 결과에 확인 필요를 표시한다.
+        # 해지 도달일은 미결 사항이라 요청일 기준으로만 진행하고 결과에 확인 필요를 표시한다.
         # 화면에 도달 증빙을 고르는 입력이 아직 없어 물어보면 사건이 멈추므로 가상 사건과 같이 skip 으로 둔다.
         facts = {**body.facts.model_dump(mode="json", exclude_none=True), "arrival_choice": "skip"}
         thread = f"upload:{case_id}"

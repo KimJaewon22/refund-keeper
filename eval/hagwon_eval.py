@@ -60,7 +60,7 @@ def main() -> None:
     print(f"  금액 일치율            {format_rate(amount_ok, shown)}")
     print(f"  금액 보류 정확도       {format_rate(withheld_ok, withheld)}   (경계처럼 구간이 정해지지 않으면 금액을 내지 않는다)")
     print(f"  확인 필요 표시 일치율  {format_rate(flag_ok, len(cases))}")
-    print("  한계: 코드 구현의 독립 검증이며 표 해석의 독립 검증이 아니다. 열린 질문은 docs/hagwon-design.md 5절.")
+    print("  한계: 코드 구현의 독립 검증이며 표 해석의 독립 검증이 아니다. 일할계산, 구간 경계, 나머지 월의 해석은 확인이 필요하다.")
 
 
 if __name__ == "__main__":
