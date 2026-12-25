@@ -9,6 +9,7 @@ DOC_LABELS = {"contract": "계약서", "receipt": "결제 영수증", "terminati
 RULE_LABELS = {
     "gym_annex3_2": "체육시설법 시행령 별표 3의2",
     "hagwon_decree_annex4": "학원법 시행령 별표 4",
+    "hagwon_decree": "학원법 시행령 제18조",
 }
 
 

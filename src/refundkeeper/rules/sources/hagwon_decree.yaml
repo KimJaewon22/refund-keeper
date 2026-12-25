@@ -1,0 +1,21 @@
+# 학원의 설립·운영 및 과외교습에 관한 법률 시행령 제18조 제2항·제3항 원문. 검색 근거용이다(별표 4 계산은 rules/hagwon_annex4.py).
+# 2026-12-25 국가법령정보센터(law.go.kr) 조문 화면의 HTML 을 받아 글자 그대로 옮겼다. 검토자(법률 전문가)의 확인은 아직 받지 않았다.
+rule_id: hagwon_decree
+name: 학원의 설립·운영 및 과외교습에 관한 법률 시행령 제18조
+versions:
+  - version: "2026-10-01"
+    status: current
+    article: "제18조(교습비등의 반환 등) 제2항·제3항"
+    article_revised: "2011-10-25"    # 제3항의 <개정 2011. 10. 25.> 표기. 제2항은 <개정 2011. 10. 25., 2020. 3. 31.>
+    decree: "대통령령 제36703호(2026-09-29 일부개정)"
+    effective_from: "2026-10-01"     # 화면 머리글 [시행 2026. 10. 1.]
+    source_url: "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=83246"
+    original_text_file: originals/hagwon_decree_2026-10-01.txt
+    original_sha256: f78cd0987e166cf4202c71556157b3b265e7cfcde6e0a78b275d549288def0e0
+    retrieved_on: "2026-12-25"
+    verification: >-
+      2026-12-25 조문 화면 직접 확인. 제3항의 "반환사유 발생일"이 언제인지(수강 포기 의사를 밝힌 날 등)와
+      5일의 산입 방식은 조문이 정하지 않아 검토자 확인이 필요하다(NEEDS_CONFIRMATION).
+    conditions:
+      - "제2항 각 호의 반환사유가 발생한 경우에 적용한다."
+      - "반환사유 발생일부터 5일 이내에 별표 4의 기준에 따라 반환한다."

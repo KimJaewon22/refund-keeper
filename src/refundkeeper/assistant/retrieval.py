@@ -131,11 +131,11 @@ SOURCE_IDS = {
     "별표 4 제3호 나목 본인 포기·1개월 초과": "item3-na", "별표 4 비고 1 교습시간 기준": "note1",
     "별표 4 비고 2 원격교습": "note2",
 }
-ACADEMY_RULES = {"hagwon_decree_annex4"}
+ACADEMY_RULES = {"hagwon_decree_annex4", "hagwon_decree"}
 GYM_RULES = {"gym_annex3_2", "sports_facility_act", "sports_facility_decree", "continued_transaction_notice"}
 CALCULATION = {"gym_annex3_2", "hagwon_decree_annex4"}
 PROCEDURE = {"installment_transactions_act", "installment_transactions_decree", "consumer_framework_act",
-             "sports_facility_decree"}
+             "sports_facility_decree", "hagwon_decree"}
 # 새 법령: 조문 화면에서 옮긴 발췌. 앞에 붙는 법 이름과 구역 머리말이 검색 조각 이름이다.
 LAW_PREFIX = (("installment_transactions_act", "할부거래법"), ("installment_transactions_decree", "할부거래법 시행령"),
               ("consumer_framework_act", "소비자기본법"), ("door_to_door_sales_act", "방문판매법"))
@@ -171,8 +171,13 @@ def _law_hits(registry) -> list[SourceHit]:
 def _academy_hits(registry) -> list[SourceHit]:
     source = registry.latest("hagwon_decree_annex4")
     blocks = read_blocks((SOURCES_DIR / ACADEMY_CHUNKS).read_text(encoding="utf-8"))
-    return [_hit(head, source.rule_id, source.version, source.source_url, body, "original",
+    hits = [_hit(head, source.rule_id, source.version, source.source_url, body, "original",
                  "원문 표의 칸을 반환사유별 문장 순서로 옮긴 조각") for head, body in blocks.items()]
+    decree = registry.latest("hagwon_decree")
+    text = (SOURCES_DIR / decree.original_text_file).read_text(encoding="utf-8")
+    hits += [_hit("학원법 시행령 제18조 반환사유·반환 기한", decree.rule_id, decree.version, decree.source_url, body, "original")
+             for body in read_blocks(text).values()]
+    return hits
 
 
 @lru_cache(maxsize=8)
@@ -352,7 +357,7 @@ ISSUES = (
     (r"인터넷강의|온라인강의|원격|녹화강의|인강", (), ("hagwon_decree_annex4:note2",)),
     (r"(?:규정|조항|약정|얘기|내용).{0,5}없", ("sports_facility_act:art22", "sports_facility_decree:art21-3"), (_A3, _A3L)),
     (r"(?:며칠|언제까지|기한|늦게|지연).{0,12}(?:환불|환급|반환|이자|돌려|줘|주)|(?:환불|환급|반환|돌려).{0,8}(?:며칠|언제까지|기한|늦|지연)",
-     ("sports_facility_decree:art21-3",), (_A3, _A3L)),
+     ("sports_facility_decree:art21-3",), ("hagwon_decree:art18", _A3, _A3L)),
     (r"폐업|폐강|폐쇄|폐점|부도|망했|망해|영업(?:을)?중단|강습중지|수업을못하게|(?:클럽|헬스장|업체|사업자|학원)(?:의|측)?사정|일방적",
      (_NA, "sports_facility_act:art29"), (_A2,)),
     (r"위약금|수수료.{0,4}공제|비용.{0,3}(?:청구|공제)|정상가",

@@ -1,0 +1,1166 @@
+{
+ "commit": "10e728e",
+ "note": "소비자24 공개 상담 제목. 제목은 저작권 안내에 따라 저장하지 않고 상담 번호, 정답 조문, 순위만 남긴다. 정답 표시는 Claude.",
+ "sets": {
+  "dev": {
+   "hit1": [
+    33,
+    33
+   ],
+   "hit3": [
+    33,
+    33
+   ],
+   "mrr": 1.0,
+   "refused_unanswerable": [
+    6,
+    7
+   ],
+   "refused_answerable": [
+    0,
+    33
+   ],
+   "rows": [
+    {
+     "id": "C51680",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55342",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55000",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C56324",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55042",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54190",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제5조"
+      },
+      {
+       "rule_id": "sports_facility_act",
+       "section_contains": "제22조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C51658",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "비고 1"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54631",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54899",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52763",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52281",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53867",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53924",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53679",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "비고 1"
+      },
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제5조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53730",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C51529",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C48943",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54815",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C50725",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C53716",
+     "gold": [],
+     "rank": null,
+     "refused": false
+    },
+    {
+     "id": "C50002",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C55134",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C53816",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제2호"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52296",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55866",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C56175",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52442",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55028",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제2호"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55324",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55219",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53258",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54983",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55038",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55257",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54988",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C56301",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제2호"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52680",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52431",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C55457",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C54303",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    }
+   ]
+  },
+  "eval": {
+   "hit1": [
+    35,
+    35
+   ],
+   "hit3": [
+    35,
+    35
+   ],
+   "mrr": 1.0,
+   "refused_unanswerable": [
+    8,
+    8
+   ],
+   "refused_answerable": [
+    1,
+    35
+   ],
+   "rows": [
+    {
+     "id": "C51252",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C51893",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "sports_facility_act",
+       "section_contains": "제22조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53670",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "비고 1"
+      }
+     ],
+     "rank": 1,
+     "refused": true
+    },
+    {
+     "id": "C51010",
+     "gold": [
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제6조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55095",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      },
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "비고 1"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C51103",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54429",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55894",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54173",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55078",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55054",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53710",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C50310",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제5조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53654",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "나목"
+      },
+      {
+       "rule_id": "sports_facility_act",
+       "section_contains": "제29조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C49933",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제31조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55717",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52832",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54418",
+     "gold": [
+      {
+       "rule_id": "gym_annex3_2",
+       "section_contains": "가목"
+      },
+      {
+       "rule_id": "continued_transaction_notice",
+       "section_contains": "제4조"
+      },
+      {
+       "rule_id": "door_to_door_sales_act",
+       "section_contains": "제32조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54145",
+     "gold": [
+      {
+       "rule_id": "installment_transactions_act",
+       "section_contains": "제16조"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C54590",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C53762",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C54271",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C55491",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C55292",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55010",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C56078",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55270",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52968",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제2호"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55880",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "비고 1"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C56300",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55183",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52785",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55285",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제2호"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55297",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55326",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제2호"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C52571",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C55023",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제2호"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C56115",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C56065",
+     "gold": [
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 가목"
+      },
+      {
+       "rule_id": "hagwon_decree_annex4",
+       "section_contains": "제3호 나목"
+      }
+     ],
+     "rank": 1,
+     "refused": false
+    },
+    {
+     "id": "C53625",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C55022",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C55163",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    },
+    {
+     "id": "C55302",
+     "gold": [],
+     "rank": null,
+     "refused": true
+    }
+   ]
+  }
+ }
+}
