@@ -1,0 +1,1330 @@
+{
+ "기존": {
+  "hit1": [
+   1,
+   30
+  ],
+  "hit3": [
+   1,
+   30
+  ],
+  "mrr": 0.033,
+  "refused_unanswerable": [
+   10,
+   10
+  ],
+  "refused_answerable": [
+   27,
+   30
+  ],
+  "rows": [
+   {
+    "id": "H01",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H02",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H03",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H04",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H05",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H06",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H07",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H08",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "sports_facility_act:art2",
+     "gym_annex3_2:conditions"
+    ]
+   },
+   {
+    "id": "H09",
+    "answerable": true,
+    "rank": null,
+    "refused": false,
+    "found": [
+     "gym_annex3_2:na"
+    ]
+   },
+   {
+    "id": "H10",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H11",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H12",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H13",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H14",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H15",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H16",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H17",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H18",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H19",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H20",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H21",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H22",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H23",
+    "answerable": true,
+    "rank": null,
+    "refused": false,
+    "found": [
+     "gym_annex3_2:ga"
+    ]
+   },
+   {
+    "id": "H24",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H25",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H26",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H27",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H28",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H29",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H30",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H31",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H32",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H33",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H34",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H35",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H36",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H37",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H38",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H39",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H40",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   }
+  ]
+ },
+ "BM25": {
+  "hit1": [
+   18,
+   30
+  ],
+  "hit3": [
+   19,
+   30
+  ],
+  "mrr": 0.625,
+  "refused_unanswerable": [
+   10,
+   10
+  ],
+  "refused_answerable": [
+   22,
+   30
+  ],
+  "rows": [
+   {
+    "id": "H01",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "continued_transaction_notice:art5",
+     "sports_facility_act:addenda3",
+     "sports_facility_decree:art21-3",
+     "sports_facility_act:art2",
+     "continued_transaction_notice:addenda"
+    ]
+   },
+   {
+    "id": "H02",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "gym_annex3_2:note2",
+     "sports_facility_decree:art21-3",
+     "sports_facility_act:art22",
+     "continued_transaction_notice:art2",
+     "gym_annex3_2:na"
+    ]
+   },
+   {
+    "id": "H03",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H04",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art58",
+     "consumer_framework_act:art57",
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art3",
+     "gym_annex3_2:note1"
+    ]
+   },
+   {
+    "id": "H05",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "installment_transactions_act:art16",
+     "sports_facility_act:art22",
+     "consumer_framework_act:art55"
+    ]
+   },
+   {
+    "id": "H06",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "sports_facility_decree:art21-3",
+     "sports_facility_act:art2",
+     "continued_transaction_notice:art1",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art55"
+    ]
+   },
+   {
+    "id": "H07",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art32",
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art1",
+     "continued_transaction_notice:art4",
+     "gym_annex3_2:na"
+    ]
+   },
+   {
+    "id": "H08",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "sports_facility_act:art2",
+     "sports_facility_act:art22",
+     "sports_facility_act:art29",
+     "gym_annex3_2:note2",
+     "sports_facility_decree:art21-3"
+    ]
+   },
+   {
+    "id": "H09",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "sports_facility_act:art29",
+     "installment_transactions_act:art16",
+     "door_to_door_sales_act:art31",
+     "door_to_door_sales_act:art32",
+     "sports_facility_act:art22"
+    ]
+   },
+   {
+    "id": "H10",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "sports_facility_act:addenda3",
+     "continued_transaction_notice:art3",
+     "continued_transaction_notice:addenda",
+     "sports_facility_act:art2",
+     "door_to_door_sales_act:art4"
+    ]
+   },
+   {
+    "id": "H11",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art55",
+     "sports_facility_act:art22",
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art3",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H12",
+    "answerable": true,
+    "rank": 4,
+    "refused": true,
+    "found": [
+     "sports_facility_act:art2",
+     "continued_transaction_notice:art2",
+     "door_to_door_sales_act:art32",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art55"
+    ]
+   },
+   {
+    "id": "H13",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "installment_transactions_act:art16",
+     "installment_transactions_decree:art11",
+     "continued_transaction_notice:art3"
+    ]
+   },
+   {
+    "id": "H14",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art6",
+     "sports_facility_act:art29",
+     "installment_transactions_decree:art11",
+     "sports_facility_decree:art21-3"
+    ]
+   },
+   {
+    "id": "H15",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art6",
+     "consumer_framework_act:art67",
+     "installment_transactions_decree:art11",
+     "door_to_door_sales_act:art31"
+    ]
+   },
+   {
+    "id": "H16",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art55",
+     "installment_transactions_decree:art11",
+     "continued_transaction_notice:art3",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H17",
+    "answerable": true,
+    "rank": null,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art55",
+     "door_to_door_sales_act:art31",
+     "continued_transaction_notice:art6",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art16"
+    ]
+   },
+   {
+    "id": "H18",
+    "answerable": true,
+    "rank": null,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art55",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art5",
+     "continued_transaction_notice:art6"
+    ]
+   },
+   {
+    "id": "H19",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art67",
+     "consumer_framework_act:art58",
+     "installment_transactions_act:art16"
+    ]
+   },
+   {
+    "id": "H20",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art67",
+     "consumer_framework_act:art58",
+     "door_to_door_sales_act:art2",
+     "door_to_door_sales_act:art31",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H21",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art55",
+     "consumer_framework_act:art57",
+     "consumer_framework_act:art58",
+     "continued_transaction_notice:art1"
+    ]
+   },
+   {
+    "id": "H22",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art31",
+     "consumer_framework_act:art55",
+     "door_to_door_sales_act:art32",
+     "continued_transaction_notice:art6",
+     "sports_facility_act:art29"
+    ]
+   },
+   {
+    "id": "H23",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "continued_transaction_notice:art4",
+     "door_to_door_sales_act:art32",
+     "continued_transaction_notice:art5",
+     "gym_annex3_2:na",
+     "gym_annex3_2:ga"
+    ]
+   },
+   {
+    "id": "H24",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art31",
+     "continued_transaction_notice:art2",
+     "continued_transaction_notice:art5",
+     "continued_transaction_notice:art6",
+     "continued_transaction_notice:art3"
+    ]
+   },
+   {
+    "id": "H25",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art16",
+     "sports_facility_act:art22",
+     "continued_transaction_notice:art1",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art67"
+    ]
+   },
+   {
+    "id": "H26",
+    "answerable": true,
+    "rank": 2,
+    "refused": true,
+    "found": [
+     "installment_transactions_decree:art11",
+     "hagwon_decree_annex4:item3-ga",
+     "hagwon_decree_annex4:note2",
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item2"
+    ]
+   },
+   {
+    "id": "H27",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "hagwon_decree_annex4:item3-ga",
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item3-na",
+     "hagwon_decree_annex4:item2",
+     "hagwon_decree_annex4:item3-ga-studyroom"
+    ]
+   },
+   {
+    "id": "H28",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item2",
+     "hagwon_decree_annex4:item3-ga"
+    ]
+   },
+   {
+    "id": "H29",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H30",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "hagwon_decree_annex4:note1",
+     "hagwon_decree_annex4:item3-ga-studyroom",
+     "hagwon_decree_annex4:item3-ga",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art16"
+    ]
+   },
+   {
+    "id": "H31",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art31",
+     "sports_facility_act:art29",
+     "consumer_framework_act:art55",
+     "continued_transaction_notice:art6",
+     "door_to_door_sales_act:art32"
+    ]
+   },
+   {
+    "id": "H32",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art57",
+     "continued_transaction_notice:art3",
+     "consumer_framework_act:art55",
+     "continued_transaction_notice:art6",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H33",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "sports_facility_act:art29",
+     "sports_facility_act:art22",
+     "sports_facility_act:art2",
+     "consumer_framework_act:art55",
+     "consumer_framework_act:art57"
+    ]
+   },
+   {
+    "id": "H34",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "continued_transaction_notice:art3"
+    ]
+   },
+   {
+    "id": "H35",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art55",
+     "sports_facility_act:art22",
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art67"
+    ]
+   },
+   {
+    "id": "H36",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art58",
+     "sports_facility_decree:art21-3",
+     "continued_transaction_notice:art2"
+    ]
+   },
+   {
+    "id": "H37",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H38",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "continued_transaction_notice:art3",
+     "door_to_door_sales_act:art4",
+     "continued_transaction_notice:art1",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art58"
+    ]
+   },
+   {
+    "id": "H39",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item2",
+     "hagwon_decree_annex4:item3-ga",
+     "installment_transactions_act:art16"
+    ]
+   },
+   {
+    "id": "H40",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "installment_transactions_act:art16",
+     "door_to_door_sales_act:art32",
+     "hagwon_decree_annex4:item2",
+     "consumer_framework_act:art55",
+     "consumer_framework_act:art57"
+    ]
+   }
+  ]
+ },
+ "결합": {
+  "hit1": [
+   19,
+   30
+  ],
+  "hit3": [
+   20,
+   30
+  ],
+  "mrr": 0.658,
+  "refused_unanswerable": [
+   10,
+   10
+  ],
+  "refused_answerable": [
+   14,
+   30
+  ],
+  "rows": [
+   {
+    "id": "H01",
+    "answerable": true,
+    "rank": null,
+    "refused": false,
+    "found": [
+     "continued_transaction_notice:art5",
+     "sports_facility_act:addenda3",
+     "sports_facility_decree:art21-3",
+     "sports_facility_act:art2",
+     "continued_transaction_notice:addenda"
+    ]
+   },
+   {
+    "id": "H02",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "gym_annex3_2:note2",
+     "sports_facility_decree:art21-3",
+     "sports_facility_act:art22",
+     "continued_transaction_notice:art2",
+     "gym_annex3_2:na"
+    ]
+   },
+   {
+    "id": "H03",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H04",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art58",
+     "consumer_framework_act:art57",
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art3",
+     "gym_annex3_2:note1"
+    ]
+   },
+   {
+    "id": "H05",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "installment_transactions_act:art16",
+     "sports_facility_act:art22",
+     "consumer_framework_act:art55"
+    ]
+   },
+   {
+    "id": "H06",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "sports_facility_decree:art21-3",
+     "sports_facility_act:art2",
+     "continued_transaction_notice:art1",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art55"
+    ]
+   },
+   {
+    "id": "H07",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art32",
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art1",
+     "continued_transaction_notice:art4",
+     "gym_annex3_2:na"
+    ]
+   },
+   {
+    "id": "H08",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "sports_facility_act:art2",
+     "gym_annex3_2:conditions",
+     "sports_facility_act:art22",
+     "sports_facility_act:art29",
+     "gym_annex3_2:note2"
+    ]
+   },
+   {
+    "id": "H09",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "sports_facility_act:art29",
+     "gym_annex3_2:na",
+     "installment_transactions_act:art16",
+     "door_to_door_sales_act:art31",
+     "door_to_door_sales_act:art32"
+    ]
+   },
+   {
+    "id": "H10",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "sports_facility_act:addenda3",
+     "continued_transaction_notice:art3",
+     "continued_transaction_notice:addenda",
+     "sports_facility_act:art2",
+     "door_to_door_sales_act:art4"
+    ]
+   },
+   {
+    "id": "H11",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art55",
+     "sports_facility_act:art22",
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art3",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H12",
+    "answerable": true,
+    "rank": 4,
+    "refused": true,
+    "found": [
+     "sports_facility_act:art2",
+     "continued_transaction_notice:art2",
+     "door_to_door_sales_act:art32",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art55"
+    ]
+   },
+   {
+    "id": "H13",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "installment_transactions_act:art16",
+     "installment_transactions_decree:art11",
+     "continued_transaction_notice:art3"
+    ]
+   },
+   {
+    "id": "H14",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art6",
+     "sports_facility_act:art29",
+     "installment_transactions_decree:art11",
+     "sports_facility_decree:art21-3"
+    ]
+   },
+   {
+    "id": "H15",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art6",
+     "consumer_framework_act:art67",
+     "installment_transactions_decree:art11",
+     "door_to_door_sales_act:art31"
+    ]
+   },
+   {
+    "id": "H16",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art55",
+     "installment_transactions_decree:art11",
+     "continued_transaction_notice:art3",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H17",
+    "answerable": true,
+    "rank": null,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art55",
+     "door_to_door_sales_act:art31",
+     "continued_transaction_notice:art6",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art16"
+    ]
+   },
+   {
+    "id": "H18",
+    "answerable": true,
+    "rank": null,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art55",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art5",
+     "continued_transaction_notice:art6"
+    ]
+   },
+   {
+    "id": "H19",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art67",
+     "consumer_framework_act:art58",
+     "installment_transactions_act:art16"
+    ]
+   },
+   {
+    "id": "H20",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art67",
+     "consumer_framework_act:art58",
+     "door_to_door_sales_act:art2",
+     "door_to_door_sales_act:art31",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H21",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art55",
+     "consumer_framework_act:art57",
+     "consumer_framework_act:art58",
+     "continued_transaction_notice:art1"
+    ]
+   },
+   {
+    "id": "H22",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art31",
+     "consumer_framework_act:art55",
+     "door_to_door_sales_act:art32",
+     "continued_transaction_notice:art6",
+     "sports_facility_act:art29"
+    ]
+   },
+   {
+    "id": "H23",
+    "answerable": true,
+    "rank": 2,
+    "refused": false,
+    "found": [
+     "gym_annex3_2:ga",
+     "continued_transaction_notice:art4",
+     "door_to_door_sales_act:art32",
+     "continued_transaction_notice:art5",
+     "gym_annex3_2:na"
+    ]
+   },
+   {
+    "id": "H24",
+    "answerable": true,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art31",
+     "continued_transaction_notice:art2",
+     "continued_transaction_notice:art5",
+     "continued_transaction_notice:art6",
+     "continued_transaction_notice:art3"
+    ]
+   },
+   {
+    "id": "H25",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "consumer_framework_act:art16",
+     "sports_facility_act:art22",
+     "continued_transaction_notice:art1",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art67"
+    ]
+   },
+   {
+    "id": "H26",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "hagwon_decree_annex4:item3-ga",
+     "installment_transactions_decree:art11",
+     "hagwon_decree_annex4:note2",
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item2"
+    ]
+   },
+   {
+    "id": "H27",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "hagwon_decree_annex4:item3-ga",
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item3-na",
+     "hagwon_decree_annex4:item2",
+     "hagwon_decree_annex4:item3-ga-studyroom"
+    ]
+   },
+   {
+    "id": "H28",
+    "answerable": true,
+    "rank": 1,
+    "refused": true,
+    "found": [
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item2",
+     "hagwon_decree_annex4:item3-ga"
+    ]
+   },
+   {
+    "id": "H29",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "hagwon_decree_annex4:item3-na"
+    ]
+   },
+   {
+    "id": "H30",
+    "answerable": true,
+    "rank": 1,
+    "refused": false,
+    "found": [
+     "hagwon_decree_annex4:item3-ga-studyroom",
+     "hagwon_decree_annex4:note1",
+     "hagwon_decree_annex4:item3-ga",
+     "installment_transactions_act:art16",
+     "consumer_framework_act:art16"
+    ]
+   },
+   {
+    "id": "H31",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "door_to_door_sales_act:art31",
+     "sports_facility_act:art29",
+     "consumer_framework_act:art55",
+     "continued_transaction_notice:art6",
+     "door_to_door_sales_act:art32"
+    ]
+   },
+   {
+    "id": "H32",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art57",
+     "continued_transaction_notice:art3",
+     "consumer_framework_act:art55",
+     "continued_transaction_notice:art6",
+     "continued_transaction_notice:art5"
+    ]
+   },
+   {
+    "id": "H33",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "sports_facility_act:art29",
+     "sports_facility_act:art22",
+     "sports_facility_act:art2",
+     "consumer_framework_act:art55",
+     "consumer_framework_act:art57"
+    ]
+   },
+   {
+    "id": "H34",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "continued_transaction_notice:art3"
+    ]
+   },
+   {
+    "id": "H35",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art55",
+     "sports_facility_act:art22",
+     "installment_transactions_act:art16",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art67"
+    ]
+   },
+   {
+    "id": "H36",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "consumer_framework_act:art16",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art58",
+     "sports_facility_decree:art21-3",
+     "continued_transaction_notice:art2"
+    ]
+   },
+   {
+    "id": "H37",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": []
+   },
+   {
+    "id": "H38",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "continued_transaction_notice:art3",
+     "door_to_door_sales_act:art4",
+     "continued_transaction_notice:art1",
+     "continued_transaction_notice:art5",
+     "consumer_framework_act:art58"
+    ]
+   },
+   {
+    "id": "H39",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "hagwon_decree_annex4:item1",
+     "hagwon_decree_annex4:item2",
+     "hagwon_decree_annex4:item3-ga",
+     "installment_transactions_act:art16"
+    ]
+   },
+   {
+    "id": "H40",
+    "answerable": false,
+    "rank": null,
+    "refused": true,
+    "found": [
+     "installment_transactions_act:art16",
+     "door_to_door_sales_act:art32",
+     "hagwon_decree_annex4:item2",
+     "consumer_framework_act:art55",
+     "consumer_framework_act:art57"
+    ]
+   }
+  ]
+ }
+}

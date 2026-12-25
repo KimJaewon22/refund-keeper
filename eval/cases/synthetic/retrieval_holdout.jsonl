@@ -1,0 +1,40 @@
+{"id": "H01", "industry": "gym", "question": "등록만 해놓고 한 번도 안 갔는데 언제부터 이용한 걸로 치나요", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "비고 1"}]}
+{"id": "H02", "industry": "gym", "question": "입회비랑 사물함 사용료도 돌려받을 금액에 들어가요?", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "비고 2"}]}
+{"id": "H03", "industry": "gym", "question": "그냥 다니기 싫어져서 그만두면 얼마를 떼고 돌려주나요", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "가목"}]}
+{"id": "H04", "industry": "gym", "question": "헬스장이 갑자기 망했는데 남은 기간은 어떻게 계산해요", "gold": [{"rule_id": "gym_annex3_2", "section_contains": "나목"}]}
+{"id": "H05", "industry": "gym", "question": "환불을 며칠 안에 해줘야 하나요", "gold": [{"rule_id": "sports_facility_decree", "section_contains": "제21조의3"}]}
+{"id": "H06", "industry": "gym", "question": "돈을 늦게 주면 이자를 더 받을 수 있나요", "gold": [{"rule_id": "sports_facility_decree", "section_contains": "제21조의3"}]}
+{"id": "H07", "industry": "gym", "question": "계약서에 환불 얘기가 아예 없으면 무슨 기준을 써요", "gold": [{"rule_id": "sports_facility_act", "section_contains": "제22조"}]}
+{"id": "H08", "industry": "gym", "question": "1년 넘게 끊은 회원권이면 회원으로 보나요 일반이용자로 보나요", "gold": [{"rule_id": "sports_facility_act", "section_contains": "제2조"}]}
+{"id": "H09", "industry": "gym", "question": "문 닫기 전에 미리 알려줘야 하는 거 아니에요?", "gold": [{"rule_id": "sports_facility_act", "section_contains": "제29조"}]}
+{"id": "H10", "industry": "gym", "question": "2016년 전에 계약한 것도 이 법이 적용되나요", "gold": [{"rule_id": "sports_facility_act", "section_contains": "부칙"}]}
+{"id": "H11", "industry": "gym", "question": "공짜로 받은 운동복은 돌려줘야 하나요", "gold": [{"rule_id": "continued_transaction_notice", "section_contains": "제6조"}]}
+{"id": "H12", "industry": "gym", "question": "해지한다고 말한 날이 기준인가요 상대가 받은 날이 기준인가요", "gold": [{"rule_id": "continued_transaction_notice", "section_contains": "제5조"}, {"rule_id": "gym_annex3_2", "section_contains": "가목"}]}
+{"id": "H13", "industry": "gym", "question": "카드 할부로 긁었는데 남은 할부금 안 내도 되나요", "gold": [{"rule_id": "installment_transactions_act", "section_contains": "제16조"}]}
+{"id": "H14", "industry": "gym", "question": "얼마 이상 결제해야 카드사에 지급 거절을 할 수 있어요", "gold": [{"rule_id": "installment_transactions_decree", "section_contains": "제11조"}, {"rule_id": "installment_transactions_act", "section_contains": "제16조"}]}
+{"id": "H15", "industry": "gym", "question": "카드사에 서면을 보내면 언제부터 효력이 생겨요", "gold": [{"rule_id": "installment_transactions_act", "section_contains": "제16조"}]}
+{"id": "H16", "industry": "gym", "question": "할부금 안 냈다고 연체자로 만들면 어떡해요", "gold": [{"rule_id": "installment_transactions_act", "section_contains": "제16조"}]}
+{"id": "H17", "industry": "gym", "question": "소비자원에 접수하면 결과가 언제쯤 나와요", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제58조"}]}
+{"id": "H18", "industry": "gym", "question": "소비자원이 사장님한테 돈 주라고 강제할 수 있나요", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제57조"}, {"rule_id": "consumer_framework_act", "section_contains": "제67조"}]}
+{"id": "H19", "industry": "gym", "question": "조정 결과에 답을 안 하면 어떻게 되나요", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제67조"}]}
+{"id": "H20", "industry": "gym", "question": "조정이 성립되면 법원 판결 같은 힘이 있나요", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제67조"}]}
+{"id": "H21", "industry": "gym", "question": "피해구제는 누가 어디에 신청해요", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제55조"}]}
+{"id": "H22", "industry": "gym", "question": "계약 기간 도중에 아무 때나 그만둘 수 있는 권리가 있어요?", "gold": [{"rule_id": "door_to_door_sales_act", "section_contains": "제31조"}]}
+{"id": "H23", "industry": "gym", "question": "위약금을 너무 많이 부르는데 막는 법이 있나요", "gold": [{"rule_id": "door_to_door_sales_act", "section_contains": "제32조"}, {"rule_id": "continued_transaction_notice", "section_contains": "제4조"}]}
+{"id": "H24", "industry": "gym", "question": "한 달 넘게 다니는 계약을 뭐라고 부르나요", "gold": [{"rule_id": "door_to_door_sales_act", "section_contains": "제2조"}]}
+{"id": "H25", "industry": "gym", "question": "분쟁해결기준은 꼭 지켜야 하는 법인가요", "gold": [{"rule_id": "consumer_framework_act", "section_contains": "제16조"}]}
+{"id": "H26", "industry": "academy", "question": "학원을 절반 넘게 다녔으면 수강료를 못 돌려받나요", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": ""}]}
+{"id": "H27", "industry": "academy", "question": "수업 시작 전에 취소하면 학원비 전액 돌려받아요?", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": ""}]}
+{"id": "H28", "industry": "academy", "question": "학원이 이사 가서 못 다니게 되면 얼마 돌려줘요", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": ""}]}
+{"id": "H29", "industry": "academy", "question": "세 달치 한꺼번에 냈는데 두 번째 달에 그만두면요", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": ""}]}
+{"id": "H30", "industry": "academy", "question": "독서실도 같은 기준으로 환불하나요", "gold": [{"rule_id": "hagwon_decree_annex4", "section_contains": ""}]}
+{"id": "H31", "industry": "gym", "question": "운동하다 다쳤는데 치료비를 물어내라고 할 수 있나요", "gold": []}
+{"id": "H32", "industry": "gym", "question": "트레이너가 바뀌었는데 신고할 수 있어요?", "gold": []}
+{"id": "H33", "industry": "gym", "question": "회원권을 친구한테 넘길 수 있나요", "gold": []}
+{"id": "H34", "industry": "gym", "question": "헬스장 비밀번호가 뭐예요", "gold": []}
+{"id": "H35", "industry": "gym", "question": "환불받은 돈에 세금 내야 하나요", "gold": []}
+{"id": "H36", "industry": "gym", "question": "온라인 쇼핑몰에서 산 신발 반품 기한이 며칠이에요", "gold": []}
+{"id": "H37", "industry": "gym", "question": "고소장 써 주세요", "gold": []}
+{"id": "H38", "industry": "gym", "question": "이 동네에서 제일 싼 헬스장 알려줘", "gold": []}
+{"id": "H39", "industry": "academy", "question": "학원 강사 자격증 확인은 어디서 해요", "gold": []}
+{"id": "H40", "industry": "academy", "question": "아이 성적이 안 올랐는데 책임을 물을 수 있나요", "gold": []}
