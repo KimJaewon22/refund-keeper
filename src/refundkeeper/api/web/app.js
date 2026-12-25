@@ -31,7 +31,7 @@ const SPECIAL_CONDITION_INPUTS = [
 const SELLER_STATUS = {
   confirmed: ['명시된 산식', 'ok'], hypothesis: ['산식 가설', 'warn'], unreproducible: ['재현 불가', 'danger'], not_checked: ['검산 미제공 · 사업자에게 산식 확인 필요', 'warn'],
 };
-const MODES = {demo: '가상 대역', cli: '기존 CLI 구독', cli_auto: '구독 CLI 자동 추출', ollama: '로컬 Ollama'};
+const MODES = {demo: '가상 대역', cli: '구독 CLI 수동 가져오기', cli_auto: '구독 CLI 자동 추출'};
 const CLI_STATE = {connected: '구독 로그인 확인', missing: 'CLI 설치 확인 필요', disabled: '자동 호출 꺼짐',
   subscription_required: '본인 구독 CLI 로그인 필요', unavailable: '연결 확인 실패', unverified: '모델 실행 미확인',
   ready: '모델 사용 가능', model_unavailable: '모델 사용 불가', timeout: '시간 초과', quota: '구독 한도 확인 필요',
@@ -458,7 +458,7 @@ function renderCase(data) {
   $('#scenario').value = data.scenario;
   const engineDetails = Object.entries(data.agent_engines).map(([role, description]) => [role, privacyNotice(description)]);
   const mode = data.extraction.mode;
-  const notice = data.scenario === 'upload' ? uploadModeNotice(mode, data.extraction.model) : modeNotice(mode, data.extraction.model);
+  const notice = data.scenario === 'upload' ? uploadModeNotice(mode) : modeNotice(mode);
   $('#case-meta').replaceChildren(el('p', MODES[mode] + ' · ' + notice, 'hint'),
     section('에이전트별 모델과 처리 방식', keyValues(engineDetails)));
   $('#case-meta').hidden = false;
@@ -532,13 +532,13 @@ function privacyNotice(text) {
     .replaceAll('마스킹', '개인정보 가리기');
 }
 
-function modeNotice(mode, model) {
-  return privacyNotice(options.extraction_notices[mode]).replace('{model}', model ?? '모델 미지정');
+function modeNotice(mode) {
+  return privacyNotice(options.extraction_notices[mode]);
 }
 
 // 사용자가 올린 증빙에는 가상 사건용 문구("가상 문서 사본")를 쓰지 않는다: 실제 개인정보가 전송될 수 있다.
-function uploadModeNotice(mode, model) {
-  return privacyNotice(options.upload_extraction_notices[mode]).replace('{model}', model ?? '모델 미지정');
+function uploadModeNotice(mode) {
+  return privacyNotice(options.upload_extraction_notices[mode]);
 }
 
 // 적용 요건 확인 질문: 코드가 정한 사유 코드별로 필요한 입력 칸만 보여 준다.
@@ -574,8 +574,7 @@ function renderMode() {
   const mode = $('#mode').value;
   $('#cli-options').hidden = mode !== 'cli';
   $('#review-options').hidden = !$('#review-cli').checked;
-  $('#ollama-options').hidden = mode !== 'ollama';
-  $('#extraction-notice').textContent = modeNotice(mode, $('#ollama-model').value);
+  $('#extraction-notice').textContent = modeNotice(mode);
 }
 
 function casePath(scenario = currentCase.scenario, id = currentCase.case_id) {
@@ -830,9 +829,11 @@ function renderUploadList() {
 function renderUploadMode() {
   const automatic = $('#upload-mode').querySelector('[value="cli_auto"]');
   const allowed = $('#model-consent').checked && !$('#mode').querySelector('[value="cli_auto"]').disabled;
+  const menu = $('#upload-mode');
+  if (allowed && automatic.disabled) menu.value = 'cli_auto';
   automatic.disabled = !allowed;
-  if (!allowed && $('#upload-mode').value === 'cli_auto') $('#upload-mode').value = 'ollama';
-  $('#upload-notice').textContent = options ? uploadModeNotice($('#upload-mode').value, $('#ollama-model').value) : '';
+  if (!allowed && menu.value === 'cli_auto') menu.value = 'codex';
+  $('#upload-notice').textContent = options ? uploadModeNotice(menu.value === 'cli_auto' ? 'cli_auto' : 'cli') : '';
 }
 
 // 학원을 고르면 업로드 폼을 학원 증빙에 맞게 바꾼다(헬스장 전용 입력과 추출 방식 선택은 숨긴다).
@@ -1053,7 +1054,7 @@ $('#upload-form').addEventListener('submit', async (event) => {
   const operator = $('#fact-operator').value;
   const body = {
     upload_id: uploadId,
-    extraction: {mode, ...(mode === 'ollama' ? {model: $('#ollama-model').value} : {})},
+    extraction: mode === 'cli_auto' ? {mode} : {mode: 'cli', cli: mode},
     facts: {
       industry: $('#fact-industry').value || null,
       seller_is_sports_facility_operator: operator === '' ? null : operator === 'true',
@@ -1097,9 +1098,8 @@ $('#supplement-form').addEventListener('submit', (event) => {
 renderUploadList();
 start.addEventListener('submit', (event) => {
   event.preventDefault();
-  const {scenario, mode, model, cli, cli_model, review_cli_model} = Object.fromEntries(new FormData(start));
+  const {scenario, mode, cli, cli_model, review_cli_model} = Object.fromEntries(new FormData(start));
   const body = {mode};
-  if (mode === 'ollama') body.model = model;
   if (mode === 'cli') {
     body.cli = cli;
     body.cli_model = cli_model.trim();
@@ -1324,7 +1324,6 @@ async function initialize() {
     $('#cli-notice').textContent = options.cli_notice;
     $('#draft-notice').textContent = options.draft_notice;
     $('#cli').replaceChildren(...Object.entries(options.cli_labels).map(([value, label]) => new Option(label, value)));
-    $('#ollama-model').replaceChildren(...options.ollama_models.map((model) => new Option(model, model)));
     $('#mode').querySelector('[value="cli_auto"]').disabled = true;
     try {
       renderCliStatus(await fetchData('/demo/cli-status'), true);

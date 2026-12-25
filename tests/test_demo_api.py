@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from refundkeeper.api.main import create_app
 from refundkeeper.assistant.supervisor import WORKERS
 from refundkeeper.config import Settings
-from refundkeeper.extract.ollama import OllamaUnavailable, OllamaVlm
 from refundkeeper.extract.vlm import RawExtraction, RawItem
 
 
@@ -239,79 +238,6 @@ def test_dual_cli_fallback_requires_explicit_choice_and_records_documents(demo_c
     assert set(snapshot["cli_fallbacks"]) == set(fingerprints)
     assert all(label.startswith(source) for label in snapshot["cli_fallbacks"].values())
     assert demo_client.get(f"{path}/versions/1").json()["cli_fallbacks"] == snapshot["cli_fallbacks"]
-
-
-def test_ollama_retries_after_approval_without_silent_demo_fallback(demo_client, monkeypatch):
-    root = "/demo/cases/pt"
-    calls = []
-    items = _pt_items()
-
-    def read_page(self, *, doc_id, kind, page, image, ocr):
-        calls.append((self.name, doc_id, page))
-        assert "masked" in image.parts and "홍가상" not in ocr
-        if len(calls) == 1:
-            raise OllamaUnavailable("로컬 모델을 확인하세요.")
-        return RawExtraction(items=[x for x in items if (x.doc_id, x.page) == (doc_id, page)])
-
-    monkeypatch.setattr(OllamaVlm, "read_page", read_page)
-    state = demo_client.post(root, json={"mode": "ollama", "model": "gemma4:e4b"}).json()
-    assert calls == []
-    path = f"{root}/{state['case_id']}"
-    failed = approve(demo_client, path, state)
-    assert failed["extraction_error"] and failed["snapshot"] is None and len(calls) == 1
-    result = demo_client.post(path, json={"action": "retry_extraction"}).json()
-    assert result["snapshot"]["result"]["amount_rounded"] == "195000"
-    assert {model for model, _, _ in calls} == {"gemma4:e4b"}
-
-
-@pytest.mark.parametrize("recovered", [True, False])
-def test_ollama_reextracts_only_target_then_verifies(demo_client, monkeypatch, recovered):
-    initial_pages, region_requests = [], []
-    items = _pt_items()
-
-    def read_page(self, *, doc_id, kind, page, image, ocr):
-        initial_pages.append((doc_id, page))
-        return RawExtraction(items=[i for i in items if (i.doc_id, i.page) == (doc_id, page)
-                                    and i.field != "paid_amount"])
-
-    def read_region(self, *, doc_id, kind, page, image, bbox, ocr, field):
-        region_requests.append((field, doc_id, page, bbox))
-        assert field == "paid_amount" and "결제금액" in ocr and "카드번호" not in ocr
-        assert "masked" in image.parts and bbox[3] - bbox[1] < 100
-        amount = next(i for i in items if i.field == "paid_amount")
-        amount = amount if recovered else amount.model_copy(update={"value": "400000"})
-        # 잘라낸 영역에서 다른 필드를 덧붙여도 이전 필드를 변경하지 않는다.
-        unwanted = amount.model_copy(update={"field": "list_price"})
-        return RawExtraction(items=[amount, unwanted])
-
-    monkeypatch.setattr(OllamaVlm, "read_page", read_page)
-    monkeypatch.setattr(OllamaVlm, "read_region", read_region)
-    root = "/demo/cases/pt"
-    initial = demo_client.post(root, json={"mode": "ollama"}).json()
-    path = f"{root}/{initial['case_id']}"
-    assert not initial_pages and not region_requests
-    result = approve(demo_client, path, initial)
-    assert len(initial_pages) == len(set(initial_pages))
-    assert len(region_requests) == 1 and region_requests[0][:3] == ("paid_amount", "receipt", 1)
-    if recovered:
-        snapshot = result["snapshot"]
-        assert snapshot["result"]["amount_rounded"] == "195000"
-        assert snapshot["case"]["list_price"]["value"] == "400000"
-        assert snapshot["case"]["paid_amount"]["evidence"][0]["doc_id"] == "receipt"
-        trail = snapshot["extraction_handoffs"]
-    else:
-        assert result["snapshot"] is None
-        assert any(issue["field"] == "paid_amount" for issue in result["issues"])
-        trail = result["extraction_handoffs"]
-        held = demo_client.post(path, json={"action": "hold"}).json()["snapshot"]
-        assert held["result"]["amount_rounded"] is None and held["extraction_handoffs"] == trail
-        assert len(region_requests) == 1
-    assert [event["status"] for event in trail] == [
-        "requested", "candidate", "verified" if recovered else "needs_confirmation",
-    ]
-    assert [(event["sender"], event["receiver"]) for event in trail] == [
-        ("verification", "extraction"), ("extraction", "verification"), ("verification", "supervisor"),
-    ]
 
 
 def test_fastapi_serves_default_html_and_assets():

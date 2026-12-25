@@ -138,7 +138,7 @@ def check_other_tools() -> None:
     else:
         add("주의", "uv", "PATH에 없습니다. README는 uv 사용을 안내합니다. 직접 pip를 쓰는 경우는 무시해도 됩니다.")
     # 선택 기능: 설치 여부만 보고 실행하지 않는다(모델·구독 호출 없음).
-    for exe, label in (("ollama", "Ollama(로컬 AI 추출)"), ("codex", "Codex CLI(구독 AI 추출)"), ("claude", "Claude Code CLI(구독 AI 추출)")):
+    for exe, label in (("codex", "Codex CLI(구독 AI 추출)"), ("claude", "Claude Code CLI(구독 AI 추출)")):
         path = shutil.which(exe)
         add("OK" if path else "선택", label, path or "설치되지 않음 (가상 대역 시연에는 불필요)")
 

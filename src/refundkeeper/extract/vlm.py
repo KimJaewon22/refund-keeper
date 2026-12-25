@@ -1,15 +1,9 @@
-"""외부 VLM/LLM 어댑터 인터페이스. 제공자·모델은 환경변수(VLM_PROVIDER, VLM_MODEL, VLM_API_KEY)로 주입한다.
-
-- VLM 은 증빙 읽기와 필드 추출만 한다. 금액·기한 계산, 법적 결론은 하지 않는다.
-- 외부로 보내는 입력은 마스킹된 이미지/텍스트뿐이어야 한다(ingest_and_extract 가 마스킹본만 넘긴다).
-- 제공자는 아직 미정이다(열린 질문 6). 지금은 인터페이스, 미설정 오류, 테스트용 대역(ScriptedVlm)만 있다.
-"""
+"""마스킹 승인 후 Claude Code 또는 Codex CLI에 전달하는 추출 인터페이스."""
 from pathlib import Path
 from typing import Literal, Protocol
 
 from pydantic import BaseModel, Field, model_validator
 
-from refundkeeper.config import Settings
 from refundkeeper.extract.prompts import BASE_INSTRUCTIONS
 
 
@@ -21,26 +15,20 @@ class MaskingNotConfirmed(RuntimeError):
     """사용자가 마스킹 결과를 확인하기 전에는 외부 VLM 으로 아무것도 보낼 수 없다(하드 게이트)."""
 
 
-OLLAMA_MODELS = ("qwen3-vl:4b-instruct", "qwen3-vl:8b-instruct", "qwen3.5:4b", "gemma4:e4b")
 CliProvider = Literal["codex", "claude"]
 CLI_LABELS: dict[CliProvider, str] = {"codex": "Codex CLI", "claude": "Claude Code"}
 
 
 class ExtractionChoice(BaseModel):
-    mode: Literal["demo", "cli", "cli_auto", "ollama"] = "demo"
+    mode: Literal["demo", "cli", "cli_auto"] = "demo"
     cli: CliProvider = "codex"
     cli_model: str = Field(default="", max_length=100)
     review_cli: CliProvider | None = None
     review_cli_model: str = Field(default="", max_length=100)
-    # 로컬 VLM 모델. 구독 CLI 자동 추출(cli_auto)로 실제 읽은 사건은 None 으로 기록해 쓰지 않은 기본값이 남지 않게 한다.
-    model: Literal["qwen3-vl:4b-instruct", "qwen3-vl:8b-instruct", "qwen3.5:4b", "gemma4:e4b"] | None = (
-        "qwen3-vl:4b-instruct")
     reviewed_by: str = ""  # 자동 경로에서 실제로 교차 검토한 CLI·모델 표시(없으면 빈 값)
 
     @model_validator(mode="after")
     def validate_cli_roles(self) -> "ExtractionChoice":
-        if self.mode == "ollama" and self.model is None:
-            raise ValueError("로컬 추출에는 모델을 선택해 주세요.")
         if self.review_cli is not None and (self.mode != "cli" or self.review_cli == self.cli):
             raise ValueError("교차 검토에는 1차 추출과 다른 CLI를 선택해 주세요.")
         if (self.cli_model and self.mode not in {"cli", "cli_auto"}) or (self.review_cli_model and self.review_cli is None):
@@ -85,7 +73,7 @@ class UnconfiguredVlm:
     name = "unconfigured"
 
     def extract(self, masked_images, masked_text, doc_kinds):
-        raise VlmNotConfigured("VLM 제공자가 설정되지 않았습니다(.env 의 VLM_PROVIDER/VLM_MODEL).")
+        raise VlmNotConfigured("Claude Code 또는 Codex CLI 추출 방식을 선택하세요.")
 
 
 class ScriptedVlm:
@@ -97,14 +85,6 @@ class ScriptedVlm:
 
     def extract(self, masked_images, masked_text, doc_kinds):
         return self._result
-
-
-def get_vlm(settings: Settings | None = None) -> VlmAdapter:
-    s = settings or Settings()
-    if not s.vlm_provider:
-        return UnconfiguredVlm()
-    # TODO(열린 질문 6): 제공자 확정 후 여기에 어댑터를 등록한다. 모델명은 s.vlm_model 로 주입.
-    raise VlmNotConfigured(f"지원하지 않는 VLM_PROVIDER: {s.vlm_provider!r} (아직 어댑터 없음)")
 
 
 class GatedVlm:

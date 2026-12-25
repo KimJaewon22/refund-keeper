@@ -103,7 +103,8 @@
       <label for="upload-mode">내용을 읽는 방법</label>
       <select id="upload-mode">
         <option value="cli_auto">구독 CLI 자동 추출 (화면 맨 아래 「구독 CLI 연결 상태」를 열어 동의 체크 필요)</option>
-        <option value="ollama">로컬 Ollama (이 PC에서만 처리)</option>
+        <option value="codex">Codex CLI · 수동 가져오기</option>
+        <option value="claude">Claude Code · 수동 가져오기</option>
       </select>
       <p id="upload-notice" class="hint"></p>
       <button id="upload-start" class="btn btn-primary" type="submit" disabled>가리기 확인으로 넘어가기</button>
@@ -138,8 +139,7 @@
         <select id="mode" name="mode">
           <option value="demo">가상 대역</option>
           <option value="cli_auto">구독 CLI 자동 추출</option>
-          <option value="cli">기존 CLI 구독</option>
-          <option value="ollama">로컬 Ollama</option>
+          <option value="cli">Claude Code / Codex CLI 수동 가져오기</option>
         </select>
         <div id="cli-options" hidden>
           <label for="cli">1차 추출 CLI</label>
@@ -151,10 +151,6 @@
             <label for="review-model">교차 검토 모델명 (선택)</label>
             <input id="review-model" name="review_cli_model" maxlength="100">
           </div>
-        </div>
-        <div id="ollama-options" hidden>
-          <label for="ollama-model">설치한 로컬 비전 모델</label>
-          <select id="ollama-model" name="model"></select>
         </div>
       </details>
       <p id="extraction-notice" class="hint"></p>

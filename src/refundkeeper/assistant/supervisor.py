@@ -8,12 +8,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
 from refundkeeper.assistant.grounded import LAW_TOPICS, Task, explain, plan_question, synthesize
-from refundkeeper.assistant.model import LocalTextRouter
 from refundkeeper.assistant.models import FollowupResponse, ModelTrace, Worker, WorkerAnswer
 from refundkeeper.assistant.observability import Observability
 from refundkeeper.assistant.retrieval import QUERY_ALIASES, TOPICS, terms
 from refundkeeper.assistant.subscription_cli import SubscriptionCli
-from refundkeeper.assistant.vector_store import PublicVectorStore
 from refundkeeper.assistant.workers import draft_agent, evidence_agent, rules_agent, vendor_agent
 from refundkeeper.config import Settings
 from refundkeeper.graph.state import Snapshot
@@ -73,10 +71,7 @@ class SupervisorState(DelegateState, total=False):
 class Supervisor:
     def __init__(self, settings: Settings, cli: SubscriptionCli | None = None):
         self.cli = cli or SubscriptionCli(settings)
-        self.router = (LocalTextRouter(settings.supervisor_text_url, settings.supervisor_model)
-                       if settings.supervisor_model else None)
         self.observability = Observability.from_settings(settings)
-        self.vector_store = PublicVectorStore(settings) if settings.retrieval_embedding_model else None
         graph = StateGraph(SupervisorState)
         graph.add_node("supervisor", self._select)
         for worker in WORKERS:
@@ -95,11 +90,6 @@ class Supervisor:
                 return {"workers": [task.worker for task in plan.tasks], "tasks": {task.worker: task for task in plan.tasks},
                         "routing_decision": plan.decision, "routed_by_model": True, "model_trace": trace}
         workers = candidates(question)
-        if not workers and self.router and not state.get("use_cli"):
-            choice = self.router.choose("후속 요청을 담당할 에이전트를 고른다.", question,
-                                        {**LABELS, "unknown": "지원하지 않거나 불분명"})
-            if choice in WORKERS:
-                workers = [choice]
         return {"workers": workers, "model_trace": trace}
 
     @staticmethod
@@ -110,11 +100,11 @@ class Supervisor:
 
     def _lookup(self, worker: Worker, state: DelegateState) -> WorkerAnswer:
         # 같은 도구 인터페이스에서 각 담당이 사건 DB 또는 등록 법령을 조회한다.
-        args = state["question"], state["snapshot"], None if state.get("use_cli") else self.router
+        args = state["question"], state["snapshot"]
         task = state.get("task")
         focus = task.focus if task else []
         if worker == "rules":
-            return rules_agent(*args, vector_store=self.vector_store,
+            return rules_agent(*args,
                                sections=tuple(LAW_TOPICS[key] for key in focus if key in LAW_TOPICS),
                                wants_amount="case_calculation" in focus)
         if worker == "evidence" and focus:
@@ -160,8 +150,7 @@ class Supervisor:
             model_used = any(step.outcome == "accepted" for step in trace)
             template_used = (not state.get("routed_by_model") or any(a.explanation_mode == "template" for a in answers)
                              or bool(answers and not summary))
-            mode = ("mixed" if template_used else "subscription") if model_used else (
-                "local" if not use_cli and self.router else "template")
+            mode = ("mixed" if template_used else "subscription") if model_used else "template"
             if span is not None:
                 span.update(metadata={"worker_count": len(answers) + len(failed), "failed_worker_count": len(failed),
                                       "answer_path": mode})
@@ -172,5 +161,3 @@ class Supervisor:
 
     def close(self) -> None:
         self.observability.close()
-        if self.vector_store is not None:
-            self.vector_store.engine.dispose()

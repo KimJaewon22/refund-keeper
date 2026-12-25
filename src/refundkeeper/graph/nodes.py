@@ -23,7 +23,6 @@ from refundkeeper.extract.clauses import review_contract_pages
 from refundkeeper.extract.masking import MaskingReport, masking_fingerprint
 from refundkeeper.extract.ocr import OcrEngine
 from refundkeeper.extract.payment_date import find_payment_dates, payment_ambiguities
-from refundkeeper.extract.ollama import OllamaUnavailable, OllamaVlm
 from refundkeeper.extract.pipeline import (
     PARSERS, VerifiedDocument, build_case, build_verified_case, is_masked_image_of, masked_text_of, ocr_and_mask_docs,
     verify_items,
@@ -33,7 +32,7 @@ from refundkeeper.extract.prompts import PageText, build_request
 from refundkeeper.extract.promotions import SCANNED_KINDS, detect_promotions
 from refundkeeper.extract.special_conditions import find_special_condition_candidates
 from refundkeeper.extract.quotes import locate_quote
-from refundkeeper.extract.repair import ExtractionHandoff, MAX_ROUNDS, MAX_TARGETS_PER_ROUND, RepairTarget, find_target
+from refundkeeper.extract.repair import ExtractionHandoff
 from refundkeeper.extract.subscription_vlm import ApprovedCliVlm
 from refundkeeper.extract.vlm import (
     ExtractionChoice, GatedVlm, MaskingNotConfirmed, RawExtraction, VlmAdapter, cli_model_label, require_masking,
@@ -331,8 +330,6 @@ def make_extract(deps: Deps):
         if not pending_ids:
             return {}
         choice = state.get("extraction") or ExtractionChoice()
-        if choice.mode == "ollama":
-            return _run_ollama(state, deps.settings, choice)
         if choice.mode == "cli_auto":
             return _run_subscription(state, deps.cli)
         pend_pages = [p for p in state.get("masked_pages", []) if p.doc_id in pending_ids]
@@ -373,25 +370,6 @@ def _store_extraction(state: GraphState, extracted: RawExtraction, expected: dic
             "verified_docs": checked, "auto_cli_partial": {},
             "retry_doc_ids": list(expected),
             "events": [_ev("extract", f"{origin} 문서 인용 확인 {len(accepted)}건, 제외 {len(extracted.items) - len(accepted)}건")]}
-
-
-def _run_ollama(state: GraphState, settings: Settings, choice: ExtractionChoice) -> dict:
-    expected = _pending_fingerprints(state)
-    require_masking(expected, state.get("masking_approvals"), expected)
-    docs = _review_docs(state, list(expected), expected)
-    items = []
-    try:
-        adapter = OllamaVlm(settings.ollama_vlm_url, choice.model)
-        for doc in docs:
-            for page, image in zip(doc["masked_pages"], doc["masked_images"], strict=True):
-                extracted = adapter.read_page(doc_id=doc["doc_id"], kind=doc["kind"], page=page["page"],
-                                              image=Path(image), ocr=page["text"])
-                items.extend(extracted.items)
-    except OllamaUnavailable as exc:
-        return {"extraction_error": str(exc), "events": [_ev("extract", "로컬 추출 보류")]}
-    except ValueError:
-        return {"extraction_error": "로컬 Ollama 주소 설정을 확인하세요.", "events": [_ev("extract", "로컬 주소 오류")]}
-    return _store_extraction(state, RawExtraction(items=items), expected, f"Ollama {choice.model}")
 
 
 def _auto_error(message: str, *, partial: dict | None = None) -> dict:
@@ -479,9 +457,9 @@ def _run_subscription(state: GraphState, cli: SubscriptionCli | None) -> dict:
 
 
 def _used_choice(state: GraphState, primary: Route, reviewed_by: str) -> ExtractionChoice:
-    """자동 추출에서 실제로 읽은 CLI·모델을 기록한다(쓰지 않은 로컬 VLM 기본값은 비운다). 값 추출·계산과 무관."""
+    """자동 추출에서 실제로 읽은 CLI·모델을 기록한다. 값 추출·계산과 무관."""
     choice = state.get("extraction") or ExtractionChoice(mode="cli_auto")
-    return choice.model_copy(update={"cli": primary.provider, "cli_model": primary.model, "model": None,
+    return choice.model_copy(update={"cli": primary.provider, "cli_model": primary.model,
                                      "reviewed_by": reviewed_by})
 
 
@@ -830,107 +808,12 @@ def _special_condition_questions(state: GraphState, facts: UserFacts) -> list[Is
     return out
 
 
-def _retry_plan(state: GraphState) -> list[RepairTarget]:
-    case = state["case"]
-    kinds = {doc.doc_id: doc.kind for doc in state.get("docs", [])}
-    expected = _fingerprints(state, list(kinds))
-    approved = state.get("masking_approvals", {})
-    pages = [(kinds[p.doc_id], p) for p in state.get("masked_pages", [])
-             if p.doc_id in kinds and approved.get(p.doc_id) == expected[p.doc_id]]
-    batch = set(state.get("retry_doc_ids", []))
-    attempted = {target.key for target in state.get("retry_attempted", [])}
-    fields = {}
-    for issue in state.get("issues", []):
-        if issue.field == "period_type" and not case.contract_days.value and not case.contract_sessions.value:
-            fields.update(contract_days="missing", contract_sessions="missing")
-        elif issue.kind in {"missing", "conflict", "choose_arrival"} and hasattr(case, issue.field):
-            field = getattr(case, issue.field)
-            if field.value is None and not field.evidence:  # 근거가 있는 실제 값 충돌은 사람에게 전달
-                fields[issue.field] = "quote_unverified" if issue.kind == "conflict" else "missing"
-    targets = []
-    for field, reason in fields.items():
-        target = find_target(field, reason, pages)
-        if target and target.doc_id in batch and target.key not in attempted:
-            targets.append(target)
-    return targets[:MAX_TARGETS_PER_ROUND]
-
-
-def review_extraction(state: GraphState) -> dict:
-    """검증에서 확인된 문제만 인수인계하고, 진행이 없으면 루프를 종료한다."""
-    choice = state.get("extraction") or ExtractionChoice()
-    if choice.mode != "ollama":
-        return {"retry_targets": []}
-    round_no = state.get("retry_round", 0)
-    last_targets = state.get("retry_targets", [])
-    reports = [ExtractionHandoff(sender="verification", receiver="supervisor", round=round_no, target=target,
-                                 status=("verified" if getattr(state["case"], target.field).status
-                                         is FieldStatus.CONFIRMED else "needs_confirmation"))
-               for target in last_targets]
-    stalled = (state.get("retry_stalled", False) or
-               (bool(reports) and not any(report.status == "verified" for report in reports)))
-    targets = []
-    if not (stalled or state.get("hold") or state.get("pending_doc_ids")) and round_no < MAX_ROUNDS:
-        targets = _retry_plan(state)
-    requests = [ExtractionHandoff(sender="verification", receiver="extraction", status="requested",
-                                  round=round_no + 1, target=target) for target in targets]
-    return {"retry_targets": targets, "retry_stalled": stalled,
-            "extraction_handoffs": state.get("extraction_handoffs", []) + reports + requests}
-
-
-def make_region_retry(deps: Deps):
-    def retry_region(state: GraphState) -> dict:
-        targets = state["retry_targets"]
-        round_no = state.get("retry_round", 0) + 1
-        choice = state["extraction"]
-        doc_ids = list(dict.fromkeys(target.doc_id for target in targets))
-        expected = _fingerprints(state, doc_ids)
-        require_masking(doc_ids, state.get("masking_approvals"), expected)
-        images = {Path(path).name: Path(path) for path in state["masked_images"]}
-        pages = {(page.doc_id, page.page): page for page in state["masked_pages"]}
-        raw_pages = {(page.doc_id, page.page): page for page in state.get("raw_pages", [])}
-        docs = {doc.doc_id: doc for doc in state["docs"]}
-        adapter = OllamaVlm(deps.settings.ollama_vlm_url, choice.model)
-        accepted, reports = [], []
-        for target in targets:
-            page = pages[target.doc_id, target.page]
-            doc = docs[target.doc_id]
-            raw = raw_pages.get((target.doc_id, target.page))
-            if raw is None:
-                raw = deps.ocr.read(doc.pages[target.page - 1], target.doc_id, target.page)
-            scoped = page.model_copy(update={"words": [word for word in page.words if word.line == target.line]})
-            image = images[f"{target.doc_id}_p{target.page}.png"]
-            try:
-                response = adapter.read_region(doc_id=target.doc_id, kind=doc.kind, page=target.page,
-                                               image=image, bbox=target.bbox, ocr=scoped.text, field=target.field)
-                items = []
-                for item in response.items:
-                    if item.field != target.field or (item.doc_id, item.page) != (target.doc_id, target.page):
-                        continue
-                    crop_quote = locate_quote(item.quote, [scoped], target.doc_id, target.page)
-                    original_quote = locate_quote(item.quote, [raw], target.doc_id, target.page)
-                    # 같은 숫자가 문서의 다른 곳에 먼저 나오면 그 좌표로 연결하지 않는다.
-                    if crop_quote and original_quote and crop_quote.bbox == original_quote.bbox:
-                        items.append(item)
-            except OllamaUnavailable:
-                items = []
-            accepted.extend(items)
-            reports.append(ExtractionHandoff(sender="extraction", receiver="verification", round=round_no,
-                                             target=target, status="candidate" if items else "no_candidate"))
-        return {"raw_items": state.get("raw_items", []) + accepted, "retry_round": round_no,
-                "retry_attempted": state.get("retry_attempted", []) + targets,
-                "extraction_handoffs": state.get("extraction_handoffs", []) + reports,
-                "events": [_ev("retry_region", f"{round_no}회차 영역 {len(targets)}건, 후보 {len(accepted)}건")]}
-    return retry_region
-
-
 def make_routes(settings: Settings):
     """질문(interrupt) 여부 결정. 사용자 행동으로 상태가 바뀔 수 있을 때만 묻고, 횟수에 상한을 둔다."""
     def can_ask(state: GraphState) -> bool:
         return state.get("ask_count", 0) < settings.max_interrupts
 
     def after_reconcile(state: GraphState) -> str:
-        if state.get("retry_targets"):
-            return "retry_region"
         issues = state.get("issues", [])
         # 마스킹 확인은 masking_review 에서만 묻는다. 확인되지 않은 문서가 남아 있으면(상한·보류) 되묻지 않고 보류로 종료한다.
         masking_blocked = any(i.kind == "masking_unconfirmed" for i in issues)

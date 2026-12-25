@@ -1,5 +1,4 @@
 """사건 상태를 읽고 담당 영역 내에서 조회 도구를 선택하는 에이전트."""
-from refundkeeper.assistant.model import LocalTextRouter
 from refundkeeper.assistant.models import WorkerAnswer
 from refundkeeper.assistant.retrieval import retrieve, retrieve_sections, terms
 from refundkeeper.graph.state import Snapshot
@@ -19,15 +18,10 @@ FIELD_STATUS = {"confirmed": "근거 확인", "conflict": "값 충돌", "missing
                 "user_stated": "사용자 입력"}
 
 
-def evidence_agent(question: str, snapshot: Snapshot, router: LocalTextRouter | None, *,
+def evidence_agent(question: str, snapshot: Snapshot, *,
                    fields: tuple[str, ...] = ()) -> WorkerAnswer:
     query = terms(question)
     selected = list(fields) or [name for name, (_, keywords) in FIELDS.items() if any(word in query for word in keywords)]
-    if not selected and router:
-        choice = router.choose("요청이 가리키는 증빙 필드를 분류한다.", question,
-                               {**{k: v[0] for k, v in FIELDS.items()}, "unknown": "불분명"})
-        if choice in FIELDS:
-            selected.append(choice)
     if not selected:
         conditions = snapshot.result.recompute_conditions or [i.unblock for i in snapshot.issues if i.unblock]
         return WorkerAnswer(worker="evidence", status="needs_confirmation",
@@ -49,22 +43,13 @@ def evidence_agent(question: str, snapshot: Snapshot, router: LocalTextRouter | 
                         status="needs_confirmation" if unconfirmed else "answered")
 
 
-def rules_agent(question: str, snapshot: Snapshot, router: LocalTextRouter | None, *, vector_store=None,
+def rules_agent(question: str, snapshot: Snapshot, *,
                 sections: tuple[str, ...] = (), wants_amount: bool = False) -> WorkerAnswer:
     result = snapshot.result
     sources = retrieve_sections(question, result.rule_version, sections)
     asks_amount = wants_amount or any(phrase in terms(question) for phrase in ("환급액", "검산액", "환급얼마", "공식기준"))
     if not sources and asks_amount and result.clause in {"가목", "나목"}:
         sources = retrieve(result.clause, result.rule_version)
-    reranked = vector_store.rerank(question, sources) if vector_store is not None and not sections else None
-    if reranked is not None:
-        sources = reranked
-    elif len(sources) > 1 and router:
-        # 모델은 검색 결과를 좁히는 데 쓰며, 원문이나 계산값을 작성하지 않는다.
-        choice = router.choose("검색된 근거 중 질문과 가장 직접 관련된 항목을 고른다.", question,
-                               {str(i): hit.section for i, hit in enumerate(sources)})
-        if choice == "1":
-            sources.reverse()
     lines = []
     if sources:
         titles = " · ".join(hit.section for hit in sources)
@@ -85,7 +70,7 @@ def rules_agent(question: str, snapshot: Snapshot, router: LocalTextRouter | Non
                         "needs_confirmation", detail="\n".join(lines), sources=sources)
 
 
-def vendor_agent(_question: str, snapshot: Snapshot, _router: LocalTextRouter | None) -> WorkerAnswer:
+def vendor_agent(_question: str, snapshot: Snapshot) -> WorkerAnswer:
     seller = snapshot.seller_formula
     if seller is None:
         return WorkerAnswer(worker="vendor", status="needs_confirmation", detail="사업자 답변 증빙이 필요합니다.")
@@ -104,7 +89,7 @@ def vendor_agent(_question: str, snapshot: Snapshot, _router: LocalTextRouter | 
                         "answered", detail="\n".join(lines), evidence=seller.evidence)
 
 
-def draft_agent(question: str, snapshot: Snapshot, _router: LocalTextRouter | None, *,
+def draft_agent(question: str, snapshot: Snapshot, *,
                 kinds: tuple[DraftKind, ...] = ()) -> WorkerAnswer:
     if snapshot.draft_review and not snapshot.draft_review.passed:
         return WorkerAnswer(worker="drafts", status="needs_confirmation",

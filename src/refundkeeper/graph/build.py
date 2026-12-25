@@ -1,7 +1,6 @@
 """LangGraph 조립.
 
-흐름: ingest → mask → masking_review[사용자 확인 하드 게이트] → extract → verify_quotes → reconcile → review_extraction
-        → (승인된 영역을 재확인할 수 있으면) retry_region → verify_quotes
+흐름: ingest → mask → masking_review[사용자 확인 하드 게이트] → extract → verify_quotes → reconcile
         → (사용자가 풀 수 있는 이슈가 있으면) ask_user[interrupt] → ingest 로 재진입
         → applicability → (사용자가 풀 수 있는 사유뿐이면 ask_user, 풀 수 없는 사유가 있으면 결과로 종료) → compute → seller_formula_check → verify_result → draft → version_snapshot
 
@@ -26,8 +25,6 @@ def build_graph(deps: Deps, checkpointer):
     g.add_node("extraction_recovery", nodes.extraction_recovery)
     g.add_node("verify_quotes", nodes.make_verify_quotes(deps))
     g.add_node("reconcile", nodes.reconcile)
-    g.add_node("review_extraction", nodes.review_extraction)
-    g.add_node("retry_region", nodes.make_region_retry(deps))
     g.add_node("ask_user", nodes.ask_user)
     g.add_node("applicability", nodes.applicability)
     g.add_node("compute", nodes.make_compute(deps))
@@ -40,7 +37,7 @@ def build_graph(deps: Deps, checkpointer):
 
     g.add_edge(START, "ingest")
     for a, b in [("ingest", "mask"), ("mask", "masking_review"), ("cli_import", "verify_quotes"),
-                 ("verify_quotes", "reconcile"), ("reconcile", "review_extraction"), ("retry_region", "verify_quotes"),
+                 ("verify_quotes", "reconcile"), 
                  ("compute", "seller_formula_check"), ("seller_formula_check", "verify_result"),
                  ("verify_result", "draft"), ("draft", "validate_drafts"), ("validate_drafts", "version_snapshot"),
                  ("version_snapshot", END),
@@ -53,7 +50,7 @@ def build_graph(deps: Deps, checkpointer):
                             ["extraction_recovery", "verify_quotes"])
     g.add_conditional_edges("extraction_recovery", nodes.route_after_extraction_recovery,
                             ["verify_quotes", "masking_review", "extract"])
-    g.add_conditional_edges("review_extraction", after_reconcile,
-                            {"retry_region": "retry_region", "ask_user": "ask_user", "applicability": "applicability"})
+    g.add_conditional_edges("reconcile", after_reconcile,
+                            {"ask_user": "ask_user", "applicability": "applicability"})
     g.add_conditional_edges("applicability", after_applicability, {"ask_user": "ask_user", "compute": "compute"})
     return g.compile(checkpointer=checkpointer)

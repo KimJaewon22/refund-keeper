@@ -35,7 +35,7 @@ from refundkeeper.extract.ocr import OcrEngine, OcrPage, get_default_ocr
 from refundkeeper.extract.prompts import PageText, build_request, extraction_instructions
 from refundkeeper.extract.quotes import locate_quote
 from refundkeeper.extract.repair import ExtractionHandoff
-from refundkeeper.extract.vlm import (CLI_LABELS, OLLAMA_MODELS, ExtractionChoice, RawExtraction, UnconfiguredVlm,
+from refundkeeper.extract.vlm import (CLI_LABELS, ExtractionChoice, RawExtraction, UnconfiguredVlm,
                                       cli_model_label)
 from refundkeeper.graph.build import build_graph
 from refundkeeper.graph.nodes import Deps, _fingerprints
@@ -68,7 +68,6 @@ def web_options() -> dict:
         "cli_notice": CLI_NOTICE,
         "draft_notice": DRAFT_NOTICE,
         "cli_labels": CLI_LABELS,
-        "ollama_models": OLLAMA_MODELS,
         "draft_labels": DRAFT_LABELS,
     }
 
@@ -371,22 +370,15 @@ class DemoService:
         return existed
 
     def agent_engines(self, choice: ExtractionChoice) -> dict[str, str]:
-        local_router = self.supervisor.router
         if self.cli.settings.cli_enabled:
             routing = "구독 CLI · 필요시 키워드 분류"
         else:
-            routing = f"키워드 분류 · 필요시 로컬 {local_router.model}" if local_router else "키워드 분류"
+            routing = "키워드 분류"
         law_search = "등록 판본 검색"
-        if self.supervisor.vector_store is not None:
-            law_search += " · 로컬 임베딩 재정렬"
-        if local_router:
-            law_search += f" · 필요시 로컬 {local_router.model}로 순서 선택"
         if choice.mode == "cli":
             extraction = cli_model_label(choice.cli, choice.cli_model)
         elif choice.mode == "cli_auto":
             extraction = "구독 CLI 자동 추출 · 마스킹 승인 후 실행"
-        elif choice.mode == "ollama":
-            extraction = f"로컬 Ollama · {choice.model}"
         else:
             extraction = "가상 대역"
         engines = {"총괄 에이전트": f"LangGraph · {routing}", "증빙 추출 에이전트": extraction}
@@ -492,7 +484,7 @@ def start_upload(body: UploadStart, request: Request) -> DemoCase:
     """사용자가 올린 증빙으로 사건을 시작한다. 가상 대역은 올린 이미지를 읽을 수 없어 쓸 수 없다."""
     service: DemoService = request.app.state.demo
     if body.extraction.mode == "demo":
-        raise HTTPException(409, "올린 자료는 가상 대역으로 읽을 수 없습니다. 구독 CLI 또는 로컬 Ollama를 선택해 주세요.")
+        raise HTTPException(409, "올린 자료는 가상 대역으로 읽을 수 없습니다. Claude Code 또는 Codex CLI를 선택해 주세요.")
     if body.extraction.mode == "cli_auto" and not has_model_consent(request):
         raise HTTPException(409, "마스킹된 증빙을 구독 CLI로 보내는 데 동의해 주세요.")
     if body.extraction.mode == "cli_auto" and not service.cli.available("extract"):

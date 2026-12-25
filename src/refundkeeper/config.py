@@ -10,12 +10,6 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "sqlite:///./refundkeeper.sqlite3"
-    vlm_provider: str = ""
-    vlm_model: str = ""
-    vlm_api_key: str = ""
-    ollama_vlm_url: str = "http://127.0.0.1:11434"
-    supervisor_model: str = ""
-    supervisor_text_url: str = "http://127.0.0.1:11434/v1"
     # 본인 PC에서 구독 CLI를 자동 호출하도록 명시적으로 켠다.
     cli_enabled: bool = False
     cli_timeout_seconds: int = Field(default=60, ge=1, le=180)
@@ -24,12 +18,9 @@ class Settings(BaseSettings):
     cli_codex_worker_model: str = "gpt-6.2-sol"
     cli_claude_supervisor_model: str = "claude-opus-5-5"
     cli_claude_extraction_model: str = "claude-sonnet-5-5"
-    # TODO(NEEDS_CONFIRMATION): 모델 배정 표의 제안 역할은 사용자 설정으로 활성화한다.
-    cli_claude_worker_model: str = ""
-    cli_codex_extraction_model: str = ""
+    cli_claude_worker_model: str = "claude-sonnet-5-5"
+    cli_codex_extraction_model: str = "gpt-6.2-sol"
     cli_codex_confirmation_model: str = ""
-    retrieval_embedding_model: str = ""
-    retrieval_embed_url: str = "http://127.0.0.1:11434/api/embed"
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_base_url: str = ""

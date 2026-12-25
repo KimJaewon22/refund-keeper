@@ -10,6 +10,8 @@ $ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $env:PYTHONUTF8 = "1"
+# CLI 연결 상태만 확인한다. 자동 전송에는 화면 동의와 증빙별 가리기 승인이 필요하다.
+if (-not $env:CLI_ENABLED) { $env:CLI_ENABLED = "true" }
 
 if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
     Write-Host "uv를 찾지 못했습니다. https://docs.astral.sh/uv/ 에서 설치한 뒤 다시 실행하세요." -ForegroundColor Red
