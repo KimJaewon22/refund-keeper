@@ -29,9 +29,6 @@ const SPECIAL_CONDITION_INPUTS = [
   ['#cond-transferred', 'membership_transferred'], ['#cond-prior-refund', 'prior_refund_received'],
   ['#cond-bundled', 'bundled_with_other_service'],
 ];
-const SELLER_STATUS = {
-  confirmed: ['명시된 산식', 'ok'], hypothesis: ['산식 가설', 'warn'], unreproducible: ['재현 불가', 'danger'], not_checked: ['검산 미제공 · 사업자에게 산식 확인 필요', 'warn'],
-};
 const MODES = {demo: '연습용(AI 없음)', cli: '구독 CLI 수동 가져오기', cli_auto: '구독 CLI 자동 추출'};
 const CLI_STATE = {connected: '구독 로그인 확인', missing: 'CLI 설치 확인 필요', disabled: '자동 호출 꺼짐',
   subscription_required: '본인 구독 CLI 로그인 필요', unavailable: '연결 확인 실패', unverified: '모델 실행 미확인',
@@ -78,22 +75,6 @@ function setStep(active) {
     if (position === index) item.setAttribute('aria-current', 'step');
     else item.removeAttribute('aria-current');
   });
-}
-
-function barRow({label, value, sub, main, ratio}) {
-  const row = el('div', undefined, `bar-row${main ? ' main' : ''}`);
-  row.setAttribute('role', 'listitem');
-  const head = el('div', undefined, 'bar-head');
-  head.append(el('span', label, 'bar-label'), el('strong', value, value === '확인 필요' ? 'bar-amount na' : 'bar-amount'));
-  const track = el('div', undefined, ratio == null ? 'bar-track empty' : 'bar-track');
-  if (ratio != null) {
-    const fill = el('div', undefined, 'bar-fill');
-    track.append(fill);
-    requestAnimationFrame(() => fill.style.setProperty('--w', String(ratio)));   // 길이만 화면용 비율(금액 표시는 서버 값 그대로)
-  }
-  row.append(head, track);
-  if (sub) row.append(el('span', sub, 'bar-sub'));
-  return row;
 }
 
 function section(title, ...children) {
@@ -143,6 +124,53 @@ function variantRows(snapshot) {
   ];
 }
 
+// 차이가 난 이유는 이미 계산된 산식 후보를 한 문장으로 옮긴다. 사실로 단정하지 않는다.
+function gapReason(seller) {
+  if (seller?.amount == null) return '안내액이 나온 계산식을 찾지 못했어요.';
+  if (seller.status === 'confirmed' && seller.stated_formula) return `사업자가 밝힌 산식(${seller.stated_formula})으로 계산하면 안내액이 나옵니다.`;
+  const inputs = seller.candidates?.[0]?.inputs ?? {};
+  if (inputs['이용료 기준액'] && inputs['결제액'] && inputs['이용료 기준액'] !== inputs['결제액']) {
+    return `사용분을 정상가 ${won(inputs['이용료 기준액'])}으로 계산하면 안내액과 같아집니다.`;
+  }
+  if (seller.candidates?.length) return `${seller.candidates[0].formula} 식으로 계산하면 안내액과 같아집니다.`;
+  return '안내액이 나온 계산식을 찾지 못했어요.';
+}
+
+// 날짜 기준은 화면에서 여기 한 곳에서만 알린다.
+function dateBasisLine(snapshot) {
+  const basis = snapshot?.result?.date_basis;
+  if (!basis || snapshot.result.amount_rounded == null) return '';
+  const other = basis === 'requested_at' ? 'arrived_at' : 'requested_at';
+  const DAY = {requested_at: '해지를 요청한 날', arrived_at: '사업자가 받은 날'};
+  const first = `${DAY[basis] ?? basis} 기준입니다.`;
+  const amounts = snapshot.variant_amounts?.date_basis ?? {};
+  if (amounts[other]) {
+    return amounts[other] === amounts[basis] ? `${first} ${DAY[other]} 기준도 같은 금액입니다.`
+      : `${first} ${DAY[other]} 기준이면 ${amounts[other]}입니다.`;
+  }
+  const field = other === 'arrived_at' ? snapshot.case.termination_arrived_at : snapshot.case.termination_requested_at;
+  return field?.value ? first : `${first} ${DAY[other]}은 증빙에서 확인하지 못해 모릅니다.`;
+}
+
+// 금액이 달라질 수 있거나 사용자가 확인해야 하는 것(날짜 기준은 위 한 곳에서 알린다).
+function checkItems(snapshot) {
+  const items = [];
+  const rule = snapshot?.result;
+  const policy = snapshot?.variant_amounts?.policy ?? {};
+  if (new Set(Object.values(policy)).size > 1) {
+    items.push(`일수를 세는 방식에 따라 금액이 달라져요(${Object.entries(policy).map(([k, v]) => `${POLICY[k] ?? k} ${v}`).join(', ')}). 계약서의 일수 계산 기준을 확인해 주세요.`);
+  }
+  const seller = snapshot?.seller_formula;
+  if (rule?.status === 'OK' && seller?.status === 'hypothesis') items.push('사업자 산식은 금액에 맞춰 본 가설이에요. 실제 계산식은 사업자에게 확인해 주세요.');
+  if (rule?.status === 'OK' && seller?.status === 'unreproducible') {
+    items.push(snapshot.case.vendor_refund_amount?.value == null
+      ? '사업자가 안내한 금액이 있다면 그 답변을 증빙에 더해 주세요. 지금은 비교하지 않았어요.'
+      : '사업자에게 안내액의 계산식을 물어 주세요.');
+  }
+  if (rule?.status === 'OK' && String(rule.amount_exact ?? '').match(/\.0*[1-9]/)) items.push('원 미만을 어떻게 처리하는지 확인해 주세요. 화면은 반올림한 금액이에요.');
+  return items;
+}
+
 function renderComparison(snapshot) {
   const rule = snapshot?.result;
   const seller = snapshot?.seller_formula;
@@ -153,53 +181,38 @@ function renderComparison(snapshot) {
 
   const reference = referenceOnly ? (rule.reference_amount_rounded ?? null) : null;
   const shown = reference ?? (assumed && rule?.status === 'OK' ? rule.amount_rounded : official);
-  const [sellerLabel] = SELLER_STATUS[seller?.status] ?? [null];
 
-  // 큰 숫자: 공식 기준 값(가정 기반이면 가정 계산액이라고 밝힌다)
+  // 큰 숫자: 검산액(가정 기반이면 가정 계산액이라고 밝힌다)
   const value = $('#verdict-value');
-  value.textContent = won(shown);
+  value.textContent = shown == null ? '아직 확정 전' : won(shown);
   value.className = shown == null ? 'verdict-value na' : 'verdict-value';
-  $('#verdict-label').textContent = shown == null ? '공식 기준 계산값을 아직 확정할 수 없어요'
+  $('#verdict-label').textContent = shown == null ? '검산액'
     : reference != null ? '참고용 계산값 · 행정예고안(확정·시행 전)'
-    : assumed ? '현재 가정으로 계산한 금액' : referenceOnly ? '참고용 계산값' : '공식 산식으로 계산한 금액 · 날짜 기준 확인 필요';
+    : assumed ? '현재 가정으로 계산한 금액' : referenceOnly ? '참고용 계산값' : '검산액';
 
-  // 막대: 가장 큰 값을 100%로 놓은 상대 길이(표시용)
-  const amounts = [seller?.amount, contract?.amount_rounded, shown].map((v) => (v == null ? null : Number(v)));
-  const max = Math.max(0, ...amounts.filter((v) => v != null && v > 0));
-  const ratio = (v) => (v == null ? null : max > 0 ? Math.max(0, Math.min(1, v / max)) : 0);
-  $('#amounts').replaceChildren(
-    barRow({label: '사업자가 안내한 금액', value: won(seller?.amount), sub: sellerLabel, ratio: ratio(amounts[0])}),
-    barRow({label: '계약서 문구 적용 참고값', value: won(contract?.amount_rounded), sub: '계약 조항에 따른 참고값', ratio: ratio(amounts[1])}),
-    barRow({
-      label: reference != null ? '참고용 계산값(행정예고안)' : assumed ? '가정 계산액' : '공식 기준 계산값',
-      value: won(shown), main: true, ratio: ratio(amounts[2]),
-      sub: reference != null ? '확정·시행 전 기준이라 법적 기준이 아니에요. 확정되면 달라질 수 있어요.'
-        : assumed ? '증빙 없이 말씀하신 값을 가정해 계산했어요' : official != null ? `${BASIS[rule.date_basis] ?? ''} 기준으로 계산 · 어느 날짜가 맞는지는 확인 필요` : privacyNotice(rule?.missing_facts?.[0] ?? ''),
-    }),
-  );
-
-  // 해지일 산입 기준 등으로 금액이 달라지면 주된 금액 아래에 같은 수준으로 병기한다(확정된 하나의 금액처럼 보이지 않게).
-  const rows = variantRows(snapshot);
-  if (new Set(rows.map((row) => row[1])).size > 1) {   // 기준을 바꿔도 금액이 같으면(예: 이용 개시 전) 병기하지 않는다
-    $('#amounts').append(el('p', '날짜 기준에 따라 달라지는 금액', 'subhead'), keyValues(rows),
-      el('p', '어느 기준이 맞는지는 확인이 필요해요. 사업자에게 적용 기준을 확인해 달라고 요청할 수 있어요.', 'hint'));
-  }
-
-  // 차이는 서버가 Decimal로 계산한 문자열을 그대로 표시한다.
+  // 사업자 안내액, 차이, 차이가 난 이유. 차이는 서버가 Decimal로 계산한 문자열을 그대로 표시한다.
+  const sellerAmount = seller?.amount ?? snapshot?.case.vendor_refund_amount?.value ?? null;
+  // 결과가 저장되기 전(보완 질문 중)에는 안내액을 '없다'고 말하지 않는다.
+  const rows = snapshot ? [['사업자 안내액', sellerAmount == null ? '증빙에서 찾지 못함' : won(sellerAmount)]] : [];
   const gap = snapshot?.seller_gap;
-  const difference = $('#difference');
   if (gap != null) {
     const amount = String(gap).replace(/^-/, '');
     const who = assumed ? '가정 계산액이' : '검산액이';
-    difference.textContent = /^0(?:\.0+)?$/.test(amount) ? '사업자 안내액과 같아요.'
-      : `${who} 사업자 안내액보다 ${won(amount)} ${String(gap).startsWith('-') ? '적어요' : '많아요'}.`;
-  } else {
-    difference.textContent = '';
+    rows.push(['차이', /^0(?:\.0+)?$/.test(amount) ? '사업자 안내액과 같아요.'
+      : `${won(amount)} · ${who} ${String(gap).startsWith('-') ? '더 적어요' : '더 많아요'}`]);
   }
+  if (shown != null && sellerAmount != null && (gap == null || !/^-?0(?:\.0+)?$/.test(String(gap)))) rows.push(['차이가 난 이유', gapReason(seller)]);
+  if (contract?.amount_rounded != null) rows.push(['계약서 문구 적용 참고값', won(contract.amount_rounded)]);
+  if (reference != null) rows.push(['주의', '확정·시행 전 기준이라 법적 기준이 아니에요. 확정되면 달라질 수 있어요.']);
+  else if (assumed) rows.push(['주의', '증빙 없이 말씀하신 값을 가정해 계산했어요.']);
+  else if (official == null && rule?.missing_facts?.[0]) rows.push(['확정하지 않은 까닭', privacyNotice(rule.missing_facts[0])]);
+  $('#amounts').replaceChildren(keyValues(rows));
+  $('#difference').textContent = dateBasisLine(snapshot);
+
   const badge = $('#kind-badge');
   const tone = assumed ? 'warn' : referenceOnly ? '' : official != null ? 'ok' : 'danger';
   badge.className = `tag ${tone}`.trim();
-  badge.textContent = assumed ? '가정 기반 결과' : referenceOnly ? '참고용 결과' : official != null ? '공식 산식 · 날짜 기준 확인 필요' : '확정 불가';
+  badge.textContent = assumed ? '가정 기반 결과' : referenceOnly ? '참고용 결과' : official != null ? '공식 산식으로 검산' : '확정 불가';
 }
 
 function renderDetails(snapshot) {
@@ -394,10 +407,13 @@ function renderSnapshot(snapshot, historical = false) {
   renderDetails(snapshot);
   if (snapshot) $('#details').append(processView(caseSteps(snapshot)));
   const issues = historical ? snapshot.issues : currentCase.issues.length ? currentCase.issues : snapshot?.issues ?? [];
-  const messages = [...new Set([...issues.flatMap(({message, unblock}) => unblock ? [message, unblock] : [message]),
-    ...(snapshot?.result?.missing_facts ?? [])])];
-  $('#issues').replaceChildren(...messages.map((message) => el('li', privacyNotice(message))));
-  $('#issues-wrap').hidden = messages.length === 0;
+  const explained = new Set(issues.map(({message}) => message));   // 한 가지는 설명과 해결 방법을 한 줄로 묶어 센다
+  const messages = [...new Set([...issues.map(({message, unblock}) => unblock ? `${message} ${unblock}` : message),
+    ...(snapshot?.result?.missing_facts ?? []).filter((fact) => !explained.has(fact))])];
+  const checks = [...messages.map(privacyNotice), ...checkItems(snapshot)];
+  $('#issues').replaceChildren(...checks.map((message) => el('li', message)));
+  $('#issues-title').textContent = `확인할 것 ${checks.length}가지`;
+  $('#issues-wrap').hidden = checks.length === 0;
   const conditionQuestions = issues.filter(({kind}) => kind === 'ask_special_condition');
   const conditionContainer = $('#special-condition-questions');
   conditionContainer.hidden = historical || retryable || conditionQuestions.length === 0;
