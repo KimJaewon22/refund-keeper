@@ -372,24 +372,32 @@ ISSUES = (
     (r"위약금|수수료.{0,4}공제|비용.{0,3}(?:청구|공제)|정상가",
      (_GA, "continued_transaction_notice:art4", _ACT32), (_A3, _A3L)),
     (r"(?:이용|개시|시작|수강)(?:하기)?전|이용하지못|한번도", (_GA, _N1), (_A3, _A3L)),
-    (r"해지|해약|취소|철회|환급|환불|반환|수강료|단축|그만|양도만", (_GA, _ACT31), (_A3, _A3L)),
+    (r"해지|해약|취소|철회|환급|환불|반환|수강료|단축|그만|양도만|못다[니녀닐]|이사(?:가|를|때문|해서)", (_GA, _ACT31), (_A3, _A3L)),
 )
 # 이 말이 있으면 환급 쟁점이 아니다(다침, 분실, 유학 대행, 운전면허 학원 등 등록한 법령 밖).
-OUTSIDE = re.compile(r"다쳤|다친|부상|상해|사고|분실|도난|현금영수증|세금|착오|잘못결제|전형료|유학원|어학연수|"
+OUTSIDE = re.compile(r"부상|상해|사고|분실|도난|현금영수증|세금|착오|잘못결제|전형료|유학원|어학연수|"
                      r"운전(?:면허)?학원|사물함사용료지급")
 ISSUE_WEIGHT = 3
-# 다침·치료비 질문. 등록한 법령에 근거가 없으므로 환급 조문을 내지 않고 1372 로 안내한다.
-# 띄어쓰기를 지우기 전의 원문에서 찾는다("한다 치면"이 '다치'가 되지 않게).
+# 다침 질문. 치료비나 배상을 묻거나 환급 얘기가 없으면 등록한 법령에 근거가 없으므로 1372 로 안내한다.
+# "다쳐서 못 다니는데 환불되나요"는 본인 사정으로 해지하는 환급 질문이므로 환급 기준을 찾는다.
+# 다침 낱말은 띄어쓰기를 지우기 전의 원문에서 찾는다("한다 치면"이 '다치'가 되지 않게).
 INJURY = re.compile(r"다[치쳐쳤친]|찔[려렸린리]|치료비|병원")
+_COMPENSATION = re.compile(r"치료비|병원비|배상|보상|합의금|보험")
+_REFUND_TALK = re.compile(r"해지|해약|환급|환불|반환|돌려|위약금|그만|못다[니녀닐]|취소")
 
 
 def is_injury(question: str) -> bool:
+    query = terms(question)
+    return bool(INJURY.search(question)) and (bool(_COMPENSATION.search(query)) or not _REFUND_TALK.search(query))
+
+
+def mentions_injury(question: str) -> bool:
     return bool(INJURY.search(question))
 
 
 def issue_ranking(question: str, hits: tuple[SourceHit, ...]) -> list[int]:
     query = terms(question)
-    if OUTSIDE.search(query):
+    if OUTSIDE.search(query) or is_injury(question):
         return []
     place = {hit.source_id: i for i, hit in enumerate(hits)}
     academy = any(hit.industry == "academy" for hit in hits)

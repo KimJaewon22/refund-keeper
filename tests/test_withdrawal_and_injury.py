@@ -2,9 +2,9 @@
 import pytest
 
 from refundkeeper.assistant import rag
-from refundkeeper.assistant.grounded import question_cues
+from refundkeeper.assistant.grounded import FOCUSES, question_cues
 from refundkeeper.assistant.retrieval import corpus, is_injury, related, retrieve
-from refundkeeper.assistant.supervisor import Supervisor
+from refundkeeper.assistant.supervisor import Supervisor, case_tasks
 from refundkeeper.config import Settings
 from refundkeeper.rules.registry import get_registry
 
@@ -61,7 +61,7 @@ def test_seven_days_is_the_only_number_in_cues():
 
 
 @pytest.mark.parametrize("question", [
-    "운동하다 다쳤는데 치료비를 받을 수 있나요?", "기구에 찔려 병원에 갔어요 환불되나요", "아이가 학원에서 다쳐서 그만둬요",
+    "운동하다 다쳤는데 치료비를 받을 수 있나요?", "기구에 찔려 병원에 갔어요 배상되나요", "아이가 학원에서 다쳤어요",
 ])
 @pytest.mark.parametrize("industry", ["gym", "academy"])
 def test_injury_questions_end_with_1372_without_models_or_articles(industry, question):
@@ -76,3 +76,45 @@ def test_injury_questions_end_with_1372_without_models_or_articles(industry, que
 @pytest.mark.parametrize("question", ["해지한다 치면 위약금이 얼마예요", "폐업하면 환불은요"])
 def test_injury_words_do_not_catch_ordinary_questions(question):
     assert not is_injury(question)
+
+
+@pytest.mark.parametrize("question, industry, first", [
+    ("허리를 다쳐서 더 못 다니는데 환불되나요?", "gym", "gym_annex3_2:ga"),
+    ("병원 진단서 있으면 위약금 안 내도 되나요?", "gym", "gym_annex3_2:ga"),
+    ("기구에 찔려 병원에 갔어요 환불되나요", "gym", "gym_annex3_2:ga"),
+    ("아이가 학원에서 다쳐서 그만둬요", "academy", "hagwon_decree_annex4:item3-ga"),
+])
+def test_refund_because_of_injury_uses_refund_rules_with_a_note(question, industry, first):
+    assert not is_injury(question)
+    assert retrieve(question, _version(industry), industry=industry)[0].source_id == first
+    reply = Supervisor(Settings(cli_enabled=False)).ask_law(question, industry=industry, model_consent=False)
+    assert reply.answers[0].sources[0].source_id == first and "1372" in reply.answers[0].detail
+
+
+@pytest.mark.parametrize("question, worker", [
+    ("왜 122,000원이에요?", "vendor"), ("왜 금액이 달라요?", "vendor"), ("이 금액은 어떻게 나온 거예요?", "vendor"),
+    ("사업자한테 뭐라고 물어봐요?", "drafts"), ("헬스장에 어떻게 말해요?", "drafts"),
+])
+def test_core_case_questions_go_to_the_right_worker_without_a_model(question, worker):
+    tasks = case_tasks(question)
+    assert [task.worker for task in tasks] == [worker]
+    assert all(set(task.focus) <= FOCUSES[task.worker].keys() for task in tasks)
+
+
+@pytest.mark.parametrize("question", [
+    "위약금이 왜 30,000원이에요?", "환불은 며칠 안에 해줘야 해요?", "법령 근거를 어떻게 확인해요?",
+    "폐업하면 어떻게 요청해야 환불되나요", "카드사에 서면을 어떻게 보내요", "내용증명은 어떻게 보내요?",
+])
+def test_other_questions_are_still_classified(question):
+    assert case_tasks(question) == []
+
+
+def test_question_about_our_own_amount_goes_to_the_calculation():
+    assert case_tasks("왜 146,667원이에요?", 146667)[0].worker == "rules"
+    assert case_tasks("왜 122,000원이에요?", 146667)[0].worker == "vendor"
+
+
+@pytest.mark.parametrize("question", ["ㅎㅇ", "??", "ㅠㅠ"])
+def test_input_without_words_gets_help_not_1372(question):
+    reply = Supervisor(Settings(cli_enabled=False)).ask_law(question, industry="gym", model_consent=False)
+    assert reply.action == "answer" and not reply.answers and reply.message

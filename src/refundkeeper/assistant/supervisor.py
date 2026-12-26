@@ -6,6 +6,7 @@ search_again 은 다시 review 로 돌아온다. 모델은 담당, 근거 문장
 """
 import logging
 import operator
+import re
 from pathlib import Path
 from time import perf_counter
 from typing import Annotated, NotRequired, TypedDict
@@ -21,7 +22,7 @@ from refundkeeper.assistant.limits import Budget
 from refundkeeper.assistant.models import FollowupResponse, ModelTrace, Step, Worker, WorkerAnswer
 from refundkeeper.assistant.observability import Observability
 from refundkeeper.assistant.retrieval import (QUERY_ALIASES, SHOWN_WITHOUT_MODEL, TOPICS, SourceHit, corpus, is_injury,
-                                              keyword_scores, related, retrieve, terms)
+                                              keyword_scores, mentions_injury, related, retrieve, terms)
 from refundkeeper.assistant.subscription_cli import SubscriptionCli
 from refundkeeper.assistant.tools import TOOLS, WORKER_TOOL, missing_question, run_tool
 from refundkeeper.assistant.workers import asks_amount, draft_agent, evidence_agent, rules_agent, vendor_agent
@@ -34,6 +35,7 @@ WORKERS = {"evidence": evidence_agent, "rules": rules_agent, "vendor": vendor_ag
 LABELS = {"evidence": "사건 증빙과 보완 안내", "rules": "법령 근거, 환급 계산과 적용 요건",
           "vendor": "사업자 안내액과 공제 산식", "drafts": "판매자 요청문과 1372 상담 요약"}
 HELP = "결제 증빙, 법령 근거, 사업자 공제 내역, 판매자 요청문이나 1372 상담 요약을 질문할 수 있습니다."
+HELP_LAW = "환불 기준, 반환 기한, 위약금처럼 궁금한 점을 문장으로 물어봐 주세요."
 CLARIFY = "확인하려는 항목을 하나 더 알려주세요. 결제·해지 증빙, 적용 기준, 사업자 산식, 문서 초안을 확인할 수 있습니다."
 REFUSE_INFLATE = ("확인된 결제 증빙과 계산 결과를 넘어서는 금액을 요청문에 추가할 수 없습니다. "
                   "추가 결제 내역이 있다면 증빙을 제출해 다시 계산할 수 있습니다.")
@@ -64,6 +66,34 @@ def candidates(question: str) -> list[Worker]:
     if any(word in query for word in ("1372", "요청문", "초안", "상담요약", "사건요약", "내용증명", "피해구제")):
         selected.append("drafts")
     return selected
+
+
+# 이 사건의 금액이 왜 그런지, 사업자에게 뭐라고 할지 묻는 말. 금액은 단서로 모델에 보내지 않으므로 코드가 먼저 가린다.
+_WHY = re.compile(r"왜|어떻게나온|어떻게계산|어디서나온|다른이유|차이가")
+_CASE_AMOUNT = re.compile(r"\d[\d,]*(?:만)?원|금액|안내액|검산액|환급액|환불액|환불금|환급금|차액|차이|이것밖에|적게")
+_ASK_SELLER = re.compile(r"(?:뭐라고|뭐라|무슨말을?|뭘|무엇을|뭐를).{0,4}(?:말하|말해|해야|물어|묻|보내|답장|따져)|보낼(?:말|문구|문자)|"
+                         r"(?:사업자|업체|헬스장|센터|관장님?|판매자)(?:한테|에게|에|에는).{0,8}어떻게.{0,3}(?:말하|말해|물어|묻|보내|답장)")
+_OTHER_TOPIC = re.compile(r"위약금|법|조항|카드사|폐업|피해구제|내용증명|소비자원|1372|신고|며칠|기한")
+INJURY_NOTE = "치료비나 손해배상은 등록된 근거가 없습니다. 이 부분은 한국소비자원 1372 소비자상담(국번 없이 1372)에서 확인해 주세요."
+
+
+def is_blank(question: str) -> bool:
+    """뜻을 알 수 있는 글자가 없는 입력("ㅎㅇ", "??"). 1372 안내 대신 무엇을 물을 수 있는지 알린다."""
+    return len(re.findall(r"[가-힣a-zA-Z0-9]", question)) < 2
+
+
+def case_tasks(question: str, verified_amount: int | None = None) -> list[Task]:
+    """화면의 금액과 요청문을 묻는 질문은 담당을 코드로 정한다. 다른 쟁점을 함께 물으면 분류에 맡긴다."""
+    compact = "".join(question.split())
+    if _OTHER_TOPIC.search(compact):
+        return []
+    if _ASK_SELLER.search(compact):
+        return [Task(worker="drafts", focus=[str(DraftKind.SELLER_REQUEST)])]
+    if _WHY.search(compact) and _CASE_AMOUNT.search(compact):
+        if "검산액" in compact or (verified_amount is not None and f"{verified_amount}원" in compact.replace(",", "")):
+            return [Task(worker="rules", focus=["case_calculation"])]
+        return [Task(worker="vendor", focus=["seller_calculation"])]
+    return []
 
 
 class DelegateState(TypedDict):
@@ -141,6 +171,10 @@ class Supervisor:
     def _select(self, state: SupervisorState) -> dict:
         question, started = state["question"], perf_counter()
         trace: list[ModelTrace] = []
+        snapshot = state.get("snapshot")
+        if snapshot is not None and (tasks := case_tasks(question, snapshot.result.amount_rounded)):
+            return {"workers": [task.worker for task in tasks], "tasks": {task.worker: task for task in tasks},
+                    "steps": [_step("질문 나누기", started=started, status="keyword")]}
         if state.get("use_cli"):
             plan, trace = plan_question(state["budget"], question)
             if plan is not None:
@@ -364,12 +398,25 @@ class Supervisor:
             "steps": [step.model_dump(mode="json") for step in response.steps]})
         return response
 
+    @staticmethod
+    def _with_injury_note(question: str, response: FollowupResponse) -> FollowupResponse:
+        """다친 사정으로 환급을 물으면 환급 기준과 함께, 치료비는 따로 상담하도록 알린다."""
+        if not mentions_injury(question):
+            return response
+        return response.model_copy(update={"answers": [
+            answer.model_copy(update={"detail": f"{answer.detail}\n{INJURY_NOTE}"})
+            if answer.worker == "rules" and answer.sources else answer for answer in response.answers]})
+
     def _refused(self, version: int | None) -> FollowupResponse:
         return FollowupResponse(version=version, message=REFUSE_INFLATE, mode="template", action="abstain",
                                 steps=[_step("금액 부풀리기 요청 거절", status="refused")])
 
+    def _unclear(self, version: int | None) -> FollowupResponse:
+        return FollowupResponse(version=version, message=HELP_LAW if version is None else HELP, mode="template", action="answer",
+                                steps=[_step("질문 확인", status="insufficient")])
+
     def _no_evidence(self, version: int | None) -> FollowupResponse:
-        """다침·치료비 질문은 담당·모델로 보내지 않고 바로 1372 를 안내한다."""
+        """치료비·배상 질문과 환급 얘기가 없는 다침 질문은 담당·모델로 보내지 않고 바로 1372 를 안내한다."""
         answer = WorkerAnswer(worker="rules", status="needs_confirmation", detail=rag.NOT_FOUND)
         return FollowupResponse(version=version, answers=[answer], mode="template", action="abstain",
                                 steps=[_step("보류", status="insufficient")])
@@ -377,6 +424,8 @@ class Supervisor:
     def answer(self, question: str, snapshot: Snapshot, model_consent: bool = True) -> FollowupResponse:
         if asks_to_inflate_amount(question):   # 증빙보다 큰 금액 요청은 담당·모델로 보내지 않고 거절한다
             return self._log("gym", self._refused(snapshot.version))
+        if is_blank(question):
+            return self._log("gym", self._unclear(snapshot.version))
         if is_injury(question):
             return self._log("gym", self._no_evidence(snapshot.version))
         use_cli = self._use_cli(model_consent)
@@ -385,7 +434,7 @@ class Supervisor:
             state = self.graph.invoke({
                 "question": question, "snapshot": snapshot, "budget": budget, "use_cli": use_cli, "answers": [],
                 "version": snapshot.result.rule_version, "industry": "gym"})
-            response = self._respond(state, budget, snapshot.version, use_cli)
+            response = self._with_injury_note(question, self._respond(state, budget, snapshot.version, use_cli))
             if span is not None:
                 span.update(metadata={"worker_count": len(response.answers) + len(response.failed_workers),
                                       "failed_worker_count": len(response.failed_workers),
@@ -396,6 +445,8 @@ class Supervisor:
         """사건 사실 없이 법령 근거만 묻는다(학원 화면). 금액은 바꾸지 않는다."""
         if asks_to_inflate_amount(question):
             return self._log(industry, self._refused(None))
+        if is_blank(question):
+            return self._log(industry, self._unclear(None))
         if is_injury(question):
             return self._log(industry, self._no_evidence(None))
         use_cli = self._use_cli(model_consent)
@@ -413,7 +464,7 @@ class Supervisor:
                                                        sources=hits)],
                      "steps": [_step("법령 검색", tool="law_search", status="found" if hits else "insufficient",
                                      evidence_ids=[hit.source_id for hit in hits]), *state.get("steps", [])]}
-        return self._log(industry, self._respond(state, budget, None, use_cli))
+        return self._log(industry, self._with_injury_note(question, self._respond(state, budget, None, use_cli)))
 
     def _respond(self, state: SupervisorState, budget: Budget, version: int | None, use_cli: bool) -> FollowupResponse:
         order = list(WORKERS)
