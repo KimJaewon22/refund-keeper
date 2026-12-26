@@ -137,3 +137,12 @@ def test_injury_refund_question_with_models_on_skips_routing(tmp_path, found):
         assert "gym_annex3_2:ga" in [hit.source_id for hit in rules.sources] and INJURY_NOTE in rules.detail
     else:
         assert reply.action == "abstain"
+
+
+def test_injury_question_that_also_asks_for_a_draft_keeps_both(tmp_path):
+    cli = FakeCli(judge=lambda data: {"sufficient": True, "sentence_ids": list(data["sentences"])[:1], "next_terms": []})
+    reply = Supervisor(Settings(cli_enabled=True), cli).answer(
+        "허리를 다쳐서 그만두려는데 환불 요청문 써 주세요", pt_snapshot(tmp_path))
+    answers = {answer.worker: answer for answer in reply.answers}
+    assert {"rules", "drafts"} <= answers.keys() and "routing" not in cli.kinds()
+    assert INJURY_NOTE in answers["rules"].detail
