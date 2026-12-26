@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-25T20:50:33",
+ "recorded_at": "2026-12-26T08:57:56",
  "scenario": "vendor",
  "mode": "cli_auto",
  "synthetic": "저장소의 가상 사례(헬스장 90일 이용권). 실제 개인정보가 없는 합성 증빙이다.",
@@ -36,11 +36,11 @@
      ]
     }
    ],
-   "seconds_since_start": 30.6,
+   "seconds_since_start": 25.7,
    "extraction_error": "",
    "rejected": [],
    "case": {
-    "case_id": "27f27db3-a4fa-4d05-a47b-1d47322f2b04",
+    "case_id": "8af45cee-ce7d-4bd5-9dba-21fc17991a2b",
     "version": 1,
     "documents": [
      {
@@ -379,7 +379,7 @@
      "doc_id": "contract",
      "page": 1,
      "quote": "2026년 1월 5일",
-     "label": null,
+     "label": "이용기간",
      "confidence": null
     },
     {
@@ -388,7 +388,7 @@
      "doc_id": "contract",
      "page": 1,
      "quote": "2026년 4월 4일",
-     "label": null,
+     "label": "이용기간",
      "confidence": null
     },
     {
@@ -425,15 +425,6 @@
      "page": 1,
      "quote": "2026년 2월 10일 14:30",
      "label": "해지 요청일시",
-     "confidence": null
-    },
-    {
-     "field": "termination_proof",
-     "value": "문자메시지 전송 (화면 캡처 첨부)",
-     "doc_id": "notice",
-     "page": 1,
-     "quote": "문자메시지 전송 (화면 캡처 첨부)",
-     "label": null,
      "confidence": null
     },
     {
@@ -480,6 +471,15 @@
      "quote": "2026년 1월 5일",
      "label": "최초 출입일",
      "confidence": null
+    },
+    {
+     "field": "termination_proof",
+     "value": "문자메시지 전송 (화면 캡처 첨부)",
+     "doc_id": "notice",
+     "page": 1,
+     "quote": "문자메시지 전송 (화면 캡처 첨부)",
+     "label": null,
+     "confidence": null
     }
    ],
    "value_conflicts": []
@@ -494,11 +494,11 @@
      ]
     }
    ],
-   "seconds_since_start": 41.3,
+   "seconds_since_start": 36.5,
    "extraction_error": "",
    "rejected": [],
    "case": {
-    "case_id": "27f27db3-a4fa-4d05-a47b-1d47322f2b04",
+    "case_id": "8af45cee-ce7d-4bd5-9dba-21fc17991a2b",
     "version": 1,
     "documents": [
      {
@@ -841,7 +841,7 @@
      "doc_id": "contract",
      "page": 1,
      "quote": "2026년 1월 5일",
-     "label": null,
+     "label": "이용기간",
      "confidence": null
     },
     {
@@ -850,7 +850,7 @@
      "doc_id": "contract",
      "page": 1,
      "quote": "2026년 4월 4일",
-     "label": null,
+     "label": "이용기간",
      "confidence": null
     },
     {
@@ -887,15 +887,6 @@
      "page": 1,
      "quote": "2026년 2월 10일 14:30",
      "label": "해지 요청일시",
-     "confidence": null
-    },
-    {
-     "field": "termination_proof",
-     "value": "문자메시지 전송 (화면 캡처 첨부)",
-     "doc_id": "notice",
-     "page": 1,
-     "quote": "문자메시지 전송 (화면 캡처 첨부)",
-     "label": null,
      "confidence": null
     },
     {
@@ -944,6 +935,15 @@
      "confidence": null
     },
     {
+     "field": "termination_proof",
+     "value": "문자메시지 전송 (화면 캡처 첨부)",
+     "doc_id": "notice",
+     "page": 1,
+     "quote": "문자메시지 전송 (화면 캡처 첨부)",
+     "label": null,
+     "confidence": null
+    },
+    {
      "field": "paid_amount",
      "value": "300000",
      "doc_id": "receipt",
@@ -959,7 +959,7 @@
  "followups": [
   {
    "question": "문 닫기 전에 미리 알려줘야 하는 거 아니에요?",
-   "seconds": 15.3,
+   "seconds": 14.4,
    "call_numbers": [
     5,
     6,
@@ -970,7 +970,7 @@
     "answers": [
      {
       "worker": "rules",
-      "detail": "등록된 법령 원문에서 확인한 문장입니다.\n[법 제29조 제3·4항 휴업·폐업 통지 · 시행 2026-07-29]\n③ 체육시설업자는 문화체육관광부령으로 정하는 기간 이상 휴업 또는 폐업하려는 때에는 휴업 또는 폐업 예정일 14일 전까지 그 사실을 다음 각 호의 이용자에게 통지하여야 한다. 다만, 다음 각 호의 이용자의 연락처를 알 수 없는 경우 등 정당한 사유가 있는 경우에는 통지에 갈음하는 조치를 할 수 있다. <신설 2024. 10. 22.>\n1. 회원\n2. 체육시설업자에게 이용료를 미리 지급하고 이용 또는 교습 약정이 종료되지 아니한 일반이용자\n④ 제3항에 따른 통지 방법, 통지에 갈음하는 조치 등에 필요한 사항은 문화체육관광부령으로 정한다. <신설 2024. 10. 22.>",
+      "detail": "등록된 법령 원문에서 확인한 문장입니다.\n[법 제29조 제3·4항 휴업·폐업 통지 · 시행 2026-07-29]\n③ 체육시설업자는 문화체육관광부령으로 정하는 기간 이상 휴업 또는 폐업하려는 때에는 휴업 또는 폐업 예정일 14일 전까지 그 사실을 다음 각 호의 이용자에게 통지하여야 한다. 다만, 다음 각 호의 이용자의 연락처를 알 수 없는 경우 등 정당한 사유가 있는 경우에는 통지에 갈음하는 조치를 할 수 있다. <신설 2024. 10. 22.>\n1. 회원\n2. 체육시설업자에게 이용료를 미리 지급하고 이용 또는 교습 약정이 종료되지 아니한 일반이용자",
       "status": "answered",
       "sources": [
        {
@@ -990,7 +990,7 @@
       "evidence": [],
       "drafts": [],
       "explanation_mode": "subscription",
-      "plain": "체육시설 운영자가 문화체육관광부령에서 정한 기간 이상 영업을 쉬거나 아예 그만두려면, 예정일 14일 전까지 회원과 이용료를 미리 내고 시설 이용이나 강습 계약이 아직 끝나지 않은 일반 이용자에게 알려야 합니다. 이용자의 연락처를 알 수 없는 등 정당한 이유가 있으면 다른 방법으로 알릴 수 있고, 통지 방법과 이를 대신할 수 있는 조치는 문화체육관광부령에서 정합니다."
+      "plain": "체육시설 운영자가 문화체육관광부가 정한 기간 이상 쉬거나 영업을 그만두려면, 예정일 14일 전까지 회원과 이용료를 미리 내고 시설을 이용하거나 수업을 받기로 한 기간이 아직 끝나지 않은 일반 이용자에게 알려야 해요. 다만, 이용자의 연락처를 알 수 없는 등 타당한 이유가 있으면 직접 알리는 대신 다른 방법으로 알릴 수 있어요."
      }
     ],
     "failed_workers": [],
@@ -1030,7 +1030,7 @@
       "evidence_ids": [],
       "provider": "claude",
       "model": "claude-opus-5-5",
-      "elapsed_ms": 4042
+      "elapsed_ms": 3777
      },
      {
       "name": "저장된 적용 기준 확인",
@@ -1042,7 +1042,7 @@
       ],
       "provider": null,
       "model": null,
-      "elapsed_ms": 9
+      "elapsed_ms": 15
      },
      {
       "name": "법령 검색",
@@ -1053,12 +1053,12 @@
        "sports_facility_act:art29",
        "gym_annex3_2:na",
        "installment_transactions_act:art16",
-       "door_to_door_sales_act:art31",
-       "door_to_door_sales_act:art32"
+       "installment_transactions_act:art8",
+       "door_to_door_sales_act:art31"
       ],
       "provider": null,
       "model": null,
-      "elapsed_ms": 13
+      "elapsed_ms": 20
      },
      {
       "name": "근거 충분성 판정",
@@ -1068,7 +1068,7 @@
       "evidence_ids": [],
       "provider": "claude",
       "model": "claude-opus-5-5",
-      "elapsed_ms": 3460
+      "elapsed_ms": 3782
      },
      {
       "name": "쉬운 설명 작성",
@@ -1078,7 +1078,7 @@
       "evidence_ids": [],
       "provider": "codex",
       "model": "gpt-6.2-sol",
-      "elapsed_ms": 7729
+      "elapsed_ms": 6796
      },
      {
       "name": "원문 문장 확인",
@@ -1108,13 +1108,10 @@
   },
   {
    "question": "카드 할부로 긁었는데 남은 할부금 안 내도 되나요?",
-   "seconds": 24.9,
+   "seconds": 8.5,
    "call_numbers": [
     8,
-    9,
-    10,
-    11,
-    12
+    9
    ],
    "response": {
     "version": 1,
@@ -1155,34 +1152,11 @@
       "drafts": [],
       "explanation_mode": "subscription",
       "plain": ""
-     },
-     {
-      "worker": "evidence",
-      "detail": "아래 근거에서 확인한 내용입니다.\n실제 결제액 · 근거 확인 · 300,000원\n증빙 인용문과 문서 위치는 아래 근거에서 확인할 수 있습니다.",
-      "status": "answered",
-      "sources": [],
-      "evidence": [
-       {
-        "doc_id": "receipt",
-        "page": 1,
-        "bbox": [
-         243.0,
-         516.0,
-         402.0,
-         553.0
-        ],
-        "quote": "300,000원",
-        "basis": null
-       }
-      ],
-      "drafts": [],
-      "explanation_mode": "subscription",
-      "plain": ""
      }
     ],
     "failed_workers": [],
     "message": "",
-    "summary": "확인한 내용을 질문 순서에 맞춰 정리했습니다.",
+    "summary": "",
     "mode": "subscription",
     "model_trace": [
      {
@@ -1198,27 +1172,6 @@
       "model": "claude-opus-5-5",
       "outcome": "accepted",
       "worker": null
-     },
-     {
-      "stage": "explanation",
-      "provider": "codex",
-      "model": "gpt-6.2-sol",
-      "outcome": "accepted",
-      "worker": "evidence"
-     },
-     {
-      "stage": "synthesis",
-      "provider": "claude",
-      "model": "claude-opus-5-5",
-      "outcome": "invalid_response",
-      "worker": null
-     },
-     {
-      "stage": "synthesis",
-      "provider": "codex",
-      "model": "gpt-6.2-astra",
-      "outcome": "accepted",
-      "worker": null
      }
     ],
     "action": "answer",
@@ -1231,7 +1184,7 @@
       "evidence_ids": [],
       "provider": "claude",
       "model": "claude-opus-5-5",
-      "elapsed_ms": 5019
+      "elapsed_ms": 4807
      },
      {
       "name": "저장된 적용 기준 확인",
@@ -1247,16 +1200,6 @@
       "elapsed_ms": 0
      },
      {
-      "name": "사건 사실 조회",
-      "actor": "code",
-      "tool": "case_facts",
-      "status": "found",
-      "evidence_ids": [],
-      "provider": null,
-      "model": null,
-      "elapsed_ms": 0
-     },
-     {
       "name": "법령 검색",
       "actor": "code",
       "tool": "law_search",
@@ -1264,11 +1207,13 @@
       "evidence_ids": [
        "installment_transactions_act:art16",
        "installment_transactions_decree:art11",
-       "continued_transaction_notice:art3"
+       "installment_transactions_act:art9",
+       "installment_transactions_decree:art6",
+       "installment_transactions_act:art8"
       ],
       "provider": null,
       "model": null,
-      "elapsed_ms": 6
+      "elapsed_ms": 9
      },
      {
       "name": "근거 충분성 판정",
@@ -1278,7 +1223,7 @@
       "evidence_ids": [],
       "provider": "claude",
       "model": "claude-opus-5-5",
-      "elapsed_ms": 3687
+      "elapsed_ms": 3600
      },
      {
       "name": "원문 문장 확인",
@@ -1294,16 +1239,6 @@
       "elapsed_ms": 0
      },
      {
-      "name": "설명 구성",
-      "actor": "model",
-      "tool": null,
-      "status": "accepted",
-      "evidence_ids": [],
-      "provider": "codex",
-      "model": "gpt-6.2-sol",
-      "elapsed_ms": 6171
-     },
-     {
       "name": "답변",
       "actor": "code",
       "tool": null,
@@ -1312,67 +1247,48 @@
       "provider": null,
       "model": null,
       "elapsed_ms": 0
-     },
-     {
-      "name": "답변 순서 정리",
-      "actor": "model",
-      "tool": null,
-      "status": "invalid_response",
-      "evidence_ids": [],
-      "provider": "claude",
-      "model": "claude-opus-5-5",
-      "elapsed_ms": 10014
-     },
-     {
-      "name": "답변 순서 정리",
-      "actor": "model",
-      "tool": null,
-      "status": "accepted",
-      "evidence_ids": [],
-      "provider": "codex",
-      "model": "gpt-6.2-astra",
-      "elapsed_ms": 10014
      }
     ],
-    "model_calls": 5
+    "model_calls": 2
    }
   },
   {
    "question": "운동하다 다쳤는데 치료비를 받을 수 있나요?",
-   "seconds": 5.2,
-   "call_numbers": [
-    13
-   ],
+   "seconds": 0.0,
+   "call_numbers": [],
    "response": {
     "version": 1,
-    "answers": [],
-    "failed_workers": [],
-    "message": "확인하려는 항목을 하나 더 알려주세요. 결제·해지 증빙, 적용 기준, 사업자 산식, 문서 초안을 확인할 수 있습니다.",
-    "summary": "",
-    "mode": "subscription",
-    "model_trace": [
+    "answers": [
      {
-      "stage": "routing",
-      "provider": "claude",
-      "model": "claude-opus-5-5",
-      "outcome": "accepted",
-      "worker": null
+      "worker": "rules",
+      "detail": "등록된 근거에서 찾지 못했습니다. 한국소비자원 1372 소비자상담(국번 없이 1372)에서 상담받을 수 있습니다.",
+      "status": "needs_confirmation",
+      "sources": [],
+      "evidence": [],
+      "drafts": [],
+      "explanation_mode": "template",
+      "plain": ""
      }
     ],
-    "action": "answer",
+    "failed_workers": [],
+    "message": "",
+    "summary": "",
+    "mode": "template",
+    "model_trace": [],
+    "action": "abstain",
     "steps": [
      {
-      "name": "질문 나누기",
-      "actor": "model",
+      "name": "보류",
+      "actor": "code",
       "tool": null,
-      "status": "accepted",
+      "status": "insufficient",
       "evidence_ids": [],
-      "provider": "claude",
-      "model": "claude-opus-5-5",
-      "elapsed_ms": 5213
+      "provider": null,
+      "model": null,
+      "elapsed_ms": 0
      }
     ],
-    "model_calls": 1
+    "model_calls": 0
    }
   }
  ],
@@ -1447,14 +1363,14 @@
   "drafts": [
    {
     "kind": "seller_request",
-    "case_id": "27f27db3-a4fa-4d05-a47b-1d47322f2b04",
+    "case_id": "8af45cee-ce7d-4bd5-9dba-21fc17991a2b",
     "case_version": 1,
     "body": "회원권 중도해지 환급 산정 내역 확인 요청\n\n안녕하세요. 중도해지 환급 안내를 받아 아래 자료를 대조했습니다.\n- 증빙상 결제액 300,000원 (결제 영수증 1쪽)\n- 해지 요청 일시 2026-02-10 14:30:00 (해지 요청 자료 1쪽)\n- 해지 도달 자료의 일시 2026-02-11 09:30:00 (사업자 답변 1쪽)\n- 사업자 안내액 122,000원\n- 별표 3의2 검산액 146,667원 (체육시설법 시행령 별표 3의2, 기준 버전 2024-08-27)\n- 검산 산식 [이용료 − 이용료×37/90] − 위약금 = [300,000원 − 300,000원×37/90] − 30,000원\n- 별표 3의2 검산액에서 사업자 안내액을 뺀 금액 24,667원\n- 계산에 사용한 날짜 기준 해지 요청일. 기준 확정 여부는 확인이 필요합니다.\n- 아래 금액은 산정 기준에 따라 달라지는 값이며, 어느 기준이 맞는지는 확인이 필요합니다.\n- 해지일을 이용일수에서 제외하는 기준 150,000원\n- 해지일을 이용일수에 포함하는 기준 146,667원\n- 해지 요청일을 기준으로 한 경우 146,667원\n- 해지 도달일을 기준으로 한 경우 143,333원\n\n적용 단가(정상가 또는 실제 결제액), 이용일수·횟수, 위약금, 기타 공제 항목별 금액과 근거가 된 계약 조항 및 해지 접수 일시를 알려주시기 바랍니다.\n\n증빙을 읽는 데에는 AI를 사용하고, 금액 계산과 요청문 문장은 코드가 만듭니다. 내용을 검토한 뒤 직접 전달해 주세요.\n",
     "ai_disclosure": true
    },
    {
     "kind": "consult_1372",
-    "case_id": "27f27db3-a4fa-4d05-a47b-1d47322f2b04",
+    "case_id": "8af45cee-ce7d-4bd5-9dba-21fc17991a2b",
     "case_version": 1,
     "body": "1372 소비자상담용 사건 요약\n사건 기록 버전 1\n\n결제 및 해지 경과\n- 증빙상 결제액 300,000원 (결제 영수증 1쪽)\n- 해지 요청 일시 2026-02-10 14:30:00 (해지 요청 자료 1쪽)\n- 해지 도달 자료의 일시 2026-02-11 09:30:00 (사업자 답변 1쪽)\n- 사업자 안내액 122,000원\n\n환급 산정 비교\n- 별표 3의2 검산액 146,667원 (체육시설법 시행령 별표 3의2, 기준 버전 2024-08-27)\n- 검산 산식 [이용료 − 이용료×37/90] − 위약금 = [300,000원 − 300,000원×37/90] − 30,000원\n- 별표 3의2 검산액에서 사업자 안내액을 뺀 금액 24,667원\n- 계산에 사용한 날짜 기준 해지 요청일. 기준 확정 여부는 확인이 필요합니다.\n- 아래 금액은 산정 기준에 따라 달라지는 값이며, 어느 기준이 맞는지는 확인이 필요합니다.\n- 해지일을 이용일수에서 제외하는 기준 150,000원\n- 해지일을 이용일수에 포함하는 기준 146,667원\n- 해지 요청일을 기준으로 한 경우 146,667원\n- 해지 도달일을 기준으로 한 경우 143,333원\n\n확인할 사항\n- 어떤 산정 기준과 증빙을 확인해야 하는지 상담을 요청합니다.\n\n증빙을 읽는 데에는 AI를 사용하고, 금액 계산과 요청문 문장은 코드가 만듭니다. 내용을 검토한 뒤 직접 전달해 주세요.\n",
     "ai_disclosure": true
@@ -1468,119 +1384,8 @@
    "stage": "extraction",
    "provider": "claude",
    "model": "claude-sonnet-5-5",
-   "at": "2026-12-25T20:50:36",
+   "at": "2026-12-26T08:57:59",
    "prompt_sha256": "bc76e753f09f50cefddfed84eb388c828e4caea772a677c1875db40c9dcdff66",
-   "image_sha256": [
-    "41e8da5d1d649f2327918b2fb520198666a0c465aeeeb9e74d436a71b9aea25f",
-    "70e1cd85f25bf81a0dbe2e41da4314cb12ca9a9f6debc90aec20bf0ef664e24c",
-    "da8b5fdec00c6569c11e63ebcccdfe5a88ef8510bf47677ce12b3a7b009a96a3",
-    "6d765e258fb695ec5acc98628f78680ce1c4159ddb737f58c928b3a2306706ec",
-    "a26d626d76a8ed5e40cd93f143edd014dc7d4b8820b66e8a23037cdb30c38a0b"
-   ],
-   "response": {
-    "items": [
-     {
-      "field": "contract_start",
-      "value": "2026-01-05",
-      "doc_id": "contract",
-      "page": 1,
-      "quote": "2026년 1월 5일"
-     },
-     {
-      "field": "contract_end",
-      "value": "2026-04-04",
-      "doc_id": "contract",
-      "page": 1,
-      "quote": "2026년 4월 4일"
-     },
-     {
-      "field": "contract_days",
-      "value": "90",
-      "doc_id": "contract",
-      "page": 1,
-      "quote": "90일",
-      "label": "총 이용일수"
-     },
-     {
-      "field": "list_price",
-      "value": "360000",
-      "doc_id": "contract",
-      "page": 1,
-      "quote": "360,000원",
-      "label": "정상가"
-     },
-     {
-      "field": "discounted_price",
-      "value": "300000",
-      "doc_id": "contract",
-      "page": 1,
-      "quote": "300,000원",
-      "label": "할인가"
-     },
-     {
-      "field": "termination_requested_at",
-      "value": "2026-02-10 14:30",
-      "doc_id": "notice",
-      "page": 1,
-      "quote": "2026년 2월 10일 14:30",
-      "label": "해지 요청일시"
-     },
-     {
-      "field": "termination_proof",
-      "value": "문자메시지 전송 (화면 캡처 첨부)",
-      "doc_id": "notice",
-      "page": 1,
-      "quote": "문자메시지 전송 (화면 캡처 첨부)"
-     },
-     {
-      "field": "termination_arrived_at",
-      "value": "2026-02-11 09:30",
-      "doc_id": "seller_reply",
-      "page": 1,
-      "quote": "2026년 2월 11일 09:30"
-     },
-     {
-      "field": "vendor_refund_amount",
-      "value": "122000",
-      "doc_id": "seller_reply",
-      "page": 1,
-      "quote": "122,000원",
-      "label": "환급 안내 금액"
-     },
-     {
-      "field": "vendor_deduction_item",
-      "value": "정상가 기준 이용료(37일)|148000",
-      "doc_id": "seller_reply",
-      "page": 1,
-      "quote": "정상가 기준 이용료(37일): 148,000원"
-     },
-     {
-      "field": "vendor_deduction_item",
-      "value": "위약금(10%)|30000",
-      "doc_id": "seller_reply",
-      "page": 1,
-      "quote": "위약금(10%): 30,000원"
-     },
-     {
-      "field": "first_visit",
-      "value": "2026-01-05",
-      "doc_id": "visit_log",
-      "page": 1,
-      "quote": "2026년 1월 5일",
-      "label": "최초 출입일"
-     }
-    ]
-   },
-   "outcome": "replied",
-   "seconds": 11.9
-  },
-  {
-   "n": 2,
-   "stage": "extraction",
-   "provider": "codex",
-   "model": "gpt-6.2-sol",
-   "at": "2026-12-25T20:50:48",
-   "prompt_sha256": "6fdb03e26ba56401ca647b863faaeabcadf81f96caa97079ff436b2a327d072c",
    "image_sha256": [
     "41e8da5d1d649f2327918b2fb520198666a0c465aeeeb9e74d436a71b9aea25f",
     "70e1cd85f25bf81a0dbe2e41da4314cb12ca9a9f6debc90aec20bf0ef664e24c",
@@ -1639,21 +1444,6 @@
       "label": "해지 요청일시"
      },
      {
-      "field": "termination_proof",
-      "value": "문자메시지 전송 (화면 캡처 첨부)",
-      "doc_id": "notice",
-      "page": 1,
-      "quote": "문자메시지 전송 (화면 캡처 첨부)"
-     },
-     {
-      "field": "first_visit",
-      "value": "2026-01-05",
-      "doc_id": "visit_log",
-      "page": 1,
-      "quote": "2026년 1월 5일",
-      "label": "최초 출입일"
-     },
-     {
       "field": "termination_arrived_at",
       "value": "2026-02-11 09:30",
       "doc_id": "seller_reply",
@@ -1673,28 +1463,149 @@
       "value": "정상가 기준 이용료(37일)|148000",
       "doc_id": "seller_reply",
       "page": 1,
-      "quote": "정상가 기준 이용료(37일): 148,000원",
-      "label": "정상가 기준 이용료(37일)"
+      "quote": "정상가 기준 이용료(37일): 148,000원"
      },
      {
       "field": "vendor_deduction_item",
       "value": "위약금(10%)|30000",
       "doc_id": "seller_reply",
       "page": 1,
-      "quote": "위약금(10%): 30,000원",
-      "label": "위약금(10%)"
+      "quote": "위약금(10%): 30,000원"
+     },
+     {
+      "field": "first_visit",
+      "value": "2026-01-05",
+      "doc_id": "visit_log",
+      "page": 1,
+      "quote": "2026년 1월 5일",
+      "label": "최초 출입일"
      }
     ]
    },
    "outcome": "replied",
-   "seconds": 16.4
+   "seconds": 6.5
+  },
+  {
+   "n": 2,
+   "stage": "extraction",
+   "provider": "codex",
+   "model": "gpt-6.2-sol",
+   "at": "2026-12-26T08:58:06",
+   "prompt_sha256": "6fdb03e26ba56401ca647b863faaeabcadf81f96caa97079ff436b2a327d072c",
+   "image_sha256": [
+    "41e8da5d1d649f2327918b2fb520198666a0c465aeeeb9e74d436a71b9aea25f",
+    "70e1cd85f25bf81a0dbe2e41da4314cb12ca9a9f6debc90aec20bf0ef664e24c",
+    "da8b5fdec00c6569c11e63ebcccdfe5a88ef8510bf47677ce12b3a7b009a96a3",
+    "6d765e258fb695ec5acc98628f78680ce1c4159ddb737f58c928b3a2306706ec",
+    "a26d626d76a8ed5e40cd93f143edd014dc7d4b8820b66e8a23037cdb30c38a0b"
+   ],
+   "response": {
+    "items": [
+     {
+      "field": "contract_start",
+      "value": "2026-01-05",
+      "doc_id": "contract",
+      "page": 1,
+      "label": "이용기간",
+      "quote": "2026년 1월 5일"
+     },
+     {
+      "field": "contract_end",
+      "value": "2026-04-04",
+      "doc_id": "contract",
+      "page": 1,
+      "label": "이용기간",
+      "quote": "2026년 4월 4일"
+     },
+     {
+      "field": "contract_days",
+      "value": "90",
+      "doc_id": "contract",
+      "page": 1,
+      "label": "총 이용일수",
+      "quote": "90일"
+     },
+     {
+      "field": "list_price",
+      "value": "360000",
+      "doc_id": "contract",
+      "page": 1,
+      "label": "정상가",
+      "quote": "360,000원"
+     },
+     {
+      "field": "discounted_price",
+      "value": "300000",
+      "doc_id": "contract",
+      "page": 1,
+      "label": "할인가",
+      "quote": "300,000원"
+     },
+     {
+      "field": "termination_requested_at",
+      "value": "2026-02-10 14:30",
+      "doc_id": "notice",
+      "page": 1,
+      "label": "해지 요청일시",
+      "quote": "2026년 2월 10일 14:30"
+     },
+     {
+      "field": "termination_proof",
+      "value": "문자메시지 전송 (화면 캡처 첨부)",
+      "doc_id": "notice",
+      "page": 1,
+      "quote": "문자메시지 전송 (화면 캡처 첨부)"
+     },
+     {
+      "field": "first_visit",
+      "value": "2026-01-05",
+      "doc_id": "visit_log",
+      "page": 1,
+      "label": "최초 출입일",
+      "quote": "2026년 1월 5일"
+     },
+     {
+      "field": "termination_arrived_at",
+      "value": "2026-02-11 09:30",
+      "doc_id": "seller_reply",
+      "page": 1,
+      "quote": "2026년 2월 11일 09:30"
+     },
+     {
+      "field": "vendor_refund_amount",
+      "value": "122000",
+      "doc_id": "seller_reply",
+      "page": 1,
+      "label": "환급 안내 금액",
+      "quote": "122,000원"
+     },
+     {
+      "field": "vendor_deduction_item",
+      "value": "정상가 기준 이용료(37일)|148000",
+      "doc_id": "seller_reply",
+      "page": 1,
+      "label": "정상가 기준 이용료(37일)",
+      "quote": "정상가 기준 이용료(37일): 148,000원"
+     },
+     {
+      "field": "vendor_deduction_item",
+      "value": "위약금(10%)|30000",
+      "doc_id": "seller_reply",
+      "page": 1,
+      "label": "위약금(10%)",
+      "quote": "위약금(10%): 30,000원"
+     }
+    ]
+   },
+   "outcome": "replied",
+   "seconds": 16.6
   },
   {
    "n": 3,
    "stage": "extraction",
    "provider": "claude",
    "model": "claude-sonnet-5-5",
-   "at": "2026-12-25T20:51:05",
+   "at": "2026-12-26T08:58:23",
    "prompt_sha256": "411252b7b01e8730bb2c54859cec7143e98bfbb09e737e59ae0d74f5729a9c6c",
    "image_sha256": [
     "5a7d098bc08a87963d8e05a34157eb63c0ad24f2f03fe5d59b499cbe1bf641ce"
@@ -1712,14 +1623,14 @@
     ]
    },
    "outcome": "replied",
-   "seconds": 2.8
+   "seconds": 3.1
   },
   {
    "n": 4,
    "stage": "extraction",
    "provider": "codex",
    "model": "gpt-6.2-sol",
-   "at": "2026-12-25T20:51:08",
+   "at": "2026-12-26T08:58:26",
    "prompt_sha256": "f2d4c9ef813cb5d080dde5daa7264010666416833c73e900dd0eaa9ceeb050e4",
    "image_sha256": [
     "5a7d098bc08a87963d8e05a34157eb63c0ad24f2f03fe5d59b499cbe1bf641ce"
@@ -1737,15 +1648,15 @@
     ]
    },
    "outcome": "replied",
-   "seconds": 6.2
+   "seconds": 5.4
   },
   {
    "n": 5,
    "stage": "routing",
    "provider": "claude",
    "model": "claude-opus-5-5",
-   "at": "2026-12-25T20:51:15",
-   "prompt_sha256": "79f38e0589160d752c132b6ff25697e14aa47effcb627d3a9ae3b96bce16b014",
+   "at": "2026-12-26T08:58:33",
+   "prompt_sha256": "0dbfbdf9f9835d37bb7d01356cd29ef8f025862129a5b9a85deae82bf8b353e2",
    "image_sha256": [],
    "response": {
     "decision": "delegate",
@@ -1759,50 +1670,49 @@
     ]
    },
    "outcome": "replied",
-   "seconds": 4.0
+   "seconds": 3.8
   },
   {
    "n": 6,
    "stage": "judge",
    "provider": "claude",
    "model": "claude-opus-5-5",
-   "at": "2026-12-25T20:51:19",
-   "prompt_sha256": "228ee24f9876e0d0a3074486501e18b5e3a6a6a8c8d98a907442ea8cd2058c1e",
+   "at": "2026-12-26T08:58:37",
+   "prompt_sha256": "f86378506bbbea1a1b8cb6f455d373530bc11344864634048d2739b54a2cc930",
    "image_sha256": [],
    "response": {
     "sufficient": true,
     "sentence_ids": [
      "s1",
      "s2",
-     "s3",
-     "s4"
+     "s3"
     ],
     "next_terms": []
    },
    "outcome": "replied",
-   "seconds": 3.4
+   "seconds": 3.8
   },
   {
    "n": 7,
    "stage": "plain",
    "provider": "codex",
    "model": "gpt-6.2-sol",
-   "at": "2026-12-25T20:51:23",
-   "prompt_sha256": "a2b8b8e070afe6d2007a00a72b7019da920f234ec9ac4085c478658a1dc0020b",
+   "at": "2026-12-26T08:58:41",
+   "prompt_sha256": "743801091395dcb9cfa9d03c8f951cb4a4cb4b03f9fb2bacc63b08f585b868ed",
    "image_sha256": [],
    "response": {
-    "explanation": "체육시설 운영자가 문화체육관광부령에서 정한 기간 이상 영업을 쉬거나 아예 그만두려면, 예정일 14일 전까지 회원과 이용료를 미리 내고 시설 이용이나 강습 계약이 아직 끝나지 않은 일반 이용자에게 알려야 합니다. 이용자의 연락처를 알 수 없는 등 정당한 이유가 있으면 다른 방법으로 알릴 수 있고, 통지 방법과 이를 대신할 수 있는 조치는 문화체육관광부령에서 정합니다."
+    "explanation": "체육시설 운영자가 문화체육관광부가 정한 기간 이상 쉬거나 영업을 그만두려면, 예정일 14일 전까지 회원과 이용료를 미리 내고 시설을 이용하거나 수업을 받기로 한 기간이 아직 끝나지 않은 일반 이용자에게 알려야 해요. 다만, 이용자의 연락처를 알 수 없는 등 타당한 이유가 있으면 직접 알리는 대신 다른 방법으로 알릴 수 있어요."
    },
    "outcome": "replied",
-   "seconds": 7.7
+   "seconds": 6.8
   },
   {
    "n": 8,
    "stage": "routing",
    "provider": "claude",
    "model": "claude-opus-5-5",
-   "at": "2026-12-25T20:51:31",
-   "prompt_sha256": "d19c11d9c30a193f78a31338c4874ee78781af67207aab89a4f6afce0efd8f14",
+   "at": "2026-12-26T08:58:48",
+   "prompt_sha256": "9d4f9e3fd3b7c2e5d429202975cfbd16192eb21ca8e11d09fa47381cf76f8a7f",
    "image_sha256": [],
    "response": {
     "decision": "delegate",
@@ -1813,107 +1723,32 @@
        "law_19",
        "law_20"
       ]
-     },
-     {
-      "worker": "evidence",
-      "focus": [
-       "paid_amount"
-      ]
      }
     ]
    },
    "outcome": "replied",
-   "seconds": 4.3
+   "seconds": 4.0
   },
   {
    "n": 9,
    "stage": "judge",
    "provider": "claude",
    "model": "claude-opus-5-5",
-   "at": "2026-12-25T20:51:35",
-   "prompt_sha256": "4c9ad1f410e34ca28a3dfdaf39f1f68f58c2bb6b7a28469ec4797c1ca04619fa",
+   "at": "2026-12-26T08:58:52",
+   "prompt_sha256": "b3229947cfbb48f7f0854409b15b66fef86c44c6f807ce37520a8239afc92124",
    "image_sha256": [],
    "response": {
     "sufficient": true,
     "sentence_ids": [
+     "s1",
      "s8",
      "s9",
-     "s17",
-     "s1"
+     "s17"
     ],
     "next_terms": []
    },
    "outcome": "replied",
-   "seconds": 3.7
-  },
-  {
-   "n": 10,
-   "stage": "explanation",
-   "provider": "codex",
-   "model": "gpt-6.2-sol",
-   "at": "2026-12-25T20:51:39",
-   "prompt_sha256": "5a97cd56b57c6094f1725f32ac9db4de1d4eabde93a17689440ec74637ce2c1f",
-   "image_sha256": [],
-   "response": {
-    "opening": "basis",
-    "cards": [
-     "verified",
-     "evidence"
-    ]
-   },
-   "outcome": "replied",
-   "seconds": 6.1
-  },
-  {
-   "n": 11,
-   "stage": "synthesis",
-   "provider": "claude",
-   "model": "claude-opus-5-5",
-   "at": "2026-12-25T20:51:45",
-   "prompt_sha256": "c416d860bd85af1e6a9041214640e4a87553624829f196210389b403a16e37d9",
-   "image_sha256": [],
-   "response": {
-    "order": [
-     "rules",
-     "evidence"
-    ],
-    "opening": "checks"
-   },
-   "outcome": "replied",
-   "seconds": 4.0
-  },
-  {
-   "n": 12,
-   "stage": "synthesis",
-   "provider": "codex",
-   "model": "gpt-6.2-astra",
-   "at": "2026-12-25T20:51:49",
-   "prompt_sha256": "c416d860bd85af1e6a9041214640e4a87553624829f196210389b403a16e37d9",
-   "image_sha256": [],
-   "response": {
-    "order": [
-     "rules",
-     "evidence"
-    ],
-    "opening": "details"
-   },
-   "outcome": "replied",
-   "seconds": 5.9
-  },
-  {
-   "n": 13,
-   "stage": "routing",
-   "provider": "claude",
-   "model": "claude-opus-5-5",
-   "at": "2026-12-25T20:51:56",
-   "prompt_sha256": "49e7e63642491dcc7178b9fbb502a614704e054a1397a5a3556beb6aea680ba7",
-   "image_sha256": [],
-   "response": {
-    "decision": "clarify",
-    "tasks": []
-   },
-   "outcome": "replied",
-   "seconds": 4.5
+   "seconds": 3.6
   }
  ]
 }

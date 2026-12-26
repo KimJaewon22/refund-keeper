@@ -33,12 +33,12 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def install_recorder(calls: list, log: Path) -> None:
+def install_recorder(calls: list, log: Path, limit: list) -> None:
     original = SubscriptionCli.call
 
     def call(self, route, prompt, **kwargs):
         used = len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else 0
-        if used >= CAP:
+        if used >= limit[0]:
             raise CliFailure("limit")
         stage = next((name for start, name in STAGES if prompt.startswith(start)),
                      "extraction" if kwargs.get("images") else "other")
@@ -77,10 +77,11 @@ def main() -> None:
     parser.add_argument("out", type=Path)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--cap", type=int, default=CAP)
     args = parser.parse_args()
     args.log = args.log.resolve()
     calls: list[dict] = []
-    install_recorder(calls, args.log)
+    install_recorder(calls, args.log, [args.cap])
     mode = "demo" if args.dry_run else "cli_auto"
     record = {"recorded_at": datetime.now().isoformat(timespec="seconds"), "scenario": "vendor", "mode": mode,
               "synthetic": "저장소의 가상 사례(헬스장 90일 이용권). 실제 개인정보가 없는 합성 증빙이다.",
