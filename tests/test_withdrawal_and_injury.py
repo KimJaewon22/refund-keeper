@@ -1,10 +1,11 @@
 """할부 청약 철회(7일)와 다침·치료비 질문. 질문은 이 테스트를 위해 새로 쓴 것이다."""
 import pytest
 
+from eval.agent_eval import FakeCli, pt_snapshot
 from refundkeeper.assistant import rag
 from refundkeeper.assistant.grounded import FOCUSES, question_cues
 from refundkeeper.assistant.retrieval import corpus, is_injury, related, retrieve
-from refundkeeper.assistant.supervisor import Supervisor, case_tasks
+from refundkeeper.assistant.supervisor import INJURY_NOTE, Supervisor, case_tasks
 from refundkeeper.config import Settings
 from refundkeeper.rules.registry import get_registry
 
@@ -118,3 +119,21 @@ def test_question_about_our_own_amount_goes_to_the_calculation():
 def test_input_without_words_gets_help_not_1372(question):
     reply = Supervisor(Settings(cli_enabled=False)).ask_law(question, industry="gym", model_consent=False)
     assert reply.action == "answer" and not reply.answers and reply.message
+
+
+@pytest.mark.parametrize("found", [True, False])
+def test_injury_refund_question_with_models_on_skips_routing(tmp_path, found):
+    """모델을 켠 경로. 분류 모델이 되묻기를 골라도 환급 기준이 나와야 하고, 근거 판정은 건너뛰지 않는다."""
+    def judge(data):
+        ids = list(data["sentences"])[:1] if found else []
+        return {"sufficient": found, "sentence_ids": ids, "next_terms": []}
+
+    cli = FakeCli(routing=lambda _: {"decision": "clarify", "tasks": []}, judge=judge)
+    reply = Supervisor(Settings(cli_enabled=True), cli).answer("허리를 다쳐서 더 못 다니는데 환불되나요?", pt_snapshot(tmp_path))
+    assert "routing" not in cli.kinds() and "judge" in cli.kinds()
+    rules = next(answer for answer in reply.answers if answer.worker == "rules")
+    assert "1372" in rules.detail
+    if found:
+        assert "gym_annex3_2:ga" in [hit.source_id for hit in rules.sources] and INJURY_NOTE in rules.detail
+    else:
+        assert reply.action == "abstain"

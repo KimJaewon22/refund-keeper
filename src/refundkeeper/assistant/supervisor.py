@@ -175,6 +175,10 @@ class Supervisor:
         if snapshot is not None and (tasks := case_tasks(question, snapshot.result.amount_rounded)):
             return {"workers": [task.worker for task in tasks], "tasks": {task.worker: task for task in tasks},
                     "steps": [_step("질문 나누기", started=started, status="keyword")]}
+        # 다친 사정으로 환급을 묻는 질문(치료비 질문은 answer() 에서 이미 끝났다)은 법령 담당으로 보낸다.
+        # 다침 낱말은 단서에 없어 분류 모델이 되묻기로 끝낼 수 있다.
+        if snapshot is not None and mentions_injury(question):
+            return {"workers": ["rules"], "steps": [_step("질문 나누기", started=started, status="keyword")]}
         if state.get("use_cli"):
             plan, trace = plan_question(state["budget"], question)
             if plan is not None:
