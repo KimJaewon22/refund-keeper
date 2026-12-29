@@ -26,7 +26,7 @@ from refundkeeper.extract.field_semantics import (
 from refundkeeper.extract.masking import ManualMaskRegion, MaskingReport, mask_image, mask_page
 from refundkeeper.extract.ocr import OcrEngine, OcrPage
 from refundkeeper.extract.quotes import locate_for_field, locate_quote
-from refundkeeper.extract.vlm import RawItem, VlmAdapter
+from refundkeeper.extract.vlm import RawItem
 from refundkeeper.schemas.case import ArrivalGrade, Case, DeductionItem, Document
 from refundkeeper.schemas.field import Evidence, Field, FieldStatus
 
@@ -123,17 +123,6 @@ class DocInput(BaseModel):
     doc_id: str = PField(pattern=DOC_ID_PATTERN)
     kind: str                  # contract | receipt | termination_notice | seller_reply | other
     pages: list[Path]          # 페이지 이미지 (1쪽부터 순서대로)
-
-
-class ExtractionResult(BaseModel):
-    model_config = {"arbitrary_types_allowed": True}
-    case: Case
-    raw_pages: list[OcrPage]
-    masked_pages: list[OcrPage]
-    masking: MaskingReport
-    masked_images: list[Path]
-    # (field, reason): quote_not_found | unknown_field | unparsable | value_quote_mismatch
-    rejected: list[tuple[str, str]] = PField(default_factory=list)
 
 
 def ocr_and_mask_docs(docs: list[DocInput], ocr: OcrEngine, workdir: Path,
@@ -358,13 +347,3 @@ def build_case(case_id: str, docs: list[DocInput], raw_items: list[RawItem], raw
     """인용과 값을 검증해 사건을 만들고 직접 입력은 USER_STATED로 반영한다."""
     checked = verify_items({d.doc_id: d.kind for d in docs}, raw_items, raw_pages)
     return build_verified_case(case_id, docs, [checked], user_values, resolutions, report, explicit)
-
-
-def ingest_and_extract(case_id: str, docs: list[DocInput], ocr: OcrEngine, vlm: VlmAdapter,
-                       workdir: Path, include_raw_in_log: bool = False) -> ExtractionResult:
-    report = MaskingReport(include_raw=include_raw_in_log)
-    raw_pages, masked_pages, masked_imgs = ocr_and_mask_docs(docs, ocr, workdir, report)
-    raw_result = vlm.extract(masked_imgs, masked_text_of(masked_pages), {d.doc_id: d.kind for d in docs})
-    case, rejected = build_case(case_id, docs, raw_result.items, raw_pages)
-    return ExtractionResult(case=case, raw_pages=raw_pages, masked_pages=masked_pages, masking=report,
-                            masked_images=masked_imgs, rejected=rejected)

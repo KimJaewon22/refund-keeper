@@ -21,7 +21,6 @@ FIELD_LABELS = {
     "termination_requested_at": "수강 포기(환불 요청) 일시", "unable_from": "교습을 제공할 수 없게 된 날",
 }
 SOURCE_EVIDENCE = "증빙에서 확인"
-SOURCE_USER = "사용자가 직접 알려 준 값(증빙으로 확인되지 않음)"
 SOURCE_USER_FILL = "사용자가 직접 알려 준 값(증빙에 없어 보완)"
 SOURCE_USER_CHOSEN = "사용자가 증빙과 다른 값을 직접 선택"
 SOURCE_EVIDENCE_CHOSEN = "증빙 값을 사용자가 확인"

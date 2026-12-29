@@ -93,10 +93,6 @@ def cases(path: Path) -> list[dict]:
     return out
 
 
-def order_key(case: dict) -> str:
-    return hashlib.sha256(case["id"].encode("utf-8")).hexdigest()
-
-
 def main() -> None:
     source, target = Path(sys.argv[1]), Path(sys.argv[2])
     if target.exists():

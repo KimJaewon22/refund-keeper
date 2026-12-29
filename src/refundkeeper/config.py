@@ -24,16 +24,16 @@ class Settings(BaseSettings):
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_base_url: str = ""
-    # TODO(열린 질문 1): 별표 원문에 원 미만 처리 규정이 있는지 확인 전까지 임시 기본값.
+    # 미정: 별표 원문에 원 미만 처리 규정이 있는지 확인 전까지 임시 기본값.
     rounding_mode: Literal["ROUND_HALF_UP", "ROUND_DOWN", "ROUND_HALF_EVEN"] = "ROUND_HALF_UP"
 
     # 기본값 근거: 법령이 아니라 총 이용일수와의 규약 일관성(양 끝 포함: 경과일수 = 해지일 − 시작일 + 1).
-    # 법적으로 어느 방식이 맞는지는 확인되지 않았다. 계약서 명시가 있으면 그것이 우선(TODO: 추출 미구현).
+    # 법적으로 어느 방식이 맞는지는 확인되지 않았다. 계약서 명시가 있으면 그것이 우선. 계약서에서 자동으로 읽지는 않는다.
     day_count_policy: Literal["exclusive_end", "inclusive_end"] = "inclusive_end"
 
-    # 반환사유 발생일로 쓸 날짜. 법적으로 어느 쪽이 맞는지는 정하지 않았다(TODO). 두 기준의 금액을 모두 표시한다.
+    # 반환사유 발생일로 쓸 날짜. 법적으로 어느 쪽이 맞는지는 정하지 않았다. 두 기준의 금액을 모두 표시한다.
     reason_date_basis: Literal["requested_at", "arrived_at"] = "requested_at"
-    # 프로모션 열린 질문(TODO: 법령 해석 필요, 임의 결정 금지). 기본 unresolved 는 어느 쪽도 고르지 않고
+    # 프로모션 처리에서 정하지 않은 것(법령 해석이 필요해 임의로 정하지 않음). 기본 unresolved 는 어느 쪽도 고르지 않고
     # 가능한 해석을 모두 병기하며 NEEDS_CONFIRMATION 으로 표시한다.
     # 서비스 기간이 있을 때 일할 계산 분모: paid_only(유료 기간) | with_service(서비스 포함 총기간)
     service_period_denominator: Literal["unresolved", "paid_only", "with_service"] = "unresolved"

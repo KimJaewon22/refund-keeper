@@ -10,7 +10,6 @@
 결정(2026-11-24): 입력 길이 상한 MAX_CHAT_CHARS 는 20,000자로 유지한다(필요하면 설정값으로 승격).
 """
 import hashlib
-from dataclasses import dataclass, field
 from datetime import datetime
 
 from pydantic import BaseModel, Field

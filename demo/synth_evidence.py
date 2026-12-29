@@ -66,60 +66,6 @@ def render_page(lines: list[str], path: Path, font_path: str) -> None:
     img.save(path)
 
 
-CHAT_BG, CHAT_OWN, CHAT_OTHER = (178, 199, 217), (254, 229, 0), (255, 255, 255)
-
-
-def _chat_parse(line: str) -> tuple[str, bool, str]:
-    """채팅 줄 문법: `[시간 | ][> ]본문`. 시간은 말풍선 옆에 표시하고, `> ` 는 내가 보낸(오른쪽) 말풍선."""
-    time_text = ""
-    head, sep, rest = line.partition(" | ")
-    if sep and len(head) <= 8:
-        time_text, line = head, rest
-    own = line.startswith("> ")
-    return time_text, own, line[2:] if own else line
-
-
-def _chat_wrap(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
-    out, cur = [], ""
-    for ch in text:
-        if cur and font.getlength(cur + ch) > max_w:
-            out.append(cur)
-            cur = ch.lstrip()
-        else:
-            cur += ch
-    return out + [cur] if cur else out or [""]
-
-
-def render_chat_page(lines: list[str], path: Path, font_path: str) -> None:
-    """카카오톡 캡처형 채팅 화면(가상). 첫 줄은 대화방 제목, 나머지는 한 줄이 말풍선 하나.
-
-    '회원명:' 같은 라벨 없이 이름·시간이 말풍선 본문과 시간 표시에 섞여 나오는 형태를 흉내 낸다.
-    한계: 실제 카카오톡 UI 의 아바타·읽음 표시·이모지 글리프는 재현하지 않는다(ㅠㅠ·^^ 같은 문자 이모티콘만).
-    """
-    img = Image.new("RGB", (W, H), CHAT_BG)
-    d = ImageDraw.Draw(img)
-    title_font, body, small = (ImageFont.truetype(font_path, n) for n in (40, 32, 24))
-    d.rectangle((0, 0, W, 130), fill=(160, 180, 200))
-    d.text((60, 45), lines[0] if lines else "", fill="black", font=title_font)
-    y, pad, max_w = 170, 22, 700
-    for line in lines[1:]:
-        time_text, own, text = _chat_parse(line)
-        rows = _chat_wrap(text, body, max_w)
-        w = max(int(body.getlength(r)) for r in rows) + 2 * pad
-        h = len(rows) * 46 + 2 * pad - 8
-        x0 = W - 60 - w if own else 60
-        d.rounded_rectangle((x0, y, x0 + w, y + h), radius=22, fill=CHAT_OWN if own else CHAT_OTHER)
-        for i, r in enumerate(rows):
-            d.text((x0 + pad, y + pad - 4 + i * 46), r, fill="black", font=body)
-        if time_text:
-            tw = int(small.getlength(time_text))
-            tx = x0 - tw - 14 if own else x0 + w + 14
-            d.text((tx, y + h - 34), time_text, fill=(70, 70, 70), font=small)
-        y += h + 26
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path)
-
-
 def contract_pages(n_pages: int, refund_clause: bool, price: str = "300,000원") -> list[list[str]]:
     p1 = ["가상헬스 회원권 이용계약서", DISCLAIMER, "",
           "사업자: 가상헬스 주식회사", "성명: 홍가상", "연락처: 010-0000-1234", "주민등록번호: 000101-3000000",
@@ -186,7 +132,6 @@ def seller_reply_page(formula: bool) -> list[str]:
     return lines
 
 
-
 SPECS = {
     # kind: term(기간제) | pt(횟수제). 기본 5세트는 기간제다.
     "set1_normal": dict(kind="term", pages=2, clause=False, receipt="300,000원"),
@@ -194,7 +139,7 @@ SPECS = {
     "set3_amount_conflict": dict(kind="term", pages=2, clause=False, receipt="270,000원"),
     "set4_refund_clause": dict(kind="term", pages=3, clause=True, receipt="300,000원"),
     "set5_full_no_clause": dict(kind="term", pages=4, clause=False, receipt="300,000원"),
-    # 시연·M4 용: 사업자 답변(해지 접수 확인·환급 안내액·공제 내역) 포함
+    # 시연용: 사업자 답변(해지 접수 확인·환급 안내액·공제 내역) 포함
     "set6_pt_sessions": dict(kind="pt", pages=2, clause=False, receipt="300,000원"),
     "set7_demo_vendor": dict(kind="term", pages=2, clause=False, receipt="300,000원", seller_reply=True),
     "set7b_demo_vendor_formula": dict(kind="term", pages=2, clause=False, receipt="300,000원", seller_reply=True,
@@ -292,22 +237,6 @@ def build_set(name: str, outdir: Path, font_path: str | None = None) -> dict:
     truth = truth_for(name, paths)
     (d / "truth.json").write_text(json.dumps(truth, ensure_ascii=False, indent=2), encoding="utf-8")
     return truth
-
-
-def build_set_blank(name: str, outdir: Path) -> tuple[dict, dict[str, list[str]]]:
-    """폰트·OCR 없이 쓰는 빈 PNG 와 (이미지 경로 → 줄 목록) 매핑. 가짜 OCR 기반 e2e 테스트용."""
-    d = outdir / name
-    paths: dict[str, list[str]] = {}
-    lines_by_path: dict[str, list[str]] = {}
-    for doc_id, (_, pages) in doc_lines(name).items():
-        paths[doc_id] = []
-        for i, lines in enumerate(pages, start=1):
-            p = d / f"{doc_id}_p{i}.png"
-            p.parent.mkdir(parents=True, exist_ok=True)
-            Image.new("RGB", (W, H), "white").save(p)
-            paths[doc_id].append(str(p))
-            lines_by_path[str(p)] = lines
-    return truth_for(name, paths), lines_by_path
 
 
 SET_NAMES = ["set1_normal", "set2_no_receipt", "set3_amount_conflict", "set4_refund_clause", "set5_full_no_clause"]

@@ -4,8 +4,6 @@ from typing import Literal, Protocol
 
 from pydantic import BaseModel, Field, model_validator
 
-from refundkeeper.extract.prompts import BASE_INSTRUCTIONS
-
 
 class VlmNotConfigured(RuntimeError):
     pass
@@ -58,9 +56,6 @@ class RawExtraction(BaseModel):
     model: str = ""
 
 
-EXTRACTION_INSTRUCTIONS = BASE_INSTRUCTIONS  # 호환용 별칭. 지시문의 단일 출처는 extract/prompts.py
-
-
 class VlmAdapter(Protocol):
     name: str
 
@@ -74,17 +69,6 @@ class UnconfiguredVlm:
 
     def extract(self, masked_images, masked_text, doc_kinds):
         raise VlmNotConfigured("Claude Code 또는 Codex CLI 추출 방식을 선택하세요.")
-
-
-class ScriptedVlm:
-    """테스트 대역: 미리 정해진 RawExtraction 을 돌려준다. 실제 VLM 성능에 대해서는 아무것도 보여주지 않는다."""
-    name = "scripted-test-double"
-
-    def __init__(self, result: RawExtraction):
-        self._result = result
-
-    def extract(self, masked_images, masked_text, doc_kinds):
-        return self._result
 
 
 class GatedVlm:

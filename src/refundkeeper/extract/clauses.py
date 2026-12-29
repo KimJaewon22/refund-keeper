@@ -4,7 +4,7 @@ refund_terms_absent 의 (b) "추출기가 반환사유·반환금액 관련 조�
 보수적 설계: 단독 키워드이거나, 금액·지급·이용 종료 표현이 한 줄에 함께 나오면 "발견"으로 본다(과탐지 = 안전한 방향).
 무관한 '취소'(예약·개인정보 동의)는 계약·금액 맥락이 없으면 제외한다. 공백은 OCR 이 끼워 넣을 수 있어 지우고 비교한다.
 한계: 완전하지 않다. 표현을 아주 다르게 쓴 조항은 놓칠 수 있다 → 사용자 확인 단계(c)가 필수인 이유.
-VLM 이 조항을 해석하는 경로는 어댑터 구현 후 이 탐지기와 OR 로 결합한다(TODO).
+모델로 반환 문구를 찾는 경로는 clause_semantic.py 에 있다. 찾은 문구는 후보로만 보여 주고 사용자가 확인한다.
 """
 import re
 
@@ -82,7 +82,7 @@ def detect_page_marks(pages: list[OcrPage]) -> tuple[int | None, str | None]:
     - 표기의 쪽 번호가 올린 순서와 다름(예: 3/3 쪽이 첫 번째 파일): (None, "order_mismatch") → 순서를 확인
 
     날짜·할부 같은 'n/m' 은 쪽 표기로 보지 않는다(줄 전체가 쪽 표기이거나, 단위가 붙고 앞 문맥이 날짜·할부가 아닐 때만).
-    TODO: 쪽 표기는 문서 하단에 있다는 위치 조건(bbox)도 함께 확인하면 더 안전하다."""
+    한계: 쪽 표기가 문서 하단에 있는지(위치)는 확인하지 않는다."""
     totals, out_of_order = set(), False
     for pg in pages:
         for line in pg.text.split("\n"):
@@ -103,11 +103,6 @@ def detect_page_marks(pages: list[OcrPage]) -> tuple[int | None, str | None]:
     if out_of_order:
         return None, "order_mismatch"
     return (totals.pop() if totals else None), None
-
-
-def detect_declared_total_pages(pages: list[OcrPage]) -> int | None:
-    """표기가 일치할 때만 전체 쪽수를 돌려준다(표기 없음·충돌·순서 불일치는 None). 구분이 필요하면 detect_page_marks."""
-    return detect_page_marks(pages)[0]
 
 
 def review_contract_pages(pages: list[OcrPage]) -> ContractDocumentReview:

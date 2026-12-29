@@ -12,7 +12,7 @@ from refundkeeper.extract.hagwon_facts import parse_hours
 from refundkeeper.extract.hagwon_prompts import HAGWON_DOC_KIND_FIELDS
 from refundkeeper.extract.ocr import OcrPage
 from refundkeeper.extract.pipeline import parse_amount, parse_date, parse_datetime, parse_int, parse_text
-from refundkeeper.extract.quotes import locate_for_field, locate_quote
+from refundkeeper.extract.quotes import locate_for_field
 from refundkeeper.extract.vlm import RawItem
 from refundkeeper.schemas.field import Evidence
 

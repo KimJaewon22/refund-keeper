@@ -4,7 +4,7 @@
 - OCR 이 자주 혼동하거나 빠뜨리는 구두점(: . , ; · •)은 비교에서 무시한다(예: 14:30 ↔ 14.30 ↔ 1430, 문장 끝 마침표 누락).
   숫자·한글은 엄격히 비교한다. 금액 값은 별도로 파서가 구두점을 버리고 정수로 비교하므로, 이 완화로 다른 금액이
   통과하지는 않는다(숫자열이 다르면 거부). 한계: OCR 이 글자 자체를 잘못 읽은 경우(예: 122,000원 → 12기000원)는
-  정규화로 구제할 수 없다 — 다른 OCR 엔진과의 앙상블이나 VLM 영역 재확인이 필요하다(로드맵 2단계).
+  정규화로 구제할 수 없다 — 다른 OCR 엔진과의 앙상블이나 VLM 영역 재확인이 필요하다.
 - 찾으면 해당 단어들의 bbox 합집합을 근거 좌표로 연결한다(모델이 준 bbox 는 신뢰하지 않고 덮어쓴다).
 - 못 찾으면 그 근거는 버린다. 검증된 근거가 하나도 없으면 값은 신뢰하지 않는다:
     값이 있으면 CONFLICT(값과 근거 불일치), 값이 없으면 MISSING.
@@ -13,7 +13,7 @@ import re
 import unicodedata
 
 from refundkeeper.extract.ocr import OcrPage
-from refundkeeper.schemas.field import Evidence, Field, FieldStatus
+from refundkeeper.schemas.field import Evidence
 
 _IGNORED_PUNCT = str.maketrans("", "", ".,:;·•：")
 
@@ -37,11 +37,6 @@ def _find_all(full: str, q: str, owner: list[int] | None = None):
                 or (q[-1].isdigit() and end < len(full) and full[end].isdigit() and fused(end - 1, end))):
             yield start
         start = full.find(q, start + 1)
-
-
-def _find_bounded(full: str, q: str) -> int:
-    """첫 번째 일치 위치. 없으면 -1."""
-    return next(_find_all(full, q), -1)
 
 
 def _matches(quote: str, pages: list[OcrPage], doc_id: str | None, page: int | None):
@@ -123,12 +118,6 @@ def locate_quote(quote: str, pages: list[OcrPage], doc_id: str | None = None,
     return None if found is None else _evidence(found[0], found[1], quote)
 
 
-def line_context(quote: str, pages: list[OcrPage], doc_id: str | None = None, page: int | None = None) -> str | None:
-    """quote 가 처음 일치하는 위치의 OCR 줄 텍스트. 필드 의미 검사(extract/field_semantics.py)가 줄의 라벨로 항목을 판단하는 데 쓴다."""
-    first = next(_matches(quote, pages, doc_id, page), None)
-    return None if first is None else _context(first[0], first[1], first[2], first[3])
-
-
 def locate_for_field(quote: str, pages: list[OcrPage], doc_id: str | None, page: int | None,
                      accept) -> tuple[Evidence | None, str | None]:
     """같은 값이 한 쪽의 여러 줄에 나올 수 있다(예: 계약일과 이용 시작일이 같은 날짜). 모든 일치 위치 중 줄 문맥이
@@ -141,13 +130,3 @@ def locate_for_field(quote: str, pages: list[OcrPage], doc_id: str | None, page:
         if accept(candidate[1]):
             return candidate
     return chosen if chosen is not None else (None, None)
-
-
-def verify_field(field: Field, pages: list[OcrPage]) -> Field:
-    """증빙 quote 를 검증하고 근거 좌표를 연결한 새 Field 를 돌려준다."""
-    verified = [ev for e in field.evidence
-                if (ev := locate_quote(e.quote, pages, e.doc_id, e.page)) is not None]
-    if verified:
-        return field.model_copy(update={"evidence": verified})
-    status = FieldStatus.CONFLICT if field.value is not None else FieldStatus.MISSING
-    return field.model_copy(update={"evidence": [], "status": status})

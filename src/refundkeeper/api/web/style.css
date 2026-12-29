@@ -111,19 +111,6 @@ a.btn { text-decoration: none; }
 .difference { margin-top: .6rem; font-weight: 600; }
 .difference:empty { display: none; }
 
-/* 금액 비교 막대 */
-.bars { display: grid; gap: 1.1rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.bar-row { display: grid; gap: .4rem; }
-.bar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.bar-label { font-size: .9375rem; color: var(--ink-2); font-weight: 600; }
-.bar-amount { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; min-width: 0; }
-.bar-amount.na { color: var(--warn); font-weight: 700; }
-.bar-track { height: 12px; border-radius: 6px; background: var(--bg); overflow: hidden; }
-.bar-track.empty { background: repeating-linear-gradient(90deg, #d8dde3 0 6px, transparent 6px 12px); height: 4px; margin-block: 4px; }
-.bar-fill { height: 100%; border-radius: 6px; background: #9aa5b4; transform-origin: left center; transform: scaleX(var(--w, 0)); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-.bar-row.main .bar-fill { background: var(--accent); }
-.bar-sub { font-size: .8125rem; color: var(--ink-2); }
-
 /* 확인 필요 */
 .note { margin-top: 1.5rem; padding: 1rem 1.15rem; border-radius: var(--r-md); background: var(--warn-soft); }
 .note[hidden] { display: none; }

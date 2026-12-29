@@ -30,8 +30,8 @@ class ApplicabilityResult(BaseModel):
     status: Applicability
     reasons: list[Reason] = PField(default_factory=list)   # 결과를 막는 사유
     notes: list[Reason] = PField(default_factory=list)     # 막지 않는 결과 옆 주석
-    contract_literal: bool = False  # 계약서가 환급 산식을 명시: 약정 존재 분기(계약서 문구 적용값은 M4)
-    reference_only: bool = False  # 요가·필라테스 등: 공식 값 없이 참고 모드로만 처리
+    contract_literal: bool = False  # 계약서가 환급 산식을 명시: 약정 존재 분기(계약서 문구 적용값은 따로 계산)
+    reference_only: bool = False  # 공식 값 없이 참고 모드로만 처리
 
     def codes(self) -> set[str]:
         return {r.code for r in self.reasons}
@@ -65,7 +65,7 @@ class RuleResult(BaseModel):
     day_count_source: str | None = None       # setting | contract
     policy_variants: dict[str, Decimal] = PField(default_factory=dict)  # 정책별 amount_exact
     # 가입 프로모션 변형: 공식 금액은 그대로 두고 입력 하나만 바꾼 값(서비스 기간 분모, 페이백 차감 등).
-    # 어느 쪽이 맞는지는 정하지 않았다(TODO: 법령 해석 필요). 변형끼리 조합하지 않는다.
+    # 어느 쪽이 맞는지는 정하지 않았다(법령 해석 필요). 변형끼리 조합하지 않는다.
     promotion_variants: dict[str, Decimal] = PField(default_factory=dict)
     # 확정·시행 전 기준(reference_only)의 참고 금액. amount_* 와 섞지 않는다: 초안·사업자 안내액 비교·후속 답변은
     # amount_* 만 읽으므로, 이 필드의 금액은 화면의 참고 표시에만 쓰이고 사업자에게 보내는 문구로 흘러가지 않는다.

@@ -32,7 +32,6 @@ from refundkeeper.extract.prompts import PageText, build_request
 from refundkeeper.extract.promotions import SCANNED_KINDS, detect_promotions
 from refundkeeper.extract.special_conditions import find_special_condition_candidates
 from refundkeeper.extract.quotes import locate_quote
-from refundkeeper.extract.repair import ExtractionHandoff
 from refundkeeper.extract.subscription_vlm import ApprovedCliVlm
 from refundkeeper.extract.vlm import (
     ExtractionChoice, GatedVlm, MaskingNotConfirmed, RawExtraction, VlmAdapter, cli_model_label, require_masking,
@@ -762,7 +761,7 @@ def _late_payment_question(pages: list[tuple[int, str]], case: Case, period: Per
     """기간제인데 가려진 영수증의 결제일이 계약서의 이용 시작일보다 늦으면, 어느 날짜를 이용 시작일로 볼지 묻는다(차단, 방문일 질문과 같은 답변 경로).
     늦은 결제는 후불·재결제·승인 지연으로 정상일 수 있어 오류라고 단정하지 않고, 결제일로 시작일을 자동 변경하지 않는다.
     영수증 줄에서 서로 다른 결제 날짜가 둘 이상 읽히면(분할·재결제) 어느 것이 최초인지 코드로 알 수 없어 묻지 않는다.
-    TODO: 실제 영수증 표본에서 결제일 줄 표기와 오탐 빈도를 측정한다(지금은 합성 표본·단위 테스트 기준)."""
+    한계: 합성 표본과 단위 테스트로만 확인했다. 실제 영수증의 결제일 표기와 오탐 빈도는 재지 않았다."""
     start = case.contract_start
     if period is not PeriodType.TERM or start.status is not FieldStatus.CONFIRMED:
         return None
@@ -954,7 +953,7 @@ def make_compute(deps: Deps):
         basis = deps.settings.reason_date_basis
         basis_note = None
         if basis not in alternatives:  # 도달일 기준인데 도달 시각이 없으면 요청일로 대체하고 알린다
-            basis_note = f"도달일 기준 설정이지만 해지 도달 시각이 없어 요청일 기준으로 계산했습니다."
+            basis_note = "도달일 기준 설정이지만 해지 도달 시각이 없어 요청일 기준으로 계산했습니다."
             basis = "requested_at"
         period = period_type_of(case, facts)
         if period is PeriodType.SESSIONS:  # 횟수제: 금액은 날짜가 아니라 이용 횟수로 정해지고, 날짜는 개시 전/후 판단에만 쓴다
@@ -978,7 +977,7 @@ def make_compute(deps: Deps):
             calc = calc.model_copy(update={"total_days_alternatives": plan.total_days_alternatives})
         app, res = evaluate_gym_refund(_app_facts(state), calc, deps.settings,
                                        contract_day_policy=facts.contract_day_policy)
-        # 공식 금액이 없는 요가·필라테스는 참고 금액이 기준이다(변형도 참고 금액의 변형이며 공식 금액이 아니다).
+        # 공식 금액이 없으면 참고 금액이 기준이다(변형도 참고 금액의 변형이며 공식 금액이 아니다).
         base_amount = res.amount_exact if res.amount_exact is not None else res.reference_amount_exact
         if base_amount is not None:
             for label, alt_fee in plan.fee_alternatives.items():   # 결제액만 바꾼 변형(페이백 차감)
@@ -995,7 +994,7 @@ def make_compute(deps: Deps):
                     res.notes.append("사은품 가치가 환급액보다 커서 공제 변형 금액을 만들지 않았습니다.")
         res.notes.extend(plan.notes)
         res.recompute_conditions.extend(plan.recompute_conditions)
-        # TODO(질문): 반환사유 발생일을 해지 요청일로 볼지 도달일로 볼지는 법적으로 정하지 않았다. 두 기준을 모두 계산해 보여준다.
+        # 반환사유 발생일을 해지 요청일로 볼지 도달일로 볼지는 법적으로 정하지 않았다. 두 기준을 모두 계산해 보여준다.
         named = {"requested_at": "해지 요청일", "arrived_at": "해지 도달일"}[basis]
         res.notes.append(f"반환사유 발생일 기준: {named}. 어느 날짜가 맞는지는 법적으로 정하지 않았으니 증빙에서 확인해 주세요.")
         if basis_note:

@@ -31,19 +31,3 @@ CLI_NOTICE = ("이 PC에 설치된 CLI에서 본인 구독으로 로그인하세
               "모델 확인은 가상 요청을 전송하며 구독 한도를 사용할 수 있습니다. "
               "개인 시제품의 구독 CLI 자동 호출 약관 적용은 확인이 필요합니다.")
 DRAFT_NOTICE = "판매자 요청문과 1372 상담 요약은 검증된 사건 값으로 채운 템플릿 문서이며, 문장 생성에 생성형 AI를 쓰지 않습니다."
-
-
-def upload_extraction_notice(mode: str, model: str = "") -> str:
-    """업로드(사용자 증빙) 추출 방식별 고지. 알 수 없는 방식은 예외."""
-    try:
-        return UPLOAD_EXTRACTION_NOTICES[mode].format(model=model or "모델 미지정")
-    except KeyError:
-        raise ValueError(f"업로드에서 지원하지 않는 추출 방식: {mode!r}") from None
-
-
-def extraction_notice(mode: str, model: str = "") -> str:
-    """추출 방식별 고지. 알 수 없는 방식을 다른 방식으로 잘못 표시하지 않도록 예외를 낸다."""
-    try:
-        return EXTRACTION_NOTICES[mode].format(model=model or "모델 미지정")
-    except KeyError:
-        raise ValueError(f"알 수 없는 증빙 추출 방식: {mode!r}") from None

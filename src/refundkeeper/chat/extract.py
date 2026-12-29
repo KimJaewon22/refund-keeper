@@ -172,9 +172,3 @@ def extract_chat_candidates(text: str, model_fn: ModelFn | None = None) -> ChatE
     verified, dropped = verify_candidates(candidates, masked, "model" if engine == "model" else "rules")
     return ChatExtraction(engine=engine, masked_text=masked, masking_summary=summary, candidates=verified,
                           discarded=discarded + dropped, notes=notes)
-
-
-def intent_label(extraction: ChatExtraction) -> str:
-    """대화 단위 의도: clear > ambiguous > none. 평가용 요약이며 사건 확정이 아니다."""
-    strengths = {c.strength for c in extraction.candidates if c.kind is CandidateKind.CANCEL_INTENT}
-    return "clear" if Strength.CLEAR in strengths else "ambiguous" if Strength.AMBIGUOUS in strengths else "none"

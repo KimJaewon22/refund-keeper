@@ -1,10 +1,9 @@
 """로컬 OCR. 외부 전송 전 민감정보 마스킹과 quote 검증의 기준 텍스트를 만든다.
 
 엔진은 OcrEngine 인터페이스 뒤에 둔다.
-- WindowsOcr: Windows 내장 OCR(ko). 선택 의존성 `ocr-windows`. 이 개발 PC에서 사용.
+- WindowsOcr: Windows 내장 OCR(ko). 선택 의존성 `ocr-windows`.
 - TesseractOcr: pytesseract + 시스템 tesseract(kor). 선택 의존성 `ocr-tesseract`. 환경변수로 경로 지정:
   RK_TESSERACT_CMD(실행 파일), RK_TESSDATA(kor.traineddata 폴더). 미설치 시 사용 불가.
-- PaddleOcr: paddleocr(korean). 선택 의존성이며 Python 버전 제약이 있다(미설치 시 OcrUnavailable).
 - 엔진을 바꾸면 인식 오류 양상이 달라지므로 eval 에서 엔진명도 기록할 것.
 """
 import asyncio
@@ -161,37 +160,6 @@ class TesseractOcr:
             words.append(OcrWord(text=t, line=li, bbox=(x, y, x + w, y + h)))
         return OcrPage(doc_id=doc_id, page=page, width=dimensions[0], height=dimensions[1],
                        engine=engine, words=words)
-
-
-class PaddleOcr:
-    name = "paddleocr-korean"
-
-    def __init__(self, lang: str = "korean"):
-        try:
-            from paddleocr import PaddleOCR
-            self._ocr = PaddleOCR(lang=lang, text_detection_model_name="PP-OCRv5_mobile_det",
-                                  text_recognition_model_name="korean_PP-OCRv5_mobile_rec", use_doc_orientation_classify=False,
-                                  use_doc_unwarping=False, use_textline_orientation=False,
-                                  enable_mkldnn=False, cpu_threads=8,
-                                  text_det_limit_side_len=1280, text_det_limit_type="max")  # Paddle 3.x CPU oneDNN 오류 회피
-        except Exception as e:  # pragma: no cover
-            raise OcrUnavailable(f"PaddleOCR 를 사용할 수 없습니다: {e}") from e
-
-    def read(self, image_path: Path, doc_id: str, page: int) -> OcrPage:  # pragma: no cover
-        from PIL import Image
-
-        with Image.open(image_path) as img:
-            width, height = img.size
-        res = self._ocr.predict(str(image_path))
-        words: list[OcrWord] = []
-        for r in res:
-            texts, boxes = r["rec_texts"], r["rec_boxes"]
-            # 줄 단위 결과를 위에서 아래, 왼쪽에서 오른쪽 순으로 읽는다.
-            order = sorted(range(len(texts)), key=lambda i: (round(float(boxes[i][1]) / 10), float(boxes[i][0])))
-            for li, i in enumerate(order):
-                x0, y0, x1, y1 = (float(v) for v in boxes[i])
-                words.append(OcrWord(text=texts[i], line=li, bbox=(x0, y0, x1, y1)))
-        return OcrPage(doc_id=doc_id, page=page, width=width, height=height, engine=self.name, words=words)
 
 
 class EnsembleOcr:

@@ -17,7 +17,7 @@ class CalcFacts(BaseModel):
     """계산 입력(확정된 사실). 날짜에서 일수로의 변환은 엔진이 day_count_policy 로 한다."""
     fee: Decimal = Field(ge=0)
     period_type: PeriodType
-    reason_date: date | None = None        # 계산에 쓰는 반환사유 발생일(요청일 또는 도달일). TODO: 법적 기준 미정
+    reason_date: date | None = None        # 계산에 쓰는 반환사유 발생일(요청일 또는 도달일). 법적 기준은 정하지 않았다
     date_basis: str | None = None          # reason_date 가 어느 기준인가: requested_at | arrived_at
     # 다른 기준으로 셌을 때의 금액을 함께 보여주기 위한 후보 날짜 {기준: 날짜}
     reason_date_alternatives: dict[str, date] = Field(default_factory=dict)
@@ -53,7 +53,7 @@ def _annex_inputs(c: CalcFacts, clause: Clause, policy: DayCountPolicy) -> Annex
         used = c.used_sessions or 0
         if c.first_use_date and c.reason_date and c.first_use_date > c.reason_date and used > 0:
             raise ValueError("이용 횟수가 있는데 첫 이용일이 반환사유 발생일보다 늦습니다")
-        # TODO(질문): 이용개시일 당일에 사유가 발생하면 '개시 후'로 본다(기간제와 같은 임시 처리).
+        # 미정: 이용개시일 당일에 사유가 발생하면 '개시 후'로 본다(기간제와 같은 임시 처리).
         by_date = bool(c.first_use_date and c.reason_date and c.reason_date >= c.first_use_date)
         started = used > 0 or by_date
         if not started:
@@ -64,18 +64,13 @@ def _annex_inputs(c: CalcFacts, clause: Clause, policy: DayCountPolicy) -> Annex
                            used_sessions=c.used_sessions, total_sessions=c.total_sessions)
     if c.reason_date is None or c.usage_start_date is None:
         raise ValueError("기간제는 reason_date, usage_start_date 필요")
-    # TODO(질문): 이용개시일 당일에 사유가 발생하면 '개시 전'인지 '이후'인지. 임시로 당일은 이후로 본다.
+    # 미정: 이용개시일 당일에 사유가 발생하면 '개시 전'인지 '이후'인지. 임시로 당일은 이후로 본다.
     started = c.reason_date >= c.usage_start_date
     if not started:
         return AnnexInputs(fee=c.fee, clause=clause, started=False)
     return AnnexInputs(fee=c.fee, clause=clause, started=True, period_type=c.period_type,
                        elapsed_days=elapsed_days(c.usage_start_date, c.reason_date, policy),
                        total_days=c.total_days)
-
-
-_REFERENCE_CLAUSE = {ReturnReason.PERSONAL: Clause.GA,                  # 회원 책임
-                     ReturnReason.BUSINESS_DISCONTINUED: Clause.NA,     # 사업자 책임(폐업·휴업)
-                     ReturnReason.SELLER_FAULT_OTHER: Clause.NA}        # 사업자 책임(그 밖의 사유)
 
 
 def evaluate_gym_refund(facts: ApplicabilityFacts, calc: CalcFacts, settings: Settings | None = None,

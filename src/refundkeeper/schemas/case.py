@@ -10,7 +10,7 @@ from .promotion import Promotion
 
 
 class ArrivalGrade(StrEnum):
-    """해지 도달 증빙 등급. 어느 등급이 법적으로 충분한지는 정하지 않았다(TODO)."""
+    """해지 도달 증빙 등급. 어느 등급이 법적으로 충분한지는 정하지 않았다."""
     BUSINESS_ACK = "business_ack"          # 사업자가 접수·수신을 확인한 답변
     MESSAGE_RECORD = "message_record"      # 문자·카톡 등 전송 기록
     REGISTERED_MAIL = "registered_mail"    # 내용증명 등 도달 증명 우편

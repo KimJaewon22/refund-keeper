@@ -22,7 +22,7 @@ REQUIRED = [
     ("pydantic", "pydantic"), ("pydantic_settings", "pydantic-settings"), ("fastapi", "fastapi"),
     ("yaml", "pyyaml"), ("holidays", "holidays"), ("dateutil", "python-dateutil"), ("PIL", "pillow"),
     ("langgraph", "langgraph"), ("langgraph.checkpoint.sqlite", "langgraph-checkpoint-sqlite"),
-    ("sqlalchemy", "sqlalchemy"), ("psycopg", "psycopg"), ("uvicorn", "uvicorn"), ("httpx", "httpx"),
+    ("sqlalchemy", "sqlalchemy"), ("uvicorn", "uvicorn"),
 ]
 DEV = [("pytest", "pytest"), ("hypothesis", "hypothesis")]
 

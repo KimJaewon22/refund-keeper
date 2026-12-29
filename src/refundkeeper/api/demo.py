@@ -337,7 +337,7 @@ class DemoService:
         self.saver = saver
         self.evidence = DemoEvidence(directory / "documents")
         self.lock = Lock()
-        self.chat_sessions: dict[str, ChatSession] = {}   # 사건별 채팅 후보(서버 메모리, 원문 비저장). TODO: chat/session.py 참고
+        self.chat_sessions: dict[str, ChatSession] = {}   # 사건별 채팅 후보(서버 메모리, 원문 비저장). chat/session.py 참고
         self.cli = SubscriptionCli(settings)
         self.supervisor = Supervisor(settings, self.cli, directory / runlog.FILE_NAME)
         self.runners = {

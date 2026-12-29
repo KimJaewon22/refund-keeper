@@ -6,9 +6,7 @@
 모델을 못 쓰면 키워드만 쓰고, 호출부가 '자동 탐지는 일부만 찾습니다' 안내를 보여야 한다(소스가 keyword_only·model_error).
 """
 import re
-from typing import Callable
 
-from refundkeeper.extract.clauses import refund_clause_found
 from refundkeeper.extract.ocr import OcrPage
 
 # 프롬프트를 바꾸면 이 값을 올린다(평가 동결 기록에 같이 남긴다).
@@ -54,17 +52,3 @@ def verified_claims(answer, pages: list[OcrPage]) -> list[dict]:
             continue
         accepted.append({"type": kind, "quote": quote, "page": number})
     return accepted
-
-
-def refund_clause_found_union(pages: list[OcrPage], ask: Callable[[str], dict] | None) -> tuple[bool, str]:
-    """(조항 있음, 근거 경로). 경로: keyword / model / model_none / model_error / keyword_only.
-    키워드가 이미 찾았으면 모델을 부르지 않는다(구독 사용량 절약, 결과는 합집합이라 같다)."""
-    if refund_clause_found(pages):
-        return True, "keyword"
-    if ask is None or not pages:
-        return False, "keyword_only"
-    try:
-        answer = ask(build_prompt(pages))
-    except Exception:  # 모델·CLI 오류는 어떤 종류든 키워드 결과로 되돌린다(탐지 실패가 계산을 막지 않게)
-        return False, "model_error"
-    return (True, "model") if verified_claims(answer, pages) else (False, "model_none")

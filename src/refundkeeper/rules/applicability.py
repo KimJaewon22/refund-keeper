@@ -5,7 +5,7 @@
 - 약정 부재(refund_terms_absent)는 (a) 전 페이지 제출 (b) 추출기가 조항을 못 찾음 (c) 사용자 확인 — 셋 모두 필요.
 - 나목은 폐업·휴업 등 영업 계속 불가가 확인될 때만. "사업자 귀책 일반"으로 확장하지 않는다.
 
-TODO(법령 해석 필요, 임의 결정 금지)
+미정(법령 해석이 필요해 임의로 정하지 않음)
 - 판본 선택(반환사유 발생일 기준인지 신청일 기준인지)은 법적 판단이라 정하지 않는다. 다만 법제처 연혁 원문 대조 결과
   두 판본(2016-08-02 신설, 2024-08-27 개정 표기)의 별표 본문이 같아(amount_impact=none) 금액에는 영향이 없다.
   amount_impact 가 none 이 아니거나 시행일이 등록되지 않은 판본이 있으면 다시 VERSION_UNCONFIRMED 로 막는다.
@@ -62,7 +62,7 @@ class ApplicabilityFacts(BaseModel):
 
 
 # 계산하지 않는 계약 조건: (필드, 사유 코드, 보류 메시지). 배분·기간 조정·잔액 계산 규칙은 근거가 없어 만들지 않는다.
-# TODO(열린 질문): 결합상품 결제액 배분, 일시정지 기간 처리, 양도 시 권리관계, 기환급액 반영은 법적 해석 확인 후 규칙화한다.
+# 미정: 결합상품 결제액 배분, 일시정지 기간 처리, 양도 시 권리관계, 기환급액 반영은 법적 해석 확인 후 규칙화한다.
 SPECIAL_CONDITIONS: tuple[tuple[str, str, str], ...] = (
     ("receipt_includes_deposit", "DEPOSIT_IN_PAID_AMOUNT",
      "결제 금액에 보증금이 포함돼 있습니다. 환급 산식의 이용료는 보증금을 제외한 금액이라 결제 총액을 그대로 쓸 수 없습니다."),
@@ -112,7 +112,7 @@ def _r(code: str, msg: str) -> Reason:
 
 def is_one_year_or_more(start: date, end: date) -> bool:
     """달력 기준: 이용기간 마지막날의 다음날이 (시작일 + 1년) 이후이면 1년 이상.
-    TODO: 말일 산입 방식 등은 법적 해석 확인 필요."""
+    미정: 말일 산입 방식 등은 법적 해석 확인 필요."""
     return end + timedelta(days=1) >= start + relativedelta(years=1)
 
 
