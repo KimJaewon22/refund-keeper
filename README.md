@@ -171,4 +171,4 @@ uv run python -m eval.retrieval_eval eval/cases/synthetic/retrieval_holdout.json
 node tests/js/industry_confirm_harness.js src/refundkeeper/api/web/app.js
 ```
 
-마지막 검사는 Node.js가 필요합니다. 자동 테스트는 AI와 OCR 없이 돌아가며, Linux에서도 `uv sync --locked` 뒤에 첫 번째 명령으로 실행할 수 있습니다. 계산 규칙과 근거 자료는 `src/refundkeeper/rules/`, 가상 증빙은 `demo/`, 학원 합성 사례와 독립 계산 코드는 `eval/`에 있습니다.
+마지막 검사는 Node.js가 필요합니다. 자동 테스트는 AI와 OCR 없이 돌아가며, Linux에서도 `uv sync --locked` 뒤에 첫 번째 명령으로 실행할 수 있습니다(한글 글꼴 필요, Ubuntu는 `fonts-nanum`). 계산 규칙과 근거 자료는 `src/refundkeeper/rules/`, 가상 증빙은 `demo/`, 학원 합성 사례와 독립 계산 코드는 `eval/`에 있습니다.
