@@ -18,4 +18,6 @@ jobs:
           python-version: "3.12"
       # 기본 패키지만 설치한다. OCR, 구독 CLI, API 키는 쓰지 않는다.
       - run: uv sync --locked
+      # 가상 증빙 이미지를 그리는 테스트에 한글 글꼴이 필요하다.
+      - run: sudo apt-get update && sudo apt-get install -y fonts-nanum
       - run: uv run python -m pytest -q
