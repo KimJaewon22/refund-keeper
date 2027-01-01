@@ -1,8 +1,28 @@
 # 환불지기
 
+[![ci](https://github.com/KimJaewon22/refund-keeper/actions/workflows/ci.yml/badge.svg)](https://github.com/KimJaewon22/refund-keeper/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-1F3B73)
+![LangGraph](https://img.shields.io/badge/LangGraph-1F3B73)
+![FastAPI](https://img.shields.io/badge/FastAPI-1F3B73)
+
 **헬스장이 안내한 환급액은 어떻게 나온 금액일까요?** 환불지기는 계약서와 결제 내역, 해지 요청, 사업자 답변을 대조합니다. 필요한 증빙이 빠졌다면 먼저 질문하고, 자료를 보완하면 같은 사건에서 다시 계산합니다. 환급 거절 뒤에 무엇을 할 수 있는지 물으면 등록해 둔 법령 원문에서 근거를 찾아 보여 주고, 찾지 못하면 답하지 않습니다.
 
 기존 환불 계산기와의 차이: 계산기에는 숫자를 직접 넣어야 합니다. 환불지기는 증빙을 읽고, 사업자 금액이 나온 식까지 찾습니다.
+
+개인 프로젝트(2026.11–12)이며, 구현에는 Claude Code와 Codex를 사용했습니다.
+
+## 핵심 결과: 틀린 금액은 확정하지 않았지만, 절반은 계산하지 못했습니다
+
+가상 증빙 사건 30건(계산할 10건, 보류할 20건)으로 확인했습니다.
+
+| 확인 방법 | 맞게 계산 | 맞게 보류 | 틀린 금액 확정 |
+|---|---:|---:|---:|
+| 실제 AI로 실행, OCR 1개 | 5/10 | 15/20 | 0/30 |
+| 저장한 AI 응답으로 다시 확인, OCR 2개 | 10/10 | 18/20 | 0/30 |
+
+계산하지 못한 사건은 대부분 OCR이 `총 등록 일수` 같은 항목 이름을 잘못 읽어, 코드가 원문에서 확인되지 않는 값을 버린 경우였습니다. 이미지를 2배로 키워 읽는 방법도 시험했습니다. 맞게 계산한 사건은 8건으로 늘었지만 틀린 금액을 1건 확정해서 넣지 않았습니다.
+
+두 번째 줄은 AI를 새로 부르지 않고 검증만 다시 한 값입니다. 직접 촬영한 서류로는 아직 평가하지 않았습니다. 자세한 조건과 법령 검색 결과는 [평가 기록](docs/evaluation.md)에 있습니다.
 
 ## 3분 안에 확인하기
 
@@ -151,4 +171,4 @@ uv run python -m eval.retrieval_eval eval/cases/synthetic/retrieval_holdout.json
 node tests/js/industry_confirm_harness.js src/refundkeeper/api/web/app.js
 ```
 
-마지막 검사는 Node.js가 필요합니다. 계산 규칙과 근거 자료는 `src/refundkeeper/rules/`, 가상 증빙은 `demo/`, 학원 합성 사례와 독립 계산 코드는 `eval/`에 있습니다.
+마지막 검사는 Node.js가 필요합니다. 자동 테스트는 AI와 OCR 없이 돌아가며, Linux에서도 `uv sync --locked` 뒤에 첫 번째 명령으로 실행할 수 있습니다. 계산 규칙과 근거 자료는 `src/refundkeeper/rules/`, 가상 증빙은 `demo/`, 학원 합성 사례와 독립 계산 코드는 `eval/`에 있습니다.
